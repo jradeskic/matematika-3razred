@@ -16,12 +16,22 @@ Sve preko `<script src>`, nema buildanja, nema dependencyja osim Google Fonts CD
 
 `zemljopis-7/index.html` je samostalna stranica za učenje (opća obilježja Europe, lekcije
 7–11), s poveznicom iz zaglavlja početne stranice. Sav HTML, CSS i JS je u toj jednoj
-datoteci. Po lekciji ima sažetak „u jednoj rečenici“, ključne pojmove, tablice, trikove za
-pamćenje, okvir „Zapamti“ i kviz s višestrukim odabirom (objašnjenje nakon odgovora). U lekciji
-7 je SVG skica krivulje demografskog prijelaza, a na kraju kartice za brzo ponavljanje (filter
-po lekciji, „Ponovi samo nepoznate“). Sadržaj je preuzet isključivo iz sažetka lekcija; netočne
-opcije u kvizu također su podaci iz sažetka. Najbolji rezultat kviza pamti se u `localStorage`
-pod ključem `zemljopis7:najbolje`, odvojeno od profila početne stranice.
+datoteci. Namijenjena je učenju svih pet lekcija u jednom navratu:
+
+- **Put učenja** na vrhu: postupak za svaku lekciju (pročitaj „Moraš znati“ → ispričaj ili
+  nacrtaj → brzi kviz → pokaži na karti u udžbeniku) i popis koraka s kvačicama. Lekcija se
+  sama označi kad se riješi njezin kviz.
+- Svaka lekcija ima tri sloja. **Moraš znati** je uvijek vidljiv: rečenica, pojmovi iz okvira
+  u udžbeniku, jedna skica (demografski prijelaz, kompas jezika i vjera, četiri vala
+  iseljavanja, četiri industrijske revolucije, stupci sektora), trik, uputa za kartu i
+  „Zapamti“. **Dobro je znati** (tablice) i **Detalji** su sklopljeni.
+- **Kviz** s višestrukim odabirom: brzi (5–8 ključnih pitanja po lekciji, popis `BRZI`) ili
+  cijeli (66 pitanja), s objašnjenjem nakon odgovora.
+- **Kartice** s filterom po lekciji. Kartice s „Ne znam“ pamte se do jutra (filter Nepoznate).
+
+Sadržaj je preuzet isključivo iz sažetka lekcija; netočne opcije u kvizu također su podaci iz
+sažetka. Napredak se pamti u `localStorage` pod ključevima `zemljopis7:put`,
+`zemljopis7:najbolje` i `zemljopis7:nepoznate`, odvojeno od profila početne stranice.
 
 ## Objava na GitHub Pages
 
