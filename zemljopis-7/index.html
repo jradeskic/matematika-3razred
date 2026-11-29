@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zemljopis — Europa, 7. razred</title>
+<meta name="description" content="Učenje zemljopisa za 7. razred: opća obilježja Europe, lekcije 7–11. Sažeci, tablice, kviz i kartice za ponavljanje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d2b3a;
+    --paper:#fffdf7;
+    --sky:#2f6fd0;
+    --grass:#2f9e5f;
+    --sun:#f6c445;
+    --berry:#e0544f;
+    --line:#dcd6c6;
+    --muted:#6b7686;
+    --sand:#f1eee2;
+    --navh:72px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:400 19px/1.6 "Nunito",system-ui,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 120px}
+  a{color:var(--sky)}
+
+  /* ---------- zaglavlje ---------- */
+  header.hero{padding:28px 0 18px}
+  .natrag{
+    display:inline-flex;align-items:center;min-height:48px;padding:0 16px;margin:0 0 14px;
+    border:2px solid var(--ink);border-radius:999px;background:#fff;
+    color:var(--ink);font-weight:700;text-decoration:none;font-size:17px;
+  }
+  .natrag:active{background:var(--sun)}
+  .hero h1{
+    font:800 clamp(32px,7vw,54px)/1.05 "Baloo 2",cursive;
+    margin:0 0 10px;letter-spacing:-.5px;
+  }
+  .hero p{margin:0;max-width:60ch;color:var(--muted);font-size:18px}
+  .ukupno{
+    display:flex;align-items:center;gap:12px;margin:18px 0 0;
+    font-weight:700;font-size:17px;
+  }
+  .ukupno .track{flex:1;max-width:320px}
+
+  /* ---------- sticky navigacija ---------- */
+  nav{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:10px;margin:10px -24px 26px;padding:12px 24px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    background:rgba(255,253,247,.97);border-bottom:2px solid var(--ink);
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav a{
+    flex:0 0 auto;display:flex;align-items:center;min-height:48px;
+    text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;
+    padding:0 18px;border-radius:999px;background:var(--sand);
+    white-space:nowrap;border:2px solid transparent;
+  }
+  nav a:active,nav a:focus-visible{background:var(--sun);border-color:var(--ink)}
+  nav a.aktivna{background:var(--ink);color:#fff}
+  nav a.done{background:#e4f6ea;border-color:var(--grass)}
+  nav a.done::after{content:" ✓";color:var(--grass)}
+  nav a.aktivna.done{background:var(--grass);color:#fff;border-color:var(--grass)}
+  nav a.aktivna.done::after{color:#fff}
+
+  /* ---------- lekcije ---------- */
+  section{margin:0 0 56px;scroll-margin-top:calc(var(--navh) + 12px)}
+  section > h2{
+    font:800 28px/1.2 "Baloo 2",cursive;margin:0 0 14px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  section > h2 .num{
+    flex:0 0 auto;font-size:15px;color:#fff;background:var(--ink);border-radius:8px;
+    padding:3px 9px;font-family:"Nunito",sans-serif;
+  }
+  h3{font:800 22px/1.25 "Baloo 2",cursive;margin:28px 0 8px}
+  h4{font-size:18px;margin:20px 0 6px}
+  ul,ol{padding-left:24px;margin:8px 0 12px}
+  li{margin:4px 0}
+  p{margin:8px 0}
+
+  .recenica{
+    background:#e9f1fc;border:2px solid var(--sky);border-radius:14px;
+    padding:14px 18px;margin:0 0 18px;font-size:20px;
+  }
+  .recenica b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
+
+  .pojmovi{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 8px}
+  .pojam{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+  .pojam dt{font-weight:800}
+  .pojam dd{margin:2px 0 0;font-size:17px}
+  .pojmovi-naslov{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:18px 0 0}
+
+  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 14px}
+  table{border-collapse:collapse;min-width:100%;font-size:17px}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:var(--sand)}
+  td b{white-space:nowrap}
+
+  .trik{
+    background:#fff8e1;border-left:6px solid var(--sun);
+    padding:10px 16px 10px 14px;border-radius:0 12px 12px 0;margin:12px 0;
+  }
+  .trik::before{content:"💡 Trik: ";font-weight:800}
+
+  .zapamti{
+    border:3px solid var(--berry);border-radius:16px;background:#fdf1f0;
+    padding:14px 16px 16px;margin:26px 0 22px;
+  }
+  .zapamti h3{margin:0 0 10px;color:#b23a36}
+  .zapamti ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .zapamti li{margin:0;background:#fff;border:2px solid #f2b8b5;border-radius:999px;padding:4px 14px;font-weight:700;font-size:17px}
+
+  .napomena{
+    background:var(--sand);border-radius:12px;padding:10px 14px;font-size:17px;color:var(--muted)
+  }
+
+  details.kako{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:0 18px}
+  details.kako summary{
+    cursor:pointer;min-height:56px;display:flex;align-items:center;
+    font:800 22px/1.2 "Baloo 2",cursive;list-style:none;
+  }
+  details.kako summary::-webkit-details-marker{display:none}
+  details.kako summary::after{content:"▾";margin-left:auto;font-size:20px}
+  details.kako[open] summary::after{content:"▴"}
+  details.kako[open]{padding-bottom:14px}
+
+  /* ---------- SVG krivulja ---------- */
+  figure.krivulja{margin:16px 0 20px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+  figure.krivulja svg{display:block;width:100%;height:auto}
+  figure.krivulja figcaption{font-size:16px;color:var(--muted);margin-top:6px}
+  .legenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:16px;font-weight:700;margin:4px 0 2px}
+  .legenda span{display:inline-flex;align-items:center;gap:8px}
+  .legenda i{display:inline-block;width:26px;height:5px;border-radius:3px}
+
+  /* ---------- kviz ---------- */
+  button{
+    font:700 18px/1.25 "Nunito",sans-serif;cursor:pointer;
+    min-height:54px;padding:8px 22px;border-radius:12px;border:2px solid var(--ink);
+    background:#fff;color:var(--ink);touch-action:manipulation;
+  }
+  button:active{background:var(--sun)}
+  button.primary{background:var(--sky);color:#fff;border-color:var(--sky)}
+  button.primary:active{background:#25599f}
+  button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  button:disabled{opacity:.45;cursor:default}
+
+  .kviz{border:3px solid var(--ink);border-radius:18px;padding:16px;margin:30px 0 0;background:#fff}
+  .kviz-glava h3{margin:0 0 8px}
+  .lvlbar{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+  .track{
+    flex:1;height:14px;border:2px solid var(--ink);border-radius:999px;
+    background:var(--sand);overflow:hidden;
+  }
+  .track i{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--sky),var(--grass));
+    transition:width .45s cubic-bezier(.34,1.56,.64,1);
+  }
+  .lvlcount{font-weight:700;font-size:16px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .najbolje{font-size:15px;color:var(--muted);margin:0 0 6px}
+  .pitanje{border-top:1px dashed var(--line);padding:16px 0 6px}
+  .pitanje .q{font-weight:700;margin:0 0 10px}
+  .pitanje .q small{color:var(--muted);font-weight:700;margin-right:6px}
+  .opcije{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button.opt{text-align:left;border-color:var(--line);background:#fff;font-weight:600;display:flex;align-items:center;gap:10px}
+  button.opt .zn{flex:0 0 auto;width:1.2em;font-weight:800}
+  button.opt.tocno{border-color:var(--grass);background:#eefaf1}
+  button.opt.tocno .zn::before{content:"✓";color:var(--grass)}
+  button.opt.krivo{border-color:var(--berry);background:#fdeeed}
+  button.opt.krivo .zn::before{content:"✗";color:var(--berry)}
+  button.opt:disabled{opacity:1;cursor:default}
+  button.opt.ugaseno{color:var(--muted)}
+  .obj{display:none;margin:10px 0 4px;padding:10px 14px;border-radius:12px;font-size:17px;background:var(--sand)}
+  .obj.ok{background:#eefaf1}
+  .obj.no{background:#fdeeed}
+  .obj b{margin-right:4px}
+  .pitanje.odg .obj{display:block}
+  .kviz-dno{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+  .kviz-dno .poruka{font-weight:700}
+
+  /* ---------- kartice ---------- */
+  .filteri{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+  button.chip{min-height:48px;padding:0 16px;border-radius:999px;border-color:var(--line);background:var(--sand)}
+  button.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .brojac{font-weight:700;color:var(--muted);font-size:16px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+  .karta{perspective:1200px;margin:0 0 14px}
+  button.karta-in{
+    display:grid;width:100%;padding:0;border:none;background:none;min-height:0;
+    transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+    transition:transform .5s ease;text-align:center;
+  }
+  button.karta-in:active{background:none}
+  .karta.okrenuta .karta-in{transform:rotateY(180deg)}
+  .karta.bez-anim .karta-in{transition:none}
+  .lice{
+    grid-area:1/1;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;padding:22px 20px;border:3px solid var(--ink);border-radius:20px;background:#fff;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    font-size:22px;font-weight:700;line-height:1.35;
+  }
+  .lice.nalicje{transform:rotateY(180deg);background:#eefaf1;border-color:var(--grass)}
+  .lice .oznaka{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .lice .uputa{font-size:15px;font-weight:600;color:var(--muted)}
+  .karta-gumbi{display:flex;flex-wrap:wrap;gap:12px}
+  .karta-gumbi[hidden]{display:none}
+  .karta-gumbi button{flex:1 1 160px}
+  button.znam{background:var(--grass);border-color:var(--grass);color:#fff}
+  button.znam:active{background:#24804c}
+  button.neznam{border-color:var(--berry);color:#b23a36}
+  .kraj{border:3px solid var(--grass);border-radius:20px;background:#eefaf1;padding:20px;text-align:center}
+  .kraj p{font-size:22px;font-weight:800;margin:0 0 14px}
+  .kraj .karta-gumbi{justify-content:center}
+
+  /* tablet u portretu i mobitel */
+  @media (max-width:834px){
+    body{font-size:20px}
+    .opcije{grid-template-columns:1fr}
+    .kviz-dno button{width:100%}
+  }
+  /* mali telefoni */
+  @media (max-width:400px){
+    .wrap{padding:0 16px 120px}
+    nav{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+    .kviz{padding:14px 12px}
+    th,td{padding:6px 8px}
+    table{font-size:16px}
+    .lice{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    button.karta-in,.track i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <a class="natrag" href="../">← Početna</a>
+  <h1>Zemljopis 7. razreda<br>Opća obilježja Europe</h1>
+  <p>Lekcije 7–11: narodi i države, stanovništvo, migracije, gospodarstvo i razlike u razvijenosti. Uz svaku lekciju je kviz, a na kraju kartice za brzo ponavljanje.</p>
+  <div class="ukupno">
+    <span id="ukupnoTekst">Kviz: 0 od 0 točno</span>
+    <div class="track" aria-hidden="true"><i id="ukupnoTraka"></i></div>
+  </div>
+</header>
+
+<nav id="nav" aria-label="Lekcije">
+  <a href="#kako">Kako učiti</a>
+  <a href="#l7" data-l="l7">L7 Narodi i države</a>
+  <a href="#l8" data-l="l8">L8 Stanovništvo</a>
+  <a href="#l9" data-l="l9">L9 Migracije</a>
+  <a href="#l10" data-l="l10">L10 Gospodarstvo</a>
+  <a href="#l11" data-l="l11">L11 Razvijenost</a>
+  <a href="#kartice">Kartice</a>
+</nav>
+
+<!-- ================= KAKO UČITI ================= -->
+<section id="kako">
+  <details class="kako">
+    <summary>Kako učiti</summary>
+    <p>Ukupno oko 3 sata: pet blokova po 25–30 minuta, između njih 5 minuta pauze. Ne čita se udžbenik ispočetka – uči se iz ovog sažetka, a udžbenik se otvara samo za karte.</p>
+    <div class="tbl"><table>
+      <tr><th>Blok</th><th>Što učiti</th><th>Vrijeme</th></tr>
+      <tr><td>1</td><td>Lekcija 7 – narodi, države, demografski prijelaz</td><td>30 min</td></tr>
+      <tr><td>2</td><td>Lekcija 8 – stanovništvo, jezici, vjere</td><td>35 min</td></tr>
+      <tr><td>3</td><td>Lekcija 9 – iseljavanje i migracije</td><td>25 min</td></tr>
+      <tr><td>4</td><td>Lekcija 10 i 11 – gospodarstvo, promet, razvijenost</td><td>35 min</td></tr>
+      <tr><td>5</td><td>Pitanja za samoprovjeru (kartice), pa ponoviti samo ono što nije bilo poznato</td><td>30 min</td></tr>
+    </table></div>
+    <h4>Svaki blok: „pročitaj – zatvori – ispričaj“</h4>
+    <ol>
+      <li>Pročitaj sažetak lekcije naglas (5 min).</li>
+      <li>Zatvori ga i ispričaj nekome ili sebi što pamtiš, svojim riječima (5 min).</li>
+      <li>Ponovno otvori i pogledaj što je propušteno – samo to podcrtaj (5 min).</li>
+      <li>Napamet nauči brojke i trikove iz okvira „Zapamti“ (10 min).</li>
+      <li>Nacrtaj jednu sliku po lekciji: krivulju demografskog prijelaza, strelice iseljavanja, tri sektora (5 min).</li>
+    </ol>
+    <h4>Savjeti</h4>
+    <ul>
+      <li>Pričanje naglas vrijedi više od tri čitanja – mozak tada mora sam izvući podatak.</li>
+      <li>Uz svaku lekciju otvori kartu u udžbeniku i pokaži prstom gdje je što (npr. gdje su germanski, romanski i slavenski jezici).</li>
+      <li>Ujutro prije škole 10 minuta: samo okviri „Zapamti“ i pitanja za samoprovjeru.</li>
+      <li>Spavanje je dio učenja – ne učiti iza 22 h.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ================= LEKCIJA 7 ================= -->
+<section id="l7">
+  <h2><span class="num">7</span>Brojni narodi i države</h2>
+  <div class="recenica"><b>U jednoj rečenici</b>Europa ima mnogo naroda jer je dugo naseljena, imala je burnu prošlost i više valova doseljavanja, a broj država je rastao kroz povijest (11 → 21 → 32 → 44).</div>
+
+  <p class="pojmovi-naslov">Ključni pojmovi</p>
+  <dl class="pojmovi">
+    <div class="pojam"><dt>Demografski prijelaz (tranzicija)</dt><dd>prijelaz s visoke rodnosti i visoke smrtnosti na nisku rodnost i nisku smrtnost</dd></div>
+    <div class="pojam"><dt>Autohtoni narod</dt><dd>domaći, starosjedilački narod</dd></div>
+    <div class="pojam"><dt>Republika</dt><dd>na čelu je izabrani predsjednik/predsjednica</dd></div>
+    <div class="pojam"><dt>Monarhija</dt><dd>vladar dobiva vlast nasljedstvom (rođenjem) i vlada doživotno</dd></div>
+    <div class="pojam"><dt>Gustoća naseljenosti</dt><dd>broj stanovnika na jednom km²</dd></div>
+  </dl>
+
+  <h3>Koliko država?</h3>
+  <ul>
+    <li><b>44 države</b> potpuno ili većinom pripadaju Europi.</li>
+    <li>Još <b>5 euroazijskih</b> država manjim je dijelom u Europi, većim u Aziji: Ruska Federacija, Turska, Azerbajdžan, Kazahstan, Gruzija.</li>
+  </ul>
+  <p class="trik">„<b>K</b>ad <b>R</b>uski <b>T</b>urist <b>G</b>leda <b>A</b>zerbajdžan“ = Kazahstan, Rusija, Turska, Gruzija, Azerbajdžan.</p>
+
+  <h3>Mnogi narodi</h3>
+  <ul>
+    <li><b>87 autohtonih</b> (domaćih, starosjedilačkih) naroda, ali samo <b>33</b> čine većinu u svojoj državi.</li>
+    <li>U većini država uz glavni narod žive i <b>nacionalne manjine</b>.</li>
+    <li>Zašto toliko naroda? <b>Duga naseljenost + burna prošlost + valovi useljavanja.</b></li>
+  </ul>
+
+  <h3>Kratka povijest naseljavanja</h3>
+  <ol>
+    <li><b>Paleolitik</b> (starije kameno doba) – prvi ljudi, tragovi na jugu i u središnjem dijelu Europe.</li>
+    <li><b>Neolitik</b> – poljoprivreda i stočarstvo, broj ljudi raste.</li>
+    <li><b>Kreta, sredina 3. tisućljeća pr. Kr.</b> – minojska kultura (palača kralja Minosa u Knososu). Istočno Sredozemlje = <b>kolijevka europske civilizacije</b>. Metali se šire: bakar → bronca → željezo.</li>
+    <li><b>2. tisućljeće pr. Kr. – dolaze Indoeuropljani</b>; središte kulture seli se prema zapadu.</li>
+    <li><b>Seoba Indoeuropljana i velika seoba naroda</b> → Europa postaje etnički i jezično složena.</li>
+    <li><b>Stari i srednji vijek</b> – broj stanovnika raste sporo (teški uvjeti, ratovi, epidemije).</li>
+    <li><b>19. stoljeće</b> – znanost i medicina smanje smrtnost (osobito dojenčadi), a rodnost ostane visoka → <b>nagli porast</b> do sredine 20. st.</li>
+    <li>Porast bi bio još brži da nije bilo iseljavanja u Novi svijet i dva svjetska rata.</li>
+  </ol>
+
+  <h3>Demografski prijelaz (tranzicija) – najvažniji pojam!</h3>
+  <p><b>Demografski prijelaz</b> je prijelaz s visoke rodnosti i visoke smrtnosti na nisku rodnost i nisku smrtnost. Europa ga je prošla u oko <b>150 godina</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Razdoblje</th><th>Rodnost</th><th>Smrtnost</th><th>Prirodni porast</th></tr>
+    <tr><td>Predtranzicijsko</td><td>visoka</td><td>visoka</td><td>mali</td></tr>
+    <tr><td>Tranzicijsko</td><td>još visoka, pa počne padati</td><td>pada prva</td><td><b>veliki</b></td></tr>
+    <tr><td>Posttranzicijsko</td><td>niska</td><td>niska</td><td>mali</td></tr>
+  </table></div>
+
+  <figure class="krivulja">
+    <svg viewBox="0 0 640 360" role="img" aria-labelledby="svgNaslov svgOpis">
+      <title id="svgNaslov">Krivulja demografskog prijelaza</title>
+      <desc id="svgOpis">Rodnost (crveno) i smrtnost (crno) kroz tri razdoblja. U predtranzicijskom razdoblju obje su visoke, u tranzicijskom smrtnost pada prva, a rodnost kasnije, pa je razmak među njima, prirodni porast, najveći. U posttranzicijskom razdoblju obje su niske.</desc>
+      <!-- razdoblja -->
+      <rect x="230" y="30" width="220" height="260" fill="#fff8e1"/>
+      <line x1="230" y1="30" x2="230" y2="290" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <line x1="450" y1="30" x2="450" y2="290" stroke="#6b7686" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <g font-family="Nunito, sans-serif" font-size="18" font-weight="700" fill="#1d2b3a" text-anchor="middle">
+        <text x="145" y="22">Predtranzicijsko</text>
+        <text x="340" y="22">Tranzicijsko</text>
+        <text x="535" y="22">Posttranzicijsko</text>
+      </g>
+      <!-- prirodni porast: prostor između rodnosti i smrtnosti -->
+      <path d="M60,70 C150,66 230,74 300,72 C370,70 410,236 490,242 C540,246 590,243 620,244 L620,256 C560,254 480,256 400,250 C320,240 290,90 235,90 C200,92 150,82 60,86 Z"
+            fill="#2f9e5f" fill-opacity=".28"/>
+      <!-- osi -->
+      <line x1="60" y1="30" x2="60" y2="290" stroke="#1d2b3a" stroke-width="2"/>
+      <line x1="60" y1="290" x2="622" y2="290" stroke="#1d2b3a" stroke-width="2"/>
+      <path d="M622,284 L632,290 L622,296 Z" fill="#1d2b3a"/>
+      <g font-family="Nunito, sans-serif" font-size="16" fill="#6b7686" text-anchor="end">
+        <text x="54" y="76">visoka</text>
+        <text x="54" y="254">niska</text>
+      </g>
+      <text x="616" y="282" font-family="Nunito, sans-serif" font-size="16" fill="#6b7686" text-anchor="end">vrijeme</text>
+      <!-- krivulje -->
+      <path d="M60,86 C150,82 200,92 235,90 C290,90 320,240 400,250 C480,256 560,254 620,256"
+            fill="none" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M60,70 C150,66 230,74 300,72 C370,70 410,236 490,242 C540,246 590,243 620,244"
+            fill="none" stroke="#e0544f" stroke-width="4" stroke-linecap="round"/>
+      <g font-family="Nunito, sans-serif" font-size="17" font-weight="800" fill="#1d6b40" text-anchor="middle">
+        <text x="374" y="181">prirodni</text>
+        <text x="374" y="201">porast</text>
+      </g>
+      <!-- prirodni porast po razdobljima -->
+      <g font-family="Nunito, sans-serif" font-size="18" font-weight="700" fill="#1d2b3a" text-anchor="middle">
+        <text x="145" y="316">mali porast</text>
+        <text x="340" y="316">veliki porast</text>
+        <text x="520" y="316">mali porast</text>
+      </g>
+      <g font-family="Nunito, sans-serif" font-size="16" fill="#6b7686" text-anchor="middle">
+        <text x="340" y="346">smrtnost pada prva, rodnost kasnije</text>
+      </g>
+    </svg>
+    <div class="legenda">
+      <span><i style="background:#e0544f"></i>rodnost</span>
+      <span><i style="background:#1d2b3a"></i>smrtnost</span>
+      <span><i style="background:#2f9e5f;opacity:.45;height:14px"></i>prirodni porast</span>
+    </div>
+    <figcaption>Skica, bez stvarnih brojki. Europa je demografski prijelaz prošla u oko 150 godina.</figcaption>
+  </figure>
+  <p class="trik"><b>„Smrt koči prva, rođenja kasne“</b> – zato u sredini nastane velika razlika (puno više rođenih nego umrlih). Nacrtaj dvije krivulje: crvena (rodnost) pada kasnije od crne (smrtnost), a prostor među njima je prirodni porast.</p>
+
+  <h3>Mnoge države – državni ustroj</h3>
+  <ul>
+    <li><b>Republika</b> – na čelu je <b>izabrani</b> predsjednik/predsjednica. Većina europskih država.</li>
+    <li><b>Monarhija</b> – vladar dobiva vlast <b>nasljedstvom</b> (rođenjem) i vlada <b>doživotno</b>. Danas su sve europske monarhije <b>parlamentarne</b>: vode parlament i vlada, kralj uglavnom ne odlučuje.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Vrsta monarhije</th><th>Države</th></tr>
+    <tr><td>Kraljevine (7)</td><td>Ujedinjeno Kraljevstvo, Španjolska, Belgija, Nizozemska, Danska, Švedska, Norveška</td></tr>
+    <tr><td>Kneževine (3)</td><td>Andora, Monako, Lihtenštajn</td></tr>
+    <tr><td>Vojvodstvo (1)</td><td>Luksemburg</td></tr>
+  </table></div>
+  <p class="trik">Kraljevine: <b>3 skandinavske</b> (Danska, Švedska, Norveška) + <b>2 Beneluxa</b> (Belgija, Nizozemska) + <b>UK + Španjolska</b>. Kneževine su sve mališani: <b>AML</b> (Andora, Monako, Lihtenštajn).</p>
+
+  <h3>Kako je rastao broj država</h3>
+  <div class="tbl"><table>
+    <tr><th>Kada</th><th>Broj samostalnih država</th></tr>
+    <tr><td>Početak 19. st.</td><td>11 (+ mnoštvo malih njemačkih i talijanskih državica)</td></tr>
+    <tr><td>Početak 20. st.</td><td>21</td></tr>
+    <tr><td>Nakon 1. svjetskog rata</td><td>32</td></tr>
+    <tr><td>Danas</td><td>44</td></tr>
+  </table></div>
+  <ul>
+    <li>Prve današnje države nastale su nakon propasti <b>Zapadnog Rimskog Carstva</b>; od 15. st. na zapadu nastaju moderne države.</li>
+    <li>Osamostaljivanje je išlo <b>od zapada prema istoku</b>.</li>
+    <li><b>1945.–1991.</b> karta se nije mijenjala.</li>
+    <li><b>1991.</b> raspao se <b>SSSR (15 novih država)</b> i <b>Jugoslavija</b>. Uzroci: neravnopravnost naroda, ograničene slobode, nedemokratičnost, gospodarska kriza.</li>
+    <li><b>1993.</b> Čehoslovačka se <b>mirno</b> razdvojila na Češku i Slovačku.</li>
+    <li>Raspad SFRJ (1945.–1991.): Slovenija, Hrvatska, BiH, SRJ, Makedonija. 2003. SRJ → Srbija i Crna Gora; <b>2006.</b> samostalna Crna Gora; <b>2008.</b> Kosovo; <b>2018.</b> Makedonija → Sjeverna Makedonija.</li>
+  </ul>
+
+  <h3>Gustoća naseljenosti</h3>
+  <p><b>Gustoća naseljenosti</b> = broj stanovnika na jednom km².</p>
+  <ul>
+    <li>44 države: oko <b>600 milijuna</b> ljudi, oko 100 st./km².</li>
+    <li>S europskim dijelom Rusije, Turske, Kazahstana, Azerbajdžana i Gruzije: oko <b>720 milijuna (2023.)</b>, prosječno <b>71 st./km²</b>. Veću gustoću ima samo Azija.</li>
+    <li>Gustoći pogoduju: klima, velike nizine, brežuljci, riječne doline, morska obala.</li>
+    <li><b>Najgušće:</b> zapad, pa kroz srednju Europu do Italije. Prema istoku gustoća pada.</li>
+    <li><b>Rijetko:</b> krajnji hladni sjever i područja iznad 500 m.</li>
+    <li>Najgušće države: <b>Monako, Malta, Vatikan, San Marino</b> (male), zatim <b>Nizozemska i Belgija</b> (3,5 puta više od prosjeka).</li>
+    <li>Najrjeđe: <b>Island, Norveška, Finska</b>.</li>
+  </ul>
+
+  <div class="zapamti">
+    <h3>Zapamti</h3>
+    <ul>
+      <li>44 + 5 država</li><li>87 naroda / 33 većinska</li><li>11 → 21 → 32 → 44</li>
+      <li>720 mil. ljudi</li><li>71 st./km²</li><li>demografski prijelaz u 150 godina</li>
+      <li>1991. SSSR i Jugoslavija</li><li>1993. Čehoslovačka</li>
+    </ul>
+  </div>
+
+  <div class="kviz" data-l="l7"></div>
+</section>
+
+<!-- ================= LEKCIJA 8 ================= -->
+<section id="l8">
+  <h2><span class="num">8</span>Stanovništvo Europe</h2>
+  <div class="recenica"><b>U jednoj rečenici</b>Europa ima najsporiji porast stanovništva od svih kontinenata, stari, ima puno jezika i vjera, a države pokušavaju populacijskom politikom potaknuti rađanje.</div>
+
+  <p class="pojmovi-naslov">Ključni pojmovi</p>
+  <dl class="pojmovi">
+    <div class="pojam"><dt>Rodnost (natalitet)</dt><dd>broj rođenih</dd></div>
+    <div class="pojam"><dt>Smrtnost (mortalitet)</dt><dd>broj umrlih</dd></div>
+    <div class="pojam"><dt>Populacijska politika</dt><dd>skup mjera kojima država utječe na demografsku sliku (broj i sastav stanovništva)</dd></div>
+    <div class="pojam"><dt>Višenacionalne države</dt><dd>države s više ravnopravnih naroda (Ujedinjeno Kraljevstvo, Belgija, BiH)</dd></div>
+  </dl>
+
+  <ul>
+    <li>Od sredine 20. st. Europa ima <b>najsporiji porast</b> broja stanovnika. Afrika je 1950. imala upola manje ljudi od Europe, a danas gotovo dvostruko više.</li>
+  </ul>
+
+  <h3>Prirodno kretanje stanovništva</h3>
+  <div class="tbl"><table>
+    <tr><th>Pojam</th><th>Značenje</th></tr>
+    <tr><td>Rodnost (natalitet)</td><td>broj rođenih</td></tr>
+    <tr><td>Smrtnost (mortalitet)</td><td>broj umrlih</td></tr>
+    <tr><td>Prirodna promjena</td><td>rođeni − umrli</td></tr>
+    <tr><td>Prirodni prirast</td><td>više rođenih nego umrlih</td></tr>
+    <tr><td>Prirodni pad</td><td>više umrlih nego rođenih</td></tr>
+  </table></div>
+  <ul>
+    <li>U 2. polovici 20. st.: <b>planiranje obitelji → manja rodnost</b>, a <b>više starih → veća smrtnost</b> → nizak prirodni prirast.</li>
+    <li>Pad rađanja prvo na <b>sjeveru, u središtu i na zapadu</b> Europe, zatim na <b>jugu</b>, posljednjih desetljeća i u ostatku.</li>
+    <li>Krajem 20. st. mnoge države imaju <b>prirodni pad</b>. Uzroci: niska rodnost (zapad), iseljavanje iz ratom zahvaćenih država, tranzicijski procesi.</li>
+    <li>U razvijenim državama pad je ublažen <b>doseljavanjem mladih</b> iz drugih država.</li>
+  </ul>
+
+  <h3>Populacijska politika</h3>
+  <p><b>Populacijska politika</b> = skup mjera kojima država utječe na demografsku sliku (broj i sastav stanovništva).</p>
+  <div class="tbl"><table>
+    <tr><th>Država</th><th>Najvažnije mjere</th></tr>
+    <tr><td>Francuska</td><td><b>najduža tradicija – od 1946.</b>; dječji doplatci, rodiljni dopust za oba roditelja, stambeni krediti za mlade, niži porezi; 1985. akcija „Otvorimo Francusku djeci“ (igrališta, vrtići)</td></tr>
+    <tr><td>Švedska</td><td>službeno je ne zove populacijskom politikom; roditeljsko osiguranje (naknada plaće), pomoć u dnevnoj brizi o djetetu, financijska potpora; 1960. skraćeno radno vrijeme za roditelje</td></tr>
+    <tr><td>Slovenija</td><td>tri dijela: dug i dobro plaćen dopust, mreža ustanova za djecu, naknade siromašnijima; dječji doplatak do 18. godine (školuju se do 26.)</td></tr>
+    <tr><td>Poljska</td><td><b>pronatalitetna</b>: novac za svako dijete, popusti za obitelji s 3+ djece, naknade za majke 4+ djece, porezne olakšice</td></tr>
+    <tr><td>Estonija</td><td>od 2004.; rodiljni dopust do 18 mjeseci uz punu plaću, novčani poticaji</td></tr>
+  </table></div>
+  <p class="trik"><b>Francuska = najstarija</b>, <b>Poljska = novac za svako dijete</b>, <b>Švedska = roditelji više vremena s djecom</b>.</p>
+
+  <h3>Biološka struktura (spol i dob)</h3>
+  <ul>
+    <li>Na sastav utječu: prirodno kretanje, ratovi, epidemije, migracije, populacijska politika, gospodarstvo, način života.</li>
+    <li>Europa ima <b>nešto više žena</b> nego muškaraca (žene žive dulje) – obilježje razvijenog svijeta.</li>
+    <li>Samo <b>16 %</b> mlađih od 14 godina, a <b>20 %</b> starijih od 65.</li>
+    <li><b>Od sredine 80-ih Europa je u demografskom starenju</b> – briga o starima glavni je problem.</li>
+    <li>Više mladih: <b>Sjeverna i Istočna</b> Europa. Više starih: <b>Južna, Srednja i Zapadna</b>.</li>
+    <li>Najviše starih (2023.): <b>Italija, Portugal, Bugarska (24 %)</b>, Finska, Grčka, <b>Hrvatska (23 %)</b>, Njemačka, Srbija, Slovenija (22 %). Najmanje: Irska, Island, Luksemburg (15 %), Kosovo (9 %).</li>
+    <li>Očekivano trajanje života u EU (2022.): <b>80,7</b> godina – žene 83,4, muškarci 78. Najdulje <b>Lihtenštajn i Švicarska (oko 84)</b>, najkraće <b>Istočna Europa</b>. Razlog: visok životni standard (prehrana, zdravstvo, stanovanje, lakši poslovi).</li>
+  </ul>
+
+  <h3>Gospodarska struktura</h3>
+  <p>Gleda se postotak zaposlenih po sektorima.</p>
+  <ul>
+    <li><b>Zapad i sjever:</b> više od <b>70 %</b> u tercijarnom (usluge), oko <b>25 %</b> u sekundarnom (industrija), manje od <b>5 %</b> u primarnom (poljoprivreda).</li>
+    <li><b>Istok i jugoistok:</b> veći udio u sekundarnom i primarnom.</li>
+  </ul>
+  <p class="trik"><b>70 – 25 – 5</b>.</p>
+
+  <h3>Etnički, jezični i vjerski mozaik</h3>
+  <ul>
+    <li>44 države: <b>600 mil.</b> ljudi (<b>7,4 %</b> svjetskog stanovništva); europski dio Rusije još oko <b>108 mil.</b></li>
+    <li>Narodi se najviše razlikuju <b>po jeziku</b>. Govori se <b>više od 120 jezika</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Skupina</th><th>Jezici (primjeri)</th><th>Gdje</th></tr>
+    <tr><td>Germanski</td><td>njemački, engleski, nizozemski, švedski, norveški, danski, islandski</td><td>zapad i sjever</td></tr>
+    <tr><td>Romanski</td><td>talijanski, francuski, španjolski, portugalski, rumunjski</td><td>jug</td></tr>
+    <tr><td>Slavenski</td><td>zapadni (poljski, češki, slovački), istočni (ruski, ukrajinski, bjeloruski), južni (hrvatski, slovenski, srpski, bugarski, makedonski…)</td><td>istok i jugoistok</td></tr>
+    <tr><td>Keltski</td><td>irski</td><td>Irska</td></tr>
+    <tr><td>Ostali indoeuropski</td><td>grčki, albanski, litavski, latvijski</td><td>–</td></tr>
+    <tr><td>Ugro-finski (uralo-altajski)</td><td>mađarski, finski, estonski, laponski</td><td>–</td></tr>
+    <tr><td>Altajski</td><td>turski</td><td>–</td></tr>
+    <tr><td>Ostali</td><td>baskijski, malteški</td><td>–</td></tr>
+  </table></div>
+  <p class="trik"><b>GER‑ROM‑SLAV = sjever‑jug‑istok</b>. Mađari, Finci i Estonci su „uljezi“ – nisu indoeuropski.</p>
+  <ul>
+    <li>Većina država ima jedan službeni jezik. <b>Dva:</b> npr. Finska, Irska, Malta, Bjelorusija. <b>Tri:</b> Luksemburg, Belgija, BiH. <b>Četiri: Švicarska.</b></li>
+    <li><b>Višenacionalne države</b> (više ravnopravnih naroda): Ujedinjeno Kraljevstvo, Belgija, BiH.</li>
+    <li><b>Baski</b> – zapadni Pireneji i obala Biskajskog zaljeva; oko 2 mil. u Španjolskoj, oko 100 000 u Francuskoj; jezik <b>euskara</b> – jedini neindoeuropski jezik zapadne Europe; najveći grad Bilbao.</li>
+    <li><b>Romi</b> – narod <b>indijskog podrijetla</b>, rasprostranjen po svijetu (spominju se u Bizantu od 11. st.), najviše u Istočnoj i Jugoistočnoj Europi i Španjolskoj; neteritorijalni narod.</li>
+  </ul>
+  <p><b>Vjere (2020.):</b> <b>kršćani 72 %</b>, ateisti i agnostici 20 %, muslimani 7 %; od ostalih najbrojniji židovi, budisti, hindusi.</p>
+  <div class="tbl"><table>
+    <tr><th>Vjera</th><th>Gdje prevladava (karta)</th></tr>
+    <tr><td>Rimokatolici</td><td>jug, zapad i sredina (Španjolska, Italija, Francuska, Poljska, Hrvatska…)</td></tr>
+    <tr><td>Protestanti</td><td>sjever (Skandinavija, UK)</td></tr>
+    <tr><td>Pravoslavci</td><td>istok i jugoistok (Rusija, Srbija, Grčka, Rumunjska…)</td></tr>
+    <tr><td>Islam</td><td>Turska, Albanija, Kosovo, dio BiH</td></tr>
+  </table></div>
+  <p class="trik"><b>sjever = protestanti, jug = katolici, istok = pravoslavci</b>.</p>
+
+  <div class="zapamti">
+    <h3>Zapamti</h3>
+    <ul>
+      <li>rodnost = natalitet</li><li>smrtnost = mortalitet</li><li>populacijska politika (Francuska od 1946.)</li>
+      <li>16 % mladih / 20 % starih</li><li>starenje od 80-ih</li><li>80,7 godina</li>
+      <li>70–25–5</li><li>120+ jezika</li><li>kršćani 72 %</li>
+    </ul>
+  </div>
+
+  <div class="kviz" data-l="l8"></div>
+</section>
+
+<!-- ================= LEKCIJA 9 ================= -->
+<section id="l9">
+  <h2><span class="num">9</span>Prostorno kretanje stanovništva Europe</h2>
+  <div class="recenica"><b>U jednoj rečenici</b>Europljani su oko 500 godina iseljavali u Novi svijet u četiri vala, a od 1960-ih ljudi se sele unutar Europe i u Europu, s juga i istoka prema razvijenom zapadu i sjeveru.</div>
+
+  <p class="pojmovi-naslov">Ključni pojmovi</p>
+  <dl class="pojmovi">
+    <div class="pojam"><dt>Dijaspora</dt><dd>narod (ili dio naroda) koji živi izvan matične zemlje</dd></div>
+    <div class="pojam"><dt>Emigracijske (iseljeničke) države</dt><dd>države iz kojih se odlazi</dd></div>
+    <div class="pojam"><dt>Imigracijske (useljeničke) države</dt><dd>države u koje se dolazi</dd></div>
+    <div class="pojam"><dt>Filoksera</dt><dd>bolest vinove loze</dd></div>
+  </dl>
+
+  <h3>Zašto ljudi odlaze, a zašto dolaze?</h3>
+  <div class="tbl"><table>
+    <tr><th>Tjera ih da odu</th><th>Privlači ih da dođu</th></tr>
+    <tr><td>prenaseljenost, nedostatak obradivog zemljišta, potlačenost, nezaposlenost, siromaštvo, glad, ratovi</td><td>plodno tlo, povoljna klima, rudna bogatstva, slobodarska atmosfera, mogućnost zaposlenja</td></tr>
+  </table></div>
+
+  <h3>Četiri vala iseljavanja u Novi svijet</h3>
+  <div class="tbl"><table>
+    <tr><th>Val</th><th>Kada</th><th>Tko i zašto</th></tr>
+    <tr><td>1.</td><td>nakon <b>geografskih otkrića</b></td><td>iz pirenejskih (Španjolska, Portugal) i zapadnoeuropskih država; <b>nije masovno</b> – daleko, spori <b>jedrenjaci</b></td></tr>
+    <tr><td>2.</td><td><b>19. i početak 20. st.</b> (od Napoleonovih ratova do 1. svj. rata)</td><td><b>parobrodi</b> → masovno; uzroci: nedostatak zemlje, ukidanje kmetstva, siromaštvo, glad; iz Zapadne, Srednje, Južne i dijela Sjeverne Europe</td></tr>
+    <tr><td>3.</td><td><b>između dva svjetska rata</b></td><td>zahvatio i ostale narode (istok i jugoistok)</td></tr>
+    <tr><td>4.</td><td><b>od 2. svj. rata do kraja 20. st.</b></td><td><b>gotovo svi narodi</b>; uzroci: političke promjene i bolji život</td></tr>
+  </table></div>
+  <p class="trik"><b>jedrenjak → parobrod → između ratova → nakon rata</b>.</p>
+  <ul>
+    <li>Odseljavanje je trajalo <b>gotovo pet stoljeća</b>.</li>
+    <li>Najpokretljiviji narodi: <b>Irci, Židovi, Talijani i Hrvati</b>. Hrvati od kraja 19. st.</li>
+    <li>Najviše Europljana otišlo je u <b>Sjevernu Ameriku</b> (SAD).</li>
+  </ul>
+
+  <h3>Irska dijaspora</h3>
+  <ul>
+    <li><b>Dijaspora</b> = narod (ili dio naroda) koji živi izvan matične zemlje.</li>
+    <li>Nakon 1700. iz Irske je otišlo oko <b>10 milijuna</b> ljudi; od 1830. do 1914. oko 5 milijuna u SAD.</li>
+    <li>Vrhunac: sredina 19. st., <b>Velika glad</b> – uzrok je bila <b>bolest krumpira</b>, glavne hrane.</li>
+    <li>Danas oko <b>80 milijuna</b> ljudi kaže da je irskog podrijetla, polovina u SAD-u. Slave <b>Dan sv. Patrika</b> (prvi mimohod u New Yorku 1762.).</li>
+  </ul>
+
+  <h3>Bolest vinove loze i hrvatsko iseljeništvo</h3>
+  <ul>
+    <li>Dalmacija je živjela od <b>vinogradarstva</b> (počeci u grčkoj koloniji Issi na Visu, 4. st. pr. Kr.).</li>
+    <li>1875.–1891. <b>velika konjunktura</b>: vinogradi u Europi stradali su od <b>filoksere</b> (bolest loze), a Dalmacija je dobro prodavala vino.</li>
+    <li>Kad je bolest stigla i u Dalmaciju i uvedena je <b>vinska klauzula</b> → gospodarska katastrofa → veliko iseljavanje u <b>Sjevernu i Južnu Ameriku i Australiju</b>.</li>
+    <li>Ostali uzroci: propast jedrenjaštva, siromaštvo, nezadovoljstvo austro-ugarskom politikom.</li>
+    <li>Hrvate su privlačili i rudarsko-industrijski krajevi SAD-a: <b>Pennsylvania, Pittsburgh, Cleveland, Chicago</b>.</li>
+    <li><b>1890.–1914.</b> iz hrvatskih zemalja otišlo je oko <b>500 000</b> ljudi.</li>
+  </ul>
+
+  <h3>Preseljavanja unutar Europe i u Europu</h3>
+  <ul>
+    <li>Nakon 2. svj. rata Nijemci se iz raznih dijelova Europe sele <b>u Njemačku</b>.</li>
+    <li><b>Od 1960-ih do 1980-ih:</b> velika preseljavanja <b>s juga, jugoistoka i istoka</b> prema <b>Srednjoj, Zapadnoj i Sjevernoj</b> Europi (Španjolci, Portugalci, Talijani, Grci, Turci, Srbi, Hrvati, Bošnjaci…), a i iz Azije i Afrike.</li>
+    <li>Najviše stranih radnika: <b>Njemačka, Švicarska, UK, Francuska, Švedska, Austrija</b> (u odnosu na broj stanovnika još Benelux i Irska).</li>
+    <li>„Privremeni rad“ često postaje <b>trajno preseljenje</b> – dovode i obitelji.</li>
+    <li><b>1990-ih</b> političke promjene: u matične države vraćaju se Nijemci, Rusi, Turci, Židovi; iz Hrvatske, BiH i Kosova ljudi bježe zbog <b>rata</b>.</li>
+    <li><b>Od početka 21. st.</b> doseljenici iz <b>Afrike i Azije</b> dolaze u južnoeuropske države ili kroz njih idu prema razvijenom sjeveru i zapadu.</li>
+  </ul>
+
+  <h3>Posljedice migracija</h3>
+  <div class="tbl"><table>
+    <tr><th>Emigracijske (iseljeničke) države</th><th>Imigracijske (useljeničke) države</th></tr>
+    <tr><td>izgubile mlade radno sposobne ljude → <b>brže starenje</b> (npr. Hrvatska, Italija)</td><td>poboljšana dobna i obrazovna struktura; promijenjen etnički, vjerski i rasni sastav</td></tr>
+  </table></div>
+  <ul>
+    <li>U EU je 1. 1. 2022. živjelo <b>23,8 milijuna</b> građana država koje nisu članice (5,3 %); tri četvrtine u Njemačkoj, Španjolskoj, Francuskoj i Italiji. Najveći udio stranaca ima <b>Luksemburg</b>.</li>
+  </ul>
+  <p class="trik"><b>E</b>migracija = <b>E</b>xit (izlaz), <b>I</b>migracija = <b>I</b>n (ulaz).</p>
+
+  <div class="zapamti">
+    <h3>Zapamti</h3>
+    <ul>
+      <li>4 vala</li><li>Irci – bolest krumpira</li><li>Hrvati – filoksera, 500 000 (1890.–1914.)</li>
+      <li>1960–1980 jug/istok → zapad/sjever</li><li>emigracija = odlazak</li><li>imigracija = dolazak</li>
+    </ul>
+  </div>
+
+  <div class="kviz" data-l="l9"></div>
+</section>
+
+<!-- ================= LEKCIJA 10 ================= -->
+<section id="l10">
+  <h2><span class="num">10</span>Gospodarstvo Europe</h2>
+  <div class="recenica"><b>U jednoj rečenici</b>Europa je najrazvijeniji kontinent zahvaljujući položaju, prirodnim bogatstvima, obrazovanju i tehnologiji; većina ljudi danas radi u uslugama (tercijarizacija), a promet povezuje cijeli kontinent.</div>
+
+  <p class="pojmovi-naslov">Ključni pojmovi</p>
+  <dl class="pojmovi">
+    <div class="pojam"><dt>Urbanizacija</dt><dd>porast broja gradskog stanovništva, veći udio gradskog u ukupnom stanovništvu i širenje gradskog načina života</dd></div>
+    <div class="pojam"><dt>Aglomeracija</dt><dd>grad + urbanizirana okolica (gradska regija)</dd></div>
+    <div class="pojam"><dt>Konurbacija</dt><dd>srasli gradovi</dd></div>
+    <div class="pojam"><dt>Satelitski gradovi</dt><dd>nastali oko velikih gradova</dd></div>
+    <div class="pojam"><dt>Tercijarizacija</dt><dd>proces razvoja i jačanja tercijarnih djelatnosti (usluga)</dd></div>
+    <div class="pojam"><dt>Promet</dt><dd>prijevoz ljudi i dobara te prijenos energije i informacija</dd></div>
+    <div class="pojam"><dt>Multinacionalne kompanije</dt><dd>sjedište u jednoj državi, podružnice po svijetu</dd></div>
+    <div class="pojam"><dt>Visoka produktivnost</dt><dd>malo zaposlenih, a puno proizvoda i veliki prinosi</dd></div>
+  </dl>
+
+  <ul>
+    <li>Europske države puno ulažu u znanost. <b>CERN</b> (osnovan 1954.) najveći je znanstveni laboratorij na svijetu – ondje je nastao <b>World Wide Web (www)</b>.</li>
+  </ul>
+
+  <h3>Sektori djelatnosti (iz 6. razreda)</h3>
+  <div class="tbl"><table>
+    <tr><th>Sektor</th><th>Što radi</th><th>Primjer</th></tr>
+    <tr><td>Primarni</td><td>uzima iz prirode</td><td>poljoprivreda, šumarstvo, ribarstvo, rudarstvo</td></tr>
+    <tr><td>Sekundarni</td><td>prerađuje</td><td>industrija, građevinarstvo</td></tr>
+    <tr><td>Tercijarni</td><td>uslužuje</td><td>trgovina, promet, turizam, bankarstvo</td></tr>
+    <tr><td>Kvartarni</td><td>znanje</td><td>znanost, istraživanje, obrazovanje</td></tr>
+  </table></div>
+  <p class="trik"><b>PRIroda – SEKunda tvornica – TERcija usluga – KVARtar pamet</b>.</p>
+
+  <h3>Preduvjeti gospodarskog razvoja</h3>
+  <ol>
+    <li><b>Povoljan geografski položaj</b></li>
+    <li><b>Raznolika prirodna bogatstva</b> – vodna snaga, šume, plodno tlo, rude</li>
+    <li><b>Razvoj tehnologije</b> (potaknut i natjecanjem među državama)</li>
+    <li><b>Visoka obrazovanost</b></li>
+  </ol>
+  <p>+ uključenost u svjetsku trgovinu.</p>
+
+  <h3>Primarni sektor</h3>
+  <ul>
+    <li><b>Poljoprivreda:</b> srednja Europa – krumpir i žitarice u nizinama; Sredozemlje – vinova loza, masline, agrumi. <b>Visoka produktivnost</b> = malo zaposlenih, a puno proizvoda i veliki prinosi (strojevi, gnojiva, državna potpora). Europa <b>ne ovisi o uvozu hrane</b>, čak izvozi. Stočarstvo najrazvijenije oko <b>Sjevernog mora</b>.</li>
+    <li><b>Šumarstvo:</b> najvažnije na <b>sjeveru</b> (Skandinavija – prerada drva). Uvoze se egzotične vrste: tikovina, ebanovina, sandalovina.</li>
+    <li><b>Ribarstvo:</b> <b>Sjeverno i Norveško more</b> (bogata planktonom). Glavne ribolovne zemlje <b>Norveška i Island</b>; važno i za Rusiju, Dansku, UK, Španjolsku.</li>
+  </ul>
+
+  <h3>Četiri industrijske revolucije</h3>
+  <div class="tbl"><table>
+    <tr><th>Revolucija</th><th>Kada</th><th>Ključna riječ</th></tr>
+    <tr><td>1.</td><td>kraj 18. / 19. st.</td><td><b>parni stroj</b>, ugljen; počela u <b>zapadnoj Europi</b></td></tr>
+    <tr><td>2.</td><td>2. polovica 19. st.</td><td><b>motor s unutarnjim izgaranjem, nafta, struja</b> (Benz i Daimler, 1. automobil 1885.)</td></tr>
+    <tr><td>3.</td><td>2. polovica 20. st.</td><td><b>automatizacija</b> – strojevi zamjenjuju radnike</td></tr>
+    <tr><td>4. (Industrija 4.0)</td><td>21. st.</td><td><b>globalizacija, internet, informatika</b></td></tr>
+  </table></div>
+  <p class="trik"><b>para → benzin i struja → roboti → internet</b>.</p>
+
+  <h3>Urbanizacija i gradovi</h3>
+  <ul>
+    <li><b>Urbanizacija</b> = porast broja gradskog stanovništva, veći udio gradskog u ukupnom stanovništvu i širenje gradskog načina života.</li>
+    <li><b>Aglomeracija</b> = grad + urbanizirana okolica (gradska regija).</li>
+    <li><b>Konurbacija</b> = srasli gradovi.</li>
+    <li><b>Satelitski gradovi</b> = nastali oko velikih gradova.</li>
+    <li>Nova industrija veže se uz <b>gradove</b> (kupci, radnici), a ne više uz izvore sirovina.</li>
+    <li>Turizam se razvio u <b>sredozemnoj klimi i Alpama</b> (u Hrvatskoj počeo u Opatiji – Vila Angiolina, 1844.).</li>
+  </ul>
+
+  <h3>Danas</h3>
+  <ul>
+    <li>Zapadna, Srednja, Sjeverna i Južna Europa: <b>više od 70 %</b> u tercijarnom, <b>manje od 10 %</b> u primarnom.</li>
+    <li><b>Multinacionalne kompanije</b> – sjedište u jednoj državi, podružnice po svijetu.</li>
+    <li>„Prljave“ industrije i one s puno radnika (npr. <b>tekstilna</b>) preseljene su u države s <b>jeftinom radnom snagom</b>.</li>
+    <li>Europa <b>ovisi o uvozu sirovina i energije</b> – zato su važne luke.</li>
+    <li>U novim industrijama (elektronika) najvažniji su <b>visokoobrazovani stručnjaci</b>.</li>
+  </ul>
+
+  <h3>Rude i izvori energije</h3>
+  <ul>
+    <li><b>Ugljen</b> – najvažniji na početku industrijalizacije (danas ugljenokopi istrošeni).</li>
+    <li><b>Hidroenergija</b> – obnovljiva i čista; važna u alpskim i skandinavskim zemljama.</li>
+    <li><b>Nafta i plin</b> – danas najvažniji. Glavni proizvođači: <b>Rusija, Norveška, UK</b> – <b>nisu članice EU</b> (zato EU uvozi). Najveća ležišta u Rusiji (azijski dio).</li>
+    <li><b>Nuklearna energija</b> – Europa prednjači uz SAD i Japan; prva veća elektrana 1956. u UK; <b>Francuska</b> vodeća u svijetu po udjelu struje iz nuklearki.</li>
+  </ul>
+
+  <h3>Tercijarizacija</h3>
+  <ul>
+    <li><b>Tercijarizacija</b> = proces razvoja i jačanja tercijarnih djelatnosti (usluga).</li>
+    <li><b>Gotovo polovica svjetske trgovine</b> odvija se u Europi.</li>
+    <li><b>Turizam:</b> Europa prva u svijetu po broju turista i prihodu. Glavna područja: <b>Sredozemlje, Alpe, veliki gradovi</b>. Najposjećenije (2018.): <b>Francuska, Španjolska, Italija</b>.</li>
+    <li>U krizama (npr. COVID-19) tercijarni sektor najviše strada.</li>
+  </ul>
+
+  <h3>Promet</h3>
+  <ul>
+    <li><b>Promet</b> = prijevoz ljudi i dobara te prijenos energije i informacija.</li>
+    <li>Europa je <b>prometno najrazvijenije</b> područje svijeta. Još su Rimljani izgradili oko 140 000 km cesta.</li>
+    <li><b>Ceste:</b> glavne prometnice su <b>E-ceste</b>.</li>
+    <li><b>Željeznica:</b> modernizacija, <b>brzi vlakovi (više od 200 km/h)</b> – do <b>700 km</b> brži i jeftiniji od aviona.</li>
+    <li><b>Zračne luke:</b> London, Pariz, Frankfurt, Moskva, Istanbul, Madrid.</li>
+    <li><b>Morske luke:</b> <b>Rotterdam</b>, <b>Antwerpen</b> (druga najprometnija), Hamburg, Bremerhaven, Algeciras, Marseille.</li>
+    <li><b>Riječni promet</b> – teška, nekvarljiva roba (ugljen, građevinski materijal).</li>
+    <li><b>Kontejneri</b> – lako se pretovaruju s broda na vlak ili kamion.</li>
+    <li>Najnoviji oblik prometa: <b>telekomunikacije</b> (sateliti – Europska svemirska agencija <b>ESA</b>).</li>
+    <li><b>Paneuropski koridori</b> – <b>deset</b> glavnih prometnih pravaca za povezivanje cijele Europe nakon širenja EU na istok.</li>
+  </ul>
+
+  <h3>Hrvatska na prometnim koridorima</h3>
+  <div class="tbl"><table>
+    <tr><th>Koridor</th><th>Kroz Hrvatsku</th></tr>
+    <tr><td>Mediteranski</td><td>Budimpešta – Zagreb – Rijeka</td></tr>
+    <tr><td>Zapadni Balkan – istočno Sredozemlje</td><td>Budimpešta – Osijek – BiH – Ploče</td></tr>
+    <tr><td>Rajna – Dunav (riječni)</td><td>Dunav</td></tr>
+    <tr><td>Baltičko more – Jadransko more (novo)</td><td>Rijeka – Split</td></tr>
+  </table></div>
+
+  <div class="zapamti">
+    <h3>Zapamti</h3>
+    <ul>
+      <li>CERN → www</li><li>4 preduvjeta</li><li>4 industrijske revolucije</li>
+      <li>urbanizacija / aglomeracija / konurbacija</li><li>nafta i plin: Rusija, Norveška, UK</li>
+      <li>Francuska = nuklearna</li><li>Rotterdam</li><li>brzi vlak do 700 km</li><li>Hrvatska na 4 koridora</li>
+    </ul>
+  </div>
+
+  <div class="kviz" data-l="l10"></div>
+</section>
+
+<!-- ================= LEKCIJA 11 ================= -->
+<section id="l11">
+  <h2><span class="num">11</span>Razlike u razvijenosti</h2>
+  <div class="recenica"><b>U jednoj rečenici</b>Europa se nije jednako razvila – bogata jezgra proteže se od juga Skandinavije do sjeverne Italije, a istok i jugoistok su gospodarska periferija.</div>
+
+  <p class="pojmovi-naslov">Ključni pojmovi</p>
+  <dl class="pojmovi">
+    <div class="pojam"><dt>Gospodarska jezgra</dt><dd>od juga Skandinavije do sjeverne Italije</dd></div>
+    <div class="pojam"><dt>Periferija</dt><dd>istok i jugoistok Europe</dd></div>
+  </dl>
+
+  <ul>
+    <li>Razlike su vidljive među regijama, državama i unutar država, i u životnom standardu (npr. London nasuprot Gjirokastëru u Albaniji).</li>
+    <li>Razlike su se povećale nakon <b>prve industrijske revolucije</b>.</li>
+    <li><b>Gospodarska jezgra:</b> od <b>juga Skandinavije do sjeverne Italije</b>. Oko nje države koje je pokušavaju slijediti. <b>Istok i jugoistok = periferija.</b></li>
+  </ul>
+
+  <h3>Pokazatelji gospodarske razvijenosti</h3>
+  <ul>
+    <li>gospodarska struktura stanovništva (udio zaposlenih po sektorima)</li>
+    <li>bruto nacionalni dohodak (BND)</li>
+    <li>bruto domaći proizvod (BDP)</li>
+    <li>nacionalni dohodak po stanovniku i BDP po stanovniku</li>
+  </ul>
+  <p>Primjer iz udžbenika – što je veći tercijarni, a manji primarni sektor, država je razvijenija:</p>
+  <div class="tbl"><table>
+    <tr><th>Država</th><th>Primarni</th><th>Sekundarni</th><th>Tercijarni</th></tr>
+    <tr><td>Njemačka</td><td>1 %</td><td>40 %</td><td>59 %</td></tr>
+    <tr><td>Poljska</td><td>9 %</td><td>49 %</td><td>42 %</td></tr>
+    <tr><td>Rumunjska</td><td>21 %</td><td>47 %</td><td>32 %</td></tr>
+  </table></div>
+  <p class="napomena">Novi pojmovi iz okvira lekcije (provjeri definicije u udžbeniku, nisu bile na slikama): <b>litoralizacija</b> (koncentracija stanovništva i djelatnosti uz morsku obalu), <b>polarizacija</b> (okupljanje razvoja u nekoliko središta), <b>europska jezgra i periferija</b>.</p>
+
+  <div class="zapamti">
+    <h3>Zapamti</h3>
+    <ul>
+      <li>jezgra = jug Skandinavije → sjeverna Italija</li><li>periferija = istok i jugoistok</li>
+      <li>BDP po stanovniku</li><li>više tercijara = razvijenije</li>
+    </ul>
+  </div>
+
+  <div class="kviz" data-l="l11"></div>
+</section>
+
+<!-- ================= KARTICE ================= -->
+<section id="kartice">
+  <h2><span class="num">★</span>Kartice za brzo ponavljanje</h2>
+  <p>Pročitaj pitanje i odgovori naglas, pa okreni karticu. Označi „Znam“ ili „Ne znam“ – na kraju se mogu ponoviti samo nepoznate.</p>
+  <div class="filteri" id="filteri" role="group" aria-label="Lekcija">
+    <button type="button" class="chip" data-f="sve" aria-pressed="true">Sve</button>
+    <button type="button" class="chip" data-f="l7" aria-pressed="false">L7</button>
+    <button type="button" class="chip" data-f="l8" aria-pressed="false">L8</button>
+    <button type="button" class="chip" data-f="l9" aria-pressed="false">L9</button>
+    <button type="button" class="chip" data-f="l10" aria-pressed="false">L10</button>
+    <button type="button" class="chip" data-f="l11" aria-pressed="false">L11</button>
+  </div>
+  <div id="karticeIgra">
+    <p class="brojac" id="brojac" aria-live="polite"></p>
+    <div class="karta" id="karta">
+      <button type="button" class="karta-in" id="kartaIn" aria-label="Okreni karticu">
+        <span class="lice lice-pitanje"><span class="oznaka" id="kartaOznaka"></span><span id="kartaPitanje"></span><span class="uputa">dodirni za odgovor</span></span>
+        <span class="lice nalicje" aria-live="polite"><span class="oznaka">Odgovor</span><span id="kartaOdgovor"></span></span>
+      </button>
+    </div>
+    <div class="karta-gumbi" id="gumbiPitanje">
+      <button type="button" class="primary" id="okreni">Okreni</button>
+    </div>
+    <div class="karta-gumbi" id="gumbiOdgovor" hidden>
+      <button type="button" class="neznam" id="neznam">✗ Ne znam</button>
+      <button type="button" class="znam" id="znam">✓ Znam</button>
+    </div>
+  </div>
+  <div class="kraj" id="kraj" hidden>
+    <p id="krajTekst"></p>
+    <div class="karta-gumbi">
+      <button type="button" class="primary" id="ponoviNepoznate">Ponovi samo nepoznate</button>
+      <button type="button" id="promijesaj">Promiješaj sve</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+/* ---------------------------------------------------------------
+   Kviz: [pitanje, [TOČNA, netočna, netočna, ...], objašnjenje]
+   Točna je uvijek prva; redoslijed se miješa pri prikazu.
+   Sve činjenice i sve netočne opcije uzete su iz sadrzaj.md.
+   --------------------------------------------------------------- */
+const KVIZ = {
+  l7: [
+    ["Koliko država potpuno ili većinom pripada Europi?",
+      ["44", "32", "21", "33"],
+      "44 države potpuno ili većinom pripadaju Europi, a još 5 euroazijskih manjim je dijelom u Europi."],
+    ["Koje su euroazijske države (manjim dijelom u Europi, većim u Aziji)?",
+      ["Ruska Federacija, Turska, Azerbajdžan, Kazahstan, Gruzija",
+       "Ruska Federacija, Turska, Grčka, Bugarska, Rumunjska",
+       "Island, Norveška, Finska, Švedska, Danska"],
+      "Trik: „Kad Ruski Turist Gleda Azerbajdžan“ = Kazahstan, Rusija, Turska, Gruzija, Azerbajdžan."],
+    ["Zašto Europa ima toliko naroda?",
+      ["duga naseljenost, burna prošlost i valovi useljavanja",
+       "klima, velike nizine i riječne doline",
+       "iseljavanje u Novi svijet i dva svjetska rata"],
+      "Duga naseljenost + burna prošlost + valovi useljavanja. (Klima i nizine pogoduju gustoći naseljenosti.)"],
+    ["Koliko autohtonih naroda ima Europa, a koliko ih čini većinu u svojoj državi?",
+      ["87 autohtonih, 33 većinska", "33 autohtona, 87 većinskih", "44 autohtona, 33 većinska", "87 autohtonih, 44 većinska"],
+      "87 autohtonih (domaćih, starosjedilačkih) naroda, ali samo 33 čine većinu u svojoj državi."],
+    ["Što je demografski prijelaz?",
+      ["prijelaz s visoke rodnosti i smrtnosti na nisku rodnost i smrtnost",
+       "prijelaz s niske rodnosti i smrtnosti na visoku rodnost i smrtnost",
+       "porast broja gradskog stanovništva",
+       "iseljavanje Europljana u Novi svijet"],
+      "Demografski prijelaz (tranzicija) je prijelaz s visoke rodnosti i visoke smrtnosti na nisku rodnost i nisku smrtnost."],
+    ["U kojem je razdoblju demografskog prijelaza prirodni porast najveći?",
+      ["tranzicijskom – smrtnost padne prije rodnosti", "predtranzicijskom – obje su visoke", "posttranzicijskom – obje su niske"],
+      "„Smrt koči prva, rođenja kasne“ – u tranzicijskom razdoblju smrtnost pada prva, a rodnost je još visoka, pa je razlika najveća."],
+    ["Za koliko je otprilike godina Europa prošla demografski prijelaz?",
+      ["oko 150 godina", "gotovo pet stoljeća", "od 1945. do 1991."],
+      "Europa je demografski prijelaz prošla u oko 150 godina. (Gotovo pet stoljeća trajalo je iseljavanje u Novi svijet.)"],
+    ["Koja je razlika između republike i monarhije?",
+      ["republika – izabrani predsjednik; monarhija – vladar nasljedno i doživotno",
+       "republika – vladar nasljedno i doživotno; monarhija – izabrani predsjednik",
+       "u republici odlučuje kralj, u monarhiji odlučuje parlament"],
+      "U republici je na čelu izabrani predsjednik/predsjednica. U monarhiji vladar dobiva vlast nasljedstvom i vlada doživotno."],
+    ["Koje su tri europske kneževine i koje je jedino vojvodstvo?",
+      ["Andora, Monako, Lihtenštajn; Luksemburg",
+       "Belgija, Nizozemska, Danska; Luksemburg",
+       "Andora, Monako, Luksemburg; Lihtenštajn",
+       "Malta, Vatikan, San Marino; Monako"],
+      "Kneževine su „mališani“ AML: Andora, Monako, Lihtenštajn. Vojvodstvo je Luksemburg."],
+    ["Koja je od ovih država kraljevina?",
+      ["Švedska", "Andora", "Luksemburg", "Monako"],
+      "Kraljevine: 3 skandinavske (Danska, Švedska, Norveška) + 2 Beneluxa (Belgija, Nizozemska) + UK i Španjolska."],
+    ["Što se dogodilo 1991., a što 1993.?",
+      ["1991. raspad SSSR-a (15 država) i Jugoslavije; 1993. mirno razdvajanje Čehoslovačke",
+       "1991. mirno razdvajanje Čehoslovačke; 1993. raspad SSSR-a i Jugoslavije",
+       "1991. samostalna Crna Gora; 1993. Kosovo"],
+      "1991. raspao se SSSR (15 novih država) i Jugoslavija. 1993. Čehoslovačka se mirno razdvojila na Češku i Slovačku."],
+    ["Koliko je bilo samostalnih država u Europi nakon 1. svjetskog rata?",
+      ["32", "11", "21", "44"],
+      "Broj država: početak 19. st. 11 → početak 20. st. 21 → nakon 1. svjetskog rata 32 → danas 44."],
+    ["Kojim je smjerom išlo osamostaljivanje država u Europi?",
+      ["od zapada prema istoku", "od istoka prema zapadu", "od juga prema sjeveru"],
+      "Osamostaljivanje je išlo od zapada prema istoku."],
+    ["Kolika je prosječna gustoća naseljenosti Europe (s europskim dijelom Rusije, Turske, Kazahstana, Azerbajdžana i Gruzije)?",
+      ["71 st./km²", "33 st./km²", "44 st./km²", "87 st./km²"],
+      "Oko 720 milijuna ljudi (2023.), prosječno 71 st./km². Samo 44 države: oko 100 st./km²."],
+    ["Koje su europske države najgušće naseljene?",
+      ["Monako, Malta, Vatikan, San Marino", "Island, Norveška, Finska", "Andora, Lihtenštajn, Luksemburg"],
+      "Najgušće su male države Monako, Malta, Vatikan i San Marino, zatim Nizozemska i Belgija."],
+    ["Koje su europske države najrjeđe naseljene?",
+      ["Island, Norveška, Finska", "Nizozemska i Belgija", "Monako, Malta, Vatikan"],
+      "Najrjeđe su naseljeni Island, Norveška i Finska."]
+  ],
+  l8: [
+    ["Kako se stručno zovu rodnost i smrtnost?",
+      ["rodnost = natalitet, smrtnost = mortalitet", "rodnost = mortalitet, smrtnost = natalitet", "rodnost = imigracija, smrtnost = emigracija"],
+      "Rodnost (natalitet) je broj rođenih, smrtnost (mortalitet) broj umrlih."],
+    ["Što čini prirodno kretanje stanovništva?",
+      ["rodnost (natalitet) i smrtnost (mortalitet)", "iseljavanje i useljavanje", "spol i dob stanovnika"],
+      "Prirodno kretanje čine rodnost i smrtnost. Prirodna promjena = rođeni − umrli."],
+    ["Što je prirodni pad?",
+      ["više umrlih nego rođenih", "više rođenih nego umrlih", "više iseljenih nego useljenih"],
+      "Prirodni pad = više umrlih nego rođenih. Prirodni prirast = više rođenih nego umrlih."],
+    ["Što je populacijska politika?",
+      ["skup mjera kojima država utječe na demografsku sliku",
+       "prijelaz s visoke na nisku rodnost i smrtnost",
+       "narod koji živi izvan matične zemlje",
+       "proces razvoja i jačanja usluga"],
+      "Populacijska politika = skup mjera kojima država utječe na demografsku sliku (broj i sastav stanovništva)."],
+    ["Koja država ima najdužu tradiciju populacijske politike?",
+      ["Francuska (od 1946.)", "Švedska", "Poljska", "Estonija (od 2004.)"],
+      "Francuska ima najdužu tradiciju – od 1946. Trik: Francuska = najstarija."],
+    ["Čija se populacijska politika naziva pronatalitetnom (novac za svako dijete)?",
+      ["Poljske", "Švedske", "Slovenije", "Estonije"],
+      "Poljska: pronatalitetna – novac za svako dijete, popusti za obitelji s 3+ djece, porezne olakšice."],
+    ["Koja država svoje mjere službeno ne zove populacijskom politikom?",
+      ["Švedska", "Francuska", "Poljska", "Estonija"],
+      "Švedska je službeno ne zove populacijskom politikom (roditeljsko osiguranje, skraćeno radno vrijeme za roditelje)."],
+    ["Koliki je u Europi udio mlađih od 14 i starijih od 65 godina?",
+      ["16 % mladih, 20 % starih", "20 % mladih, 16 % starih", "24 % mladih, 9 % starih"],
+      "Samo 16 % mlađih od 14 godina, a 20 % starijih od 65."],
+    ["Od kada je Europa u demografskom starenju?",
+      ["od sredine 80-ih", "od 1946.", "od 1991.", "od 19. stoljeća"],
+      "Od sredine 80-ih Europa je u demografskom starenju – briga o starima glavni je problem."],
+    ["Gdje u Europi ima više mladih, a gdje više starih?",
+      ["mladih: sjever i istok; starih: jug, sredina, zapad",
+       "mladih: jug, sredina, zapad; starih: sjever i istok",
+       "mladih: zapad; starih: istok"],
+      "Više mladih: Sjeverna i Istočna Europa. Više starih: Južna, Srednja i Zapadna."],
+    ["Koliki udio starih ima Hrvatska (2023.)?",
+      ["23 %", "24 %", "15 %", "9 %"],
+      "Hrvatska 23 %. Najviše (24 %) Italija, Portugal, Bugarska; najmanje Kosovo (9 %)."],
+    ["Koliko je očekivano trajanje života u EU (2022.)?",
+      ["80,7 godina", "83,4 godine", "78 godina", "84 godine"],
+      "Prosjek EU je 80,7 godina – žene 83,4, muškarci 78. Najdulje Lihtenštajn i Švicarska (oko 84)."],
+    ["Kako su zaposleni po sektorima na zapadu i sjeveru Europe?",
+      ["tercijarni više od 70 %, sekundarni oko 25 %, primarni manje od 5 %",
+       "primarni više od 70 %, sekundarni oko 25 %, tercijarni manje od 5 %",
+       "sekundarni više od 70 %, tercijarni oko 25 %, primarni manje od 5 %"],
+      "Trik 70 – 25 – 5: usluge – industrija – poljoprivreda."],
+    ["Koje su tri glavne skupine indoeuropskih jezika i gdje se govore?",
+      ["germanski (zapad, sjever), romanski (jug), slavenski (istok, jugoistok)",
+       "germanski (jug), romanski (istok, jugoistok), slavenski (zapad, sjever)",
+       "romanski (zapad, sjever), slavenski (jug), germanski (istok, jugoistok)"],
+      "Trik: GER‑ROM‑SLAV = sjever‑jug‑istok."],
+    ["Koji jezici NISU indoeuropski?",
+      ["mađarski, finski, estonski", "grčki, albanski, litavski", "poljski, češki, slovački", "talijanski, rumunjski, portugalski"],
+      "Nisu indoeuropski: mađarski, finski, estonski, laponski, turski, baskijski, malteški."],
+    ["Koja država ima četiri službena jezika?",
+      ["Švicarska", "Belgija", "Luksemburg", "BiH"],
+      "Četiri: Švicarska. Tri: Luksemburg, Belgija, BiH."],
+    ["Kako se zove jezik Baska, jedini neindoeuropski jezik zapadne Europe?",
+      ["euskara", "irski", "portugalski", "nizozemski"],
+      "Baski govore euskara – jedini neindoeuropski jezik zapadne Europe."],
+    ["Koja je vjera najraširenija u Europi i gdje prevladavaju pravoslavci?",
+      ["kršćanstvo (72 %); pravoslavci na istoku i jugoistoku",
+       "kršćanstvo (72 %); pravoslavci na sjeveru",
+       "islam (72 %); pravoslavci na jugu"],
+      "Kršćani 72 %. Trik: sjever = protestanti, jug = katolici, istok = pravoslavci."]
+  ],
+  l9: [
+    ["Koja su četiri vala iseljavanja u Novi svijet?",
+      ["nakon geografskih otkrića; 19. i početak 20. st.; između ratova; nakon 2. svj. rata",
+       "19. st.; nakon geografskih otkrića; nakon 2. svj. rata; između ratova",
+       "između ratova; nakon 2. svj. rata; 1960-ih; 1990-ih"],
+      "Trik: jedrenjak → parobrod → između ratova → nakon rata."],
+    ["Zašto prvi val iseljavanja nije bio masovan?",
+      ["daleko je, a jedrenjaci su bili spori", "zbog dva svjetska rata", "zbog bolesti krumpira"],
+      "Prvi val (nakon geografskih otkrića) nije bio masovan – daleko, spori jedrenjaci."],
+    ["Što je omogućilo masovno iseljavanje u drugom valu (19. i početak 20. st.)?",
+      ["parobrodi", "jedrenjaci", "kontejneri", "brzi vlakovi"],
+      "U 2. valu parobrodi su omogućili masovno iseljavanje."],
+    ["Zašto su Irci masovno iseljavali?",
+      ["Velika glad – bolest krumpira", "filoksera – bolest vinove loze", "vinska klauzula"],
+      "Vrhunac sredinom 19. st. – Velika glad, uzrok je bila bolest krumpira, glavne hrane."],
+    ["Zašto su Dalmatinci iseljavali krajem 19. stoljeća?",
+      ["filoksera (bolest loze) i vinska klauzula", "Velika glad – bolest krumpira", "rat 1990-ih"],
+      "Kad je filoksera stigla u Dalmaciju i uvedena je vinska klauzula, nastala je gospodarska katastrofa i veliko iseljavanje."],
+    ["Koliko je ljudi iz hrvatskih zemalja otišlo od 1890. do 1914.?",
+      ["oko 500 000", "oko 10 milijuna", "oko 5 milijuna", "oko 80 milijuna"],
+      "1890.–1914. iz hrvatskih zemalja otišlo je oko 500 000 ljudi. (10 milijuna se odnosi na Irsku nakon 1700.)"],
+    ["Što je dijaspora?",
+      ["narod (ili dio naroda) koji živi izvan matične zemlje", "srasli gradovi", "narod koji je većina u svojoj državi"],
+      "Dijaspora = narod (ili dio naroda) koji živi izvan matične zemlje."],
+    ["Kamo se selilo od 1960-ih do 1980-ih?",
+      ["s juga, jugoistoka i istoka prema Srednjoj, Zapadnoj i Sjevernoj Europi",
+       "sa zapada i sjevera prema jugu i istoku Europe",
+       "iz pirenejskih država u Novi svijet"],
+      "Od 1960-ih do 1980-ih velika preseljavanja s juga, jugoistoka i istoka prema Srednjoj, Zapadnoj i Sjevernoj Europi."],
+    ["Koja je posljedica iseljavanja za Hrvatsku?",
+      ["gubitak mladih i brže starenje stanovništva", "poboljšana dobna i obrazovna struktura", "najveći udio stranaca u EU"],
+      "Emigracijske države izgubile su mlade radno sposobne ljude → brže starenje (npr. Hrvatska, Italija)."],
+    ["Što znači emigracija?",
+      ["odlazak (iseljavanje)", "dolazak (useljavanje)", "prirodni pad"],
+      "Trik: Emigracija = Exit (izlaz), Imigracija = In (ulaz)."],
+    ["Koja država EU ima najveći udio stranaca?",
+      ["Luksemburg", "Njemačka", "Španjolska", "Francuska"],
+      "Najveći udio stranaca ima Luksemburg. (Tri četvrtine stranaca živi u Njemačkoj, Španjolskoj, Francuskoj i Italiji.)"],
+    ["Koji su bili najpokretljiviji europski narodi?",
+      ["Irci, Židovi, Talijani i Hrvati", "Island, Norveška i Finska", "Baski i Romi"],
+      "Najpokretljiviji narodi: Irci, Židovi, Talijani i Hrvati (Hrvati od kraja 19. st.)."]
+  ],
+  l10: [
+    ["Koji su preduvjeti gospodarskog razvoja Europe?",
+      ["položaj, prirodna bogatstva, tehnologija, obrazovanje",
+       "planiranje obitelji, doseljavanje, starenje",
+       "jedrenjaci, parobrodi, kontejneri"],
+      "4 preduvjeta: povoljan geografski položaj, raznolika prirodna bogatstva, razvoj tehnologije, visoka obrazovanost."],
+    ["Koje su ključne riječi četiri industrijske revolucije, redom?",
+      ["parni stroj; nafta, struja, motor; automatizacija; internet",
+       "internet; automatizacija; parni stroj; nafta i struja",
+       "nafta i struja; parni stroj; internet; automatizacija"],
+      "Trik: para → benzin i struja → roboti → internet."],
+    ["Gdje je počela prva industrijska revolucija?",
+      ["u zapadnoj Europi", "u istočnoj Europi", "na Sredozemlju"],
+      "1. industrijska revolucija (kraj 18. / 19. st., parni stroj, ugljen) počela je u zapadnoj Europi."],
+    ["Što je urbanizacija?",
+      ["porast gradskog stanovništva i širenje gradskog načina života",
+       "srasli gradovi",
+       "proces razvoja i jačanja usluga"],
+      "Urbanizacija = porast broja gradskog stanovništva, veći udio gradskog u ukupnom stanovništvu i širenje gradskog načina života."],
+    ["Koja je razlika između aglomeracije i konurbacije?",
+      ["aglomeracija = grad + okolica; konurbacija = srasli gradovi",
+       "aglomeracija = srasli gradovi; konurbacija = grad + okolica",
+       "aglomeracija = satelitski gradovi; konurbacija = gradska regija"],
+      "Aglomeracija = grad + urbanizirana okolica (gradska regija). Konurbacija = srasli gradovi."],
+    ["Što je tercijarizacija?",
+      ["razvoj i jačanje tercijarnih djelatnosti (usluga)", "porast gradskog stanovništva", "preseljenje industrije u države s jeftinom radnom snagom"],
+      "Tercijarizacija = proces razvoja i jačanja tercijarnih djelatnosti (usluga)."],
+    ["Koje su djelatnosti u kvartarnom sektoru?",
+      ["znanost, istraživanje, obrazovanje", "trgovina, promet, turizam", "industrija, građevinarstvo", "poljoprivreda, šumarstvo, ribarstvo"],
+      "Trik: PRIroda – SEKunda tvornica – TERcija usluga – KVARtar pamet."],
+    ["Tko su glavni europski proizvođači nafte i plina i jesu li članice EU?",
+      ["Rusija, Norveška, UK – nisu članice EU", "Rusija, Norveška, UK – članice su EU", "Francuska, Španjolska, Italija – članice su EU"],
+      "Glavni proizvođači su Rusija, Norveška i UK – nisu članice EU, zato EU uvozi."],
+    ["Koja je država vodeća u svijetu po udjelu struje iz nuklearnih elektrana?",
+      ["Francuska", "Norveška", "Island", "Švicarska"],
+      "Francuska je vodeća u svijetu po udjelu struje iz nuklearki. Prva veća elektrana bila je 1956. u UK."],
+    ["Koja je najveća europska luka?",
+      ["Rotterdam", "Antwerpen", "Hamburg", "Marseille"],
+      "Rotterdam. Antwerpen je druga najprometnija."],
+    ["Gdje je nastao World Wide Web (www)?",
+      ["u CERN-u", "u ESA-i", "u Opatiji"],
+      "CERN (osnovan 1954.) najveći je znanstveni laboratorij na svijetu – ondje je nastao www."],
+    ["Do koje su najveće udaljenosti brzi vlakovi brži i jeftiniji od aviona?",
+      ["do 700 km", "do 200 km", "do 140 000 km"],
+      "Brzi vlakovi (više od 200 km/h) – do 700 km brži i jeftiniji od aviona."],
+    ["Koje su glavne ribolovne zemlje Europe?",
+      ["Norveška i Island", "Francuska i Italija", "Švicarska i Austrija"],
+      "Ribarstvo: Sjeverno i Norveško more (bogata planktonom); glavne ribolovne zemlje Norveška i Island."],
+    ["Koje su države bile najposjećenije turističke države (2018.)?",
+      ["Francuska, Španjolska, Italija", "Norveška, Island, Finska", "Poljska, Rumunjska, Bugarska"],
+      "Najposjećenije (2018.): Francuska, Španjolska, Italija."],
+    ["Kroz koje paneuropske koridore prolazi Hrvatska?",
+      ["Mediteranski, Zapadni Balkan – istočno Sredozemlje, Rajna – Dunav, Baltičko – Jadransko more",
+       "samo Mediteranski",
+       "samo Rajna – Dunav i Baltičko – Jadransko more"],
+      "Hrvatska je na 4 koridora: Mediteranski (Budimpešta – Zagreb – Rijeka), Zapadni Balkan – istočno Sredozemlje (Budimpešta – Osijek – BiH – Ploče), Rajna – Dunav (Dunav), Baltičko – Jadransko more (Rijeka – Split)."]
+  ],
+  l11: [
+    ["Gdje je gospodarska jezgra Europe?",
+      ["od juga Skandinavije do sjeverne Italije", "na istoku i jugoistoku", "od Islanda do Finske"],
+      "Gospodarska jezgra proteže se od juga Skandinavije do sjeverne Italije."],
+    ["Koji dio Europe je gospodarska periferija?",
+      ["istok i jugoistok", "zapad i sjever", "jug Skandinavije"],
+      "Istok i jugoistok = periferija."],
+    ["Kada su se razlike u razvijenosti Europe povećale?",
+      ["nakon prve industrijske revolucije", "nakon 1991.", "nakon geografskih otkrića"],
+      "Razlike su se povećale nakon prve industrijske revolucije."],
+    ["Koja je od ovih država najrazvijenija prema udjelu zaposlenih po sektorima?",
+      ["Njemačka (1 % – 40 % – 59 %)", "Poljska (9 % – 49 % – 42 %)", "Rumunjska (21 % – 47 % – 32 %)"],
+      "Što je veći tercijarni, a manji primarni sektor, država je razvijenija."],
+    ["Što je od navedenog pokazatelj gospodarske razvijenosti?",
+      ["BDP po stanovniku", "gustoća naseljenosti", "broj službenih jezika"],
+      "Pokazatelji: gospodarska struktura, BND, BDP, nacionalni dohodak i BDP po stanovniku."]
+  ]
+};
+
+/* Kartice: tablica „Pitanja za samoprovjeru“ iz sadrzaj.md + ključni pojmovi. */
+const KARTICE = [
+  ["l7", "Koliko država pripada Europi? Koje su euroazijske?", "44; Rusija, Turska, Azerbajdžan, Kazahstan, Gruzija"],
+  ["l7", "Zašto Europa ima toliko naroda?", "duga naseljenost, burna prošlost, valovi useljavanja"],
+  ["l7", "Što je demografski prijelaz?", "prijelaz s visoke rodnosti i smrtnosti na nisku rodnost i smrtnost"],
+  ["l7", "U kojem razdoblju prijelaza je prirodni porast najveći i zašto?", "tranzicijskom – smrtnost padne prije rodnosti"],
+  ["l7", "Razlika republike i monarhije?", "republika – izabrani predsjednik; monarhija – nasljedno i doživotno"],
+  ["l7", "Navedi 3 kneževine i 1 vojvodstvo.", "Andora, Monako, Lihtenštajn; Luksemburg"],
+  ["l7", "Što se dogodilo 1991. i 1993.?", "raspad SSSR-a (15 država) i Jugoslavije; mirno razdvajanje Čehoslovačke"],
+  ["l7", "Prosječna gustoća naseljenosti Europe?", "71 st./km²"],
+  ["l7", "Najgušće i najrjeđe naseljene države?", "Monako, Malta, Vatikan, San Marino; Island, Norveška, Finska"],
+  ["l7", "Što je gustoća naseljenosti?", "broj stanovnika na jednom km²"],
+  ["l7", "Kako je rastao broj država u Europi?", "11 → 21 → 32 → 44"],
+  ["l8", "Što čini prirodno kretanje?", "rodnost (natalitet) i smrtnost (mortalitet)"],
+  ["l8", "Što je populacijska politika? Tko ima najdužu tradiciju?", "skup mjera kojima država utječe na demografsku sliku; Francuska (od 1946.)"],
+  ["l8", "Gdje je više mladih, a gdje starih?", "mladih: sjever i istok; starih: jug, sredina, zapad"],
+  ["l8", "Koliki udio starih ima Hrvatska?", "23 %"],
+  ["l8", "Tri glavne skupine indoeuropskih jezika i gdje se govore?", "germanski (zapad, sjever), romanski (jug), slavenski (istok, jugoistok)"],
+  ["l8", "Koji jezici nisu indoeuropski?", "mađarski, finski, estonski, laponski, turski, baskijski, malteški"],
+  ["l8", "Koja država ima 4 službena jezika?", "Švicarska"],
+  ["l8", "Koja je vjera najraširenija i gdje su pravoslavci?", "kršćanstvo (72 %); istok i jugoistok"],
+  ["l8", "Prirodni prirast i prirodni pad?", "prirast: više rođenih nego umrlih; pad: više umrlih nego rođenih"],
+  ["l8", "Zaposleni po sektorima na zapadu i sjeveru (trik)?", "70 – 25 – 5: tercijarni – sekundarni – primarni"],
+  ["l9", "Četiri vala iseljavanja?", "nakon geografskih otkrića; 19. i početak 20. st.; između ratova; nakon 2. svj. rata"],
+  ["l9", "Zašto su Irci masovno iseljavali?", "Velika glad – bolest krumpira"],
+  ["l9", "Zašto su Dalmatinci iseljavali krajem 19. st.?", "filoksera (bolest loze) i vinska klauzula"],
+  ["l9", "Kamo se selilo 1960-ih do 1980-ih?", "s juga, jugoistoka i istoka prema Srednjoj, Zapadnoj i Sjevernoj Europi"],
+  ["l9", "Posljedica iseljavanja za Hrvatsku?", "gubitak mladih, brže starenje stanovništva"],
+  ["l9", "Što je dijaspora?", "narod (ili dio naroda) koji živi izvan matične zemlje"],
+  ["l9", "Emigracija i imigracija?", "emigracija = odlazak (Exit), imigracija = dolazak (In)"],
+  ["l10", "Preduvjeti gospodarskog razvoja?", "položaj, prirodna bogatstva, tehnologija, obrazovanje"],
+  ["l10", "Ključne riječi četiri industrijske revolucije?", "parni stroj; nafta, struja, motor; automatizacija; internet (4.0)"],
+  ["l10", "Što je urbanizacija?", "porast gradskog stanovništva i širenje gradskog načina života"],
+  ["l10", "Razlika aglomeracije i konurbacije?", "aglomeracija = grad + okolica; konurbacija = srasli gradovi"],
+  ["l10", "Što je tercijarizacija?", "razvoj i jačanje tercijarnih djelatnosti (usluga)"],
+  ["l10", "Glavni proizvođači nafte i plina? Jesu li u EU?", "Rusija, Norveška, UK; nisu"],
+  ["l10", "Najveća europska luka?", "Rotterdam"],
+  ["l10", "Hrvatski koridori?", "Mediteranski, Zapadni Balkan – istočno Sredozemlje, Rajna – Dunav, Baltičko – Jadransko more"],
+  ["l10", "Što je promet?", "prijevoz ljudi i dobara te prijenos energije i informacija"],
+  ["l10", "Četiri sektora djelatnosti?", "primarni (priroda), sekundarni (prerađuje), tercijarni (usluge), kvartarni (znanje)"],
+  ["l11", "Gdje je gospodarska jezgra Europe?", "od juga Skandinavije do sjeverne Italije"],
+  ["l11", "Koji je dio Europe periferija?", "istok i jugoistok"],
+  ["l11", "Kako struktura zaposlenih pokazuje razvijenost?", "što je veći tercijarni, a manji primarni sektor, država je razvijenija"]
+];
+
+const NAZIV_LEKCIJE = { l7: "Lekcija 7", l8: "Lekcija 8", l9: "Lekcija 9", l10: "Lekcija 10", l11: "Lekcija 11" };
+
+/* ---------- pomoćnici ---------- */
+const $ = (sel, el = document) => el.querySelector(sel);
+function promijesaj(niz) {
+  const a = niz.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+/* localStorage s prefiksom: početna stranica dijeli isti origin na GitHub Pages */
+const KLJUC = "zemljopis7:najbolje";
+function citajNajbolje() {
+  try { return JSON.parse(localStorage.getItem(KLJUC) || "{}") || {}; } catch (e) { return {}; }
+}
+function spremiNajbolje(obj) {
+  try { localStorage.setItem(KLJUC, JSON.stringify(obj)); } catch (e) { /* bez pamćenja */ }
+}
+let najbolje = citajNajbolje();
+
+/* ---------- kviz ---------- */
+const stanje = {}; // l -> { tocno, odgovoreno }
+
+function izgradiKviz(okvir) {
+  const l = okvir.dataset.l;
+  const pitanja = KVIZ[l];
+  stanje[l] = { tocno: 0, odgovoreno: 0 };
+  const n = pitanja.length;
+  okvir.innerHTML =
+    `<div class="kviz-glava">
+       <h3>Kviz – ${NAZIV_LEKCIJE[l]}</h3>
+       <div class="lvlbar"><div class="track" aria-hidden="true"><i></i></div>
+         <span class="lvlcount" aria-live="polite">Točno: 0 od ${n}</span></div>
+       <p class="najbolje"></p>
+     </div>` +
+    pitanja.map(([q, opcije, obj], i) => {
+      const redom = promijesaj(opcije.map((t, k) => ({ t, ok: k === 0 })));
+      return `<div class="pitanje">
+        <p class="q"><small>${i + 1}.</small>${esc(q)}</p>
+        <div class="opcije">${redom.map(o =>
+          `<button type="button" class="opt" data-ok="${o.ok ? 1 : 0}"><span class="zn" aria-hidden="true"></span><span>${esc(o.t)}</span></button>`
+        ).join("")}</div>
+        <p class="obj" aria-live="polite"><b></b>${esc(obj)}</p>
+      </div>`;
+    }).join("") +
+    `<div class="kviz-dno"><button type="button" class="ponovi">↻ Ponovi kviz</button><span class="poruka" aria-live="polite"></span></div>`;
+
+  okvir.querySelectorAll(".pitanje").forEach(p => {
+    p.addEventListener("click", e => {
+      const gumb = e.target.closest("button.opt");
+      if (!gumb || p.classList.contains("odg")) return;
+      odgovori(l, okvir, p, gumb);
+    });
+  });
+  $(".ponovi", okvir).addEventListener("click", () => {
+    izgradiKviz(okvir);
+    okvir.scrollIntoView({ block: "start" });
+    osvjeziUkupno();
+  });
+  osvjeziKviz(l, okvir);
+}
+
+function odgovori(l, okvir, p, gumb) {
+  const ok = gumb.dataset.ok === "1";
+  p.classList.add("odg");
+  p.querySelectorAll("button.opt").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.ok === "1") b.classList.add("tocno");
+    else if (b !== gumb) b.classList.add("ugaseno");
+  });
+  if (!ok) gumb.classList.add("krivo");
+  const obj = $(".obj", p);
+  obj.classList.add(ok ? "ok" : "no");
+  $("b", obj).textContent = ok ? "Točno!" : "Nije točno.";
+  const s = stanje[l];
+  s.odgovoreno++;
+  if (ok) s.tocno++;
+  osvjeziKviz(l, okvir);
+  osvjeziUkupno();
+}
+
+function osvjeziKviz(l, okvir) {
+  const n = KVIZ[l].length;
+  const s = stanje[l];
+  $(".track i", okvir).style.width = (100 * s.tocno / n) + "%";
+  $(".lvlcount", okvir).textContent = `Točno: ${s.tocno} od ${n}`;
+  if (s.odgovoreno === n) {
+    if ((najbolje[l] || 0) < s.tocno) { najbolje[l] = s.tocno; spremiNajbolje(najbolje); }
+    $(".poruka", okvir).textContent = s.tocno === n
+      ? "Sve točno – bravo!"
+      : `Gotovo: ${s.tocno} od ${n}. Pročitaj objašnjenja i ponovi kviz.`;
+  } else {
+    $(".poruka", okvir).textContent = "";
+  }
+  const nb = najbolje[l];
+  $(".najbolje", okvir).textContent = nb ? `Najbolji rezultat: ${nb} od ${n}` : "";
+  const pil = document.querySelector(`nav a[data-l="${l}"]`);
+  if (pil) pil.classList.toggle("done", nb === n);
+}
+
+function osvjeziUkupno() {
+  let t = 0, n = 0;
+  for (const l in KVIZ) { n += KVIZ[l].length; t += stanje[l] ? stanje[l].tocno : 0; }
+  $("#ukupnoTekst").textContent = `Kviz: ${t} od ${n} točno`;
+  $("#ukupnoTraka").style.width = (100 * t / n) + "%";
+}
+
+document.querySelectorAll(".kviz").forEach(izgradiKviz);
+osvjeziUkupno();
+
+/* ---------- sticky navigacija: aktivna pilula ---------- */
+(function () {
+  const nav = $("#nav");
+  const postaviVisinu = () => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px");
+  postaviVisinu();
+  window.addEventListener("resize", postaviVisinu);
+  const linkovi = [...nav.querySelectorAll("a")];
+  const poId = Object.fromEntries(linkovi.map(a => [a.getAttribute("href").slice(1), a]));
+  if (!("IntersectionObserver" in window)) return;
+  const obs = new IntersectionObserver(unosi => {
+    unosi.forEach(u => {
+      if (!u.isIntersecting) return;
+      linkovi.forEach(a => a.classList.remove("aktivna"));
+      const a = poId[u.target.id];
+      if (a) {
+        a.classList.add("aktivna");
+        const lijevo = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+        nav.scrollTo({ left: Math.max(0, lijevo), behavior: "smooth" });
+      }
+    });
+  }, { rootMargin: "-35% 0px -60% 0px" });
+  document.querySelectorAll("section[id]").forEach(s => obs.observe(s));
+})();
+
+/* ---------- kartice ---------- */
+(function () {
+  const karta = $("#karta"), kartaIn = $("#kartaIn");
+  const el = {
+    oznaka: $("#kartaOznaka"), pitanje: $("#kartaPitanje"), odgovor: $("#kartaOdgovor"),
+    brojac: $("#brojac"), igra: $("#karticeIgra"), kraj: $("#kraj"), krajTekst: $("#krajTekst"),
+    gP: $("#gumbiPitanje"), gO: $("#gumbiOdgovor"), ponovi: $("#ponoviNepoznate")
+  };
+  let filter = "sve", spil = [], poz = 0, znam = 0, nepoznate = [];
+
+  function kreni(indeksi) {
+    spil = promijesaj(indeksi);
+    poz = 0; znam = 0; nepoznate = [];
+    el.kraj.hidden = true; el.igra.hidden = false;
+    prikazi();
+  }
+  function sveZaFilter() {
+    return KARTICE.map((_, i) => i).filter(i => filter === "sve" || KARTICE[i][0] === filter);
+  }
+  function prikazi() {
+    const [l, q, a] = KARTICE[spil[poz]];
+    // vrati karticu licem bez animacije, da se novi odgovor ne vidi pri okretanju
+    karta.classList.add("bez-anim");
+    karta.classList.remove("okrenuta");
+    void karta.offsetWidth;
+    el.oznaka.textContent = NAZIV_LEKCIJE[l];
+    el.pitanje.textContent = q;
+    el.odgovor.textContent = a;
+    karta.classList.remove("bez-anim");
+    el.brojac.textContent = `Kartica ${poz + 1} od ${spil.length}`;
+    el.gP.hidden = false; el.gO.hidden = true;
+    kartaIn.setAttribute("aria-label", "Okreni karticu: " + q);
+  }
+  function okreni() {
+    const okr = karta.classList.toggle("okrenuta");
+    el.gP.hidden = okr; el.gO.hidden = !okr;
+  }
+  function dalje(zna) {
+    if (zna) znam++; else nepoznate.push(spil[poz]);
+    poz++;
+    if (poz < spil.length) { prikazi(); return; }
+    el.igra.hidden = true; el.kraj.hidden = false;
+    el.krajTekst.textContent = `Gotovo! Znam: ${znam} od ${spil.length}`;
+    el.ponovi.hidden = nepoznate.length === 0;
+    el.ponovi.textContent = `Ponovi samo nepoznate (${nepoznate.length})`;
+  }
+
+  kartaIn.addEventListener("click", okreni);
+  $("#okreni").addEventListener("click", okreni);
+  $("#znam").addEventListener("click", () => dalje(true));
+  $("#neznam").addEventListener("click", () => dalje(false));
+  el.ponovi.addEventListener("click", () => kreni(nepoznate));
+  $("#promijesaj").addEventListener("click", () => kreni(sveZaFilter()));
+  document.querySelectorAll("#filteri button").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("#filteri button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    kreni(sveZaFilter());
+  }));
+  kreni(sveZaFilter());
+})();
+</script>
+</body>
+</html>

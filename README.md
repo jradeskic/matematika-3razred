@@ -12,6 +12,17 @@ te veliko početno slovo, č i ć, ije i je, glasove i slova, rečenicu, vrste r
 
 Sve preko `<script src>`, nema buildanja, nema dependencyja osim Google Fonts CDN-a.
 
+## Zemljopis 7. razred (zasebna stranica)
+
+`zemljopis-7/index.html` je samostalna stranica za učenje (opća obilježja Europe, lekcije
+7–11), s poveznicom iz zaglavlja početne stranice. Sav HTML, CSS i JS je u toj jednoj
+datoteci. Po lekciji ima sažetak „u jednoj rečenici“, ključne pojmove, tablice, trikove za
+pamćenje, okvir „Zapamti“ i kviz s višestrukim odabirom (objašnjenje nakon odgovora). U lekciji
+7 je SVG skica krivulje demografskog prijelaza, a na kraju kartice za brzo ponavljanje (filter
+po lekciji, „Ponovi samo nepoznate“). Sadržaj je preuzet isključivo iz sažetka lekcija; netočne
+opcije u kvizu također su podaci iz sažetka. Najbolji rezultat kviza pamti se u `localStorage`
+pod ključem `zemljopis7:najbolje`, odvojeno od profila početne stranice.
+
 ## Objava na GitHub Pages
 
 1. Napravi novi javni repozitorij na GitHubu, npr. `matematika-3razred`.
