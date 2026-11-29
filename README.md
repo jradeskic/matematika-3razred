@@ -23,14 +23,21 @@ datoteci. Namijenjena je učenju svih pet lekcija u jednom navratu:
   sama označi kad se riješi njezin kviz.
 - Svaka lekcija ima tri sloja. **Moraš znati** je uvijek vidljiv: rečenica, pojmovi iz okvira
   u udžbeniku, jedna skica (demografski prijelaz, kompas jezika i vjera, četiri vala
-  iseljavanja, četiri industrijske revolucije, stupci sektora), trik, uputa za kartu i
-  „Zapamti“. **Dobro je znati** (tablice) i **Detalji** su sklopljeni.
-- **Kviz** s višestrukim odabirom: brzi (5–8 ključnih pitanja po lekciji, popis `BRZI`) ili
-  cijeli (66 pitanja), s objašnjenjem nakon odgovora.
-- **Kartice** s filterom po lekciji. Kartice s „Ne znam“ pamte se do jutra (filter Nepoznate).
+  iseljavanja, četiri industrijske revolucije, stupci sektora), okvir **Zašto?** s lancima
+  uzrok → posljedica, trik, uputa za kartu i „Zapamti“. **Dobro je znati** (tablice) i
+  **Detalji** su sklopljeni.
+- **Priča svih pet lekcija**: sedam koraka koji povezuju lekcije u jednu nit (demografski
+  prijelaz → starenje → migracije → jezgra i periferija).
+- **Kviz** s višestrukim odabirom: brzi (6–9 ključnih pitanja po lekciji, uključujući pitanja
+  „zašto“, popis `BRZI`) ili cijeli (77 pitanja), s objašnjenjem nakon odgovora.
+- **Kartice** (54) s filterom po lekciji. Kartice s „Ne znam“ pamte se do jutra (filter
+  Nepoznate).
+- **Rječnik teških riječi** (40 pojmova).
 
-Sadržaj je preuzet isključivo iz sažetka lekcija; netočne opcije u kvizu također su podaci iz
-sažetka. Napredak se pamti u `localStorage` pod ključevima `zemljopis7:put`,
+Izvori: sažetak lekcija i fotografije stranica udžbenika (za objašnjenja „zašto“). Netočne
+opcije u kvizu također su podaci iz tih izvora. Rječnik je jedina iznimka: to su opća
+objašnjenja riječi, a stranica ih tako i označava. Napredak se pamti u `localStorage` pod
+ključevima `zemljopis7:put`,
 `zemljopis7:najbolje` i `zemljopis7:nepoznate`, odvojeno od profila početne stranice.
 
 ## Objava na GitHub Pages

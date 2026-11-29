@@ -150,6 +150,21 @@
   .zapamti ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
   .zapamti li{margin:0;background:#fff;border:2px solid #f2b8b5;border-radius:999px;padding:4px 14px;font-weight:700;font-size:17px}
 
+  .zasto{border:3px solid var(--plum);border-radius:16px;background:#f5f0fc;padding:12px 14px;margin:14px 0}
+  .zasto h4{margin:0 0 6px;color:var(--plum);font-size:19px}
+  .zasto dl{margin:0;display:grid;gap:10px}
+  .zasto dt{font-weight:800}
+  .zasto dd{margin:2px 0 0;font-size:17px}
+  .zasto .izvor{font-size:14px;color:var(--muted);margin:8px 0 0}
+  .prica{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;counter-reset:p}
+  .prica li{counter-increment:p;margin:0;display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+  .prica li::before{content:counter(p);flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--plum);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .prica .tag{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:1px 7px;margin-right:6px}
+  .rjecnik{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0}
+  .rjecnik div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+  .rjecnik dt{font-weight:800}
+  .rjecnik dt small{font-weight:700;color:var(--muted);font-size:13px;margin-left:6px}
+  .rjecnik dd{margin:2px 0 0;font-size:17px}
   .napomena{background:var(--sand);border-radius:12px;padding:10px 14px;font-size:17px;color:var(--muted)}
 
   details.vise{border:2px solid var(--line);border-radius:16px;background:#fff;padding:0 16px;margin:14px 0 0}
@@ -306,7 +321,7 @@
   <h1>Zemljopis 7. razreda<br>Opća obilježja Europe</h1>
   <p>Lekcije 7–11 u jednom navratu: za svaku lekciju samo ono što moraš znati, jedna skica i brzi kviz, a na kraju kartice.</p>
   <div class="ukupno">
-    <span id="putTekst">Put učenja: 0 od 7</span>
+    <span id="putTekst">Put učenja: 0 od 8</span>
     <div class="track" aria-hidden="true"><i id="putTraka"></i></div>
   </div>
 </header>
@@ -318,14 +333,16 @@
   <a href="#l9" data-l="l9">L9 Migracije</a>
   <a href="#l10" data-l="l10">L10 Gospodarstvo</a>
   <a href="#l11" data-l="l11">L11 Razvijenost</a>
+  <a href="#prica" data-l="prica">Priča</a>
   <a href="#kartice" data-l="kartice">Kartice</a>
+  <a href="#rjecnik">Rječnik</a>
 </nav>
 
 <!-- ================= PUT UČENJA ================= -->
 <section id="put">
   <div class="put">
     <h2>Put učenja</h2>
-    <p>Oko 2 i pol sata, svakih 25 minuta 5 minuta pauze. Udžbenik se otvara samo za karte.</p>
+    <p>Oko 2 i pol do 3 sata, svakih 25 minuta 5 minuta pauze. Udžbenik se otvara samo za karte.</p>
     <h4>Svaka lekcija (20–25 min)</h4>
     <ol class="koraci-ucenja">
       <li><span><b>Pročitaj okvir „Moraš znati“</b> – i ništa više (3–4 min).</span></li>
@@ -333,6 +350,7 @@
       <li><span><b>Riješi brzi kviz</b>, pa pročitaj objašnjenja samo za pogreške (10 min).</span></li>
       <li><span><b>Pokaži na karti</b> u udžbeniku ono što piše u zelenom okviru (3 min).</span></li>
     </ol>
+    <p>Ljubičasti okvir <b>„Zašto?“</b> u „Moraš znati“ objašnjava uzroke – ono što razumiješ puno se lakše pamti. Nepoznate riječi potraži u <a href="#rjecnik">rječniku</a>.</p>
     <p>„Dobro je znati“ i „Detalji“ otvaraj samo ako ostane vremena ili ako te kviz nešto pita, a ne znaš.</p>
     <h4>Redom – kvačica kad je gotovo</h4>
     <ul class="popis-put" id="popisPut">
@@ -341,6 +359,7 @@
       <li data-k="l9"><button type="button" class="kvacica" aria-pressed="false" aria-label="Lekcija 9 gotova"></button><a href="#l9">Lekcija 9 – Migracije <small>20 min</small></a></li>
       <li data-k="l10"><button type="button" class="kvacica" aria-pressed="false" aria-label="Lekcija 10 gotova"></button><a href="#l10">Lekcija 10 – Gospodarstvo <small>25 min</small></a></li>
       <li data-k="l11"><button type="button" class="kvacica" aria-pressed="false" aria-label="Lekcija 11 gotova"></button><a href="#l11">Lekcija 11 – Razvijenost <small>10 min</small></a></li>
+      <li data-k="prica"><button type="button" class="kvacica" aria-pressed="false" aria-label="Priča pročitana"></button><a href="#prica">Priča svih pet lekcija: pročitaj i ispričaj <small>5 min</small></a></li>
       <li data-k="kartice"><button type="button" class="kvacica" aria-pressed="false" aria-label="Kartice gotove"></button><a href="#kartice">Kartice: sve, pa nepoznate dok ne ostane nijedna <small>25 min</small></a></li>
       <li data-k="ujutro"><button type="button" class="kvacica" aria-pressed="false" aria-label="Jutarnje ponavljanje gotovo"></button><a href="#kartice">Ujutro: nepoznate kartice i okviri „Zapamti“ <small>10 min</small></a></li>
     </ul>
@@ -368,6 +387,16 @@
       <div class="pojam"><dt>Demografski prijelaz</dt><dd>Prijelaz s visoke rodnosti i visoke smrtnosti na nisku rodnost i nisku smrtnost. Europa ga je prošla u oko 150 godina.</dd></div>
     </dl>
 
+    <div class="zasto">
+      <h4>❓ Zašto?</h4>
+      <dl>
+        <div><dt>Zašto u Europi ima toliko naroda?</dt><dd>Europa je dugo naseljena → imala je burnu prošlost → stizali su valovi useljavanja s drugih kontinenata (Indoeuropljani, velika seoba naroda) → nastalo je mnogo naroda i jezika.</dd></div>
+        <div><dt>Zašto je u 19. stoljeću naglo porastao broj stanovnika?</dt><dd>Znanost i medicina smanjile su smrtnost, osobito dojenčadi → rodnost je ostala visoka → rađa se puno više ljudi nego što umire. To je tranzicijsko razdoblje sa skice.</dd></div>
+        <div><dt>Zašto se broj država mijenjao?</dt><dd>Granice su mijenjali osvajački ratovi i oslobodilački pokreti pokorenih naroda. 1991. su neravnopravnost naroda, ograničene slobode, nedemokratičnost i gospodarska kriza srušili SSSR i Jugoslaviju.</dd></div>
+        <div><dt>Zašto je negdje gusto, a negdje rijetko naseljeno?</dt><dd>Povoljna klima, nizine, riječne doline i morska obala privlače ljude → gusto. Hladni sjever i područja iznad 500 m → rijetko.</dd></div>
+      </dl>
+      <p class="izvor">Prema udžbeniku.</p>
+    </div>
     <figure class="skica">
       <svg viewBox="0 0 640 360" role="img" aria-labelledby="svgNaslov svgOpis">
         <title id="svgNaslov">Krivulja demografskog prijelaza</title>
@@ -520,6 +549,17 @@
       <div class="pojam"><dt>Etnički, jezični i vjerski mozaik</dt><dd>Govori se više od 120 jezika. Najviše je kršćana (72 %).</dd></div>
     </dl>
 
+    <div class="zasto">
+      <h4>❓ Zašto?</h4>
+      <dl>
+        <div><dt>Zašto je prirodni prirast nizak?</dt><dd>Planiranje obitelji → manje djece. Sve više starih → više umrlih. Malo rođenih i više umrlih → nizak prirast, a u mnogim državama i prirodni pad.</dd></div>
+        <div><dt>Zašto Europa stari?</dt><dd>Rodnost je već desetljećima niska (a s juga i jugoistoka ljudi se i iseljavaju) → sve je manje mladih → nedostajat će radne snage, a briga o starima postaje glavni problem.</dd></div>
+        <div><dt>Zašto države provode populacijsku politiku?</dt><dd>Kad se dugo rađa malo djece, nakon nekoliko generacija stanovništvo ozbiljno ostari → država mjerama (novac, dopust, vrtići) potiče rađanje. Neke države ublažavaju pad i doseljavanjem mladih.</dd></div>
+        <div><dt>Zašto Europljani žive dugo?</dt><dd>Visok životni standard: kvalitetna prehrana, zdravstvena zaštita, dobro stanovanje i manje teških fizičkih poslova.</dd></div>
+        <div><dt>Zašto se govori toliko jezika?</dt><dd>Doseljavanje plemena i naroda iz Azije, migracije i promjene granica stvorili su jezični i etnički mozaik.</dd></div>
+      </dl>
+      <p class="izvor">Prema udžbeniku.</p>
+    </div>
     <figure class="skica">
       <svg viewBox="0 0 400 330" role="img" aria-labelledby="kompasNaslov">
         <title id="kompasNaslov">Kompas jezika i vjera: sjever – germanski jezici i protestanti, jug – romanski jezici i katolici, istok – slavenski jezici i pravoslavci</title>
@@ -664,6 +704,16 @@
       <div class="pojam"><dt>Emigracija i imigracija</dt><dd>Emigracija = odlazak (iseljavanje). Imigracija = dolazak (useljavanje).</dd></div>
     </dl>
 
+    <div class="zasto">
+      <h4>❓ Zašto?</h4>
+      <dl>
+        <div><dt>Zašto su ljudi odlazili, a zašto su dolazili?</dt><dd>Odlazili su zbog prenaseljenosti, manjka zemlje, siromaštva, gladi i ratova. Privlačili su ih plodno tlo, povoljna klima, posao i sloboda.</dd></div>
+        <div><dt>Zašto je 2. val bio masovan?</dt><dd>Parobrodi su putovanje preko oceana učinili lakšim → mogli su otići mnogi. Tjerali su ih nedostatak zemlje, ukidanje kmetstva, siromaštvo i glad.</dd></div>
+        <div><dt>Zašto su Dalmatinci iseljavali?</dt><dd>Filoksera uništi vinograde u Južnoj i Zapadnoj Europi → dalmatinsko vino se odlično prodaje (od vina živi 50–80 % ljudi) → bolest stigne i u Dalmaciju, a uvedena je i vinska klauzula (vidi <a href="#rjecnik">rječnik</a>) → gospodarska katastrofa → iseljavanje.</dd></div>
+        <div><dt>Zašto je „privremeni rad“ postao trajan?</dt><dd>Razvijeni zapad je imao posla → radnici s juga i istoka dolaze → nakon nekoliko godina dovedu obitelji → ostaju zauvijek. Hrvatska time gubi mlade i brže stari.</dd></div>
+      </dl>
+      <p class="izvor">Prema udžbeniku.</p>
+    </div>
     <figure class="skica">
       <ol class="koraci" aria-label="Četiri vala iseljavanja u Novi svijet">
         <li><span class="ikona" aria-hidden="true">⛵</span><b>1. val</b>nakon geografskih otkrića – nije masovno: daleko, spori jedrenjaci</li>
@@ -764,6 +814,17 @@
       <div class="pojam"><dt>Aglomeracija i konurbacija</dt><dd>Aglomeracija = grad + urbanizirana okolica. Konurbacija = srasli gradovi.</dd></div>
     </dl>
 
+    <div class="zasto">
+      <h4>❓ Zašto?</h4>
+      <dl>
+        <div><dt>Zašto je Europa najrazvijeniji kontinent?</dt><dd>Povoljan položaj + prirodna bogatstva + obrazovanje + tehnologija. Natjecanje među državama poticalo je razvoj tehnologije → sve gospodarske grane su visoko razvijene.</dd></div>
+        <div><dt>Zašto većina ljudi danas radi u uslugama?</dt><dd>Strojevi su zamijenili radnike u poljoprivredi i industriji (automatizacija) → dio radnika prelazi u usluge → to je tercijarizacija.</dd></div>
+        <div><dt>Zašto rastu gradovi?</dt><dd>Industrija → ljudi napuštaju poljoprivredu i sele se u gradove (urbanizacija). Nova industrija ide ondje gdje su kupci i radnici → gradovi se šire u aglomeracije i konurbacije.</dd></div>
+        <div><dt>Zašto su luke toliko važne?</dt><dd>Europa ovisi o uvozu sirovina i energije → industrija se razvija uz prometnice, osobito uz luke.</dd></div>
+        <div><dt>Zašto Norveška i Island ribare?</dt><dd>Okolna mora bogata su ribom (puno planktona), a obradive zemlje je malo.</dd></div>
+      </dl>
+      <p class="izvor">Prema udžbeniku.</p>
+    </div>
     <figure class="skica">
       <ol class="koraci" aria-label="Četiri industrijske revolucije">
         <li><span class="ikona" aria-hidden="true">🚂</span><b>1.</b>kraj 18. / 19. st. – parni stroj, ugljen; počela u zapadnoj Europi</li>
@@ -879,6 +940,14 @@
       <div class="pojam provjeri"><dt>Polarizacija</dt><dd>Okupljanje razvoja u nekoliko središta. <i>Provjeri definiciju u udžbeniku.</i></dd></div>
     </dl>
 
+    <div class="zasto">
+      <h4>❓ Zašto?</h4>
+      <dl>
+        <div><dt>Zašto je zapad jezgra, a istok periferija?</dt><dd>Industrijska revolucija počela je na zapadu → zapad se brže razvijao. Dok je zapad ulazio u drugu industrijsku revoluciju, na istoku i jugoistoku tek su se ukidali feudalni odnosi → razlike su se povećale.</dd></div>
+        <div><dt>Zašto je Njemačka razvijenija od Rumunjske?</dt><dd>U Njemačkoj 59 % ljudi radi u uslugama, a 1 % u poljoprivredi. U Rumunjskoj samo 32 % radi u uslugama, a 21 % u poljoprivredi.</dd></div>
+      </dl>
+      <p class="izvor">Prema udžbeniku.</p>
+    </div>
     <figure class="skica">
       <div class="stupci" role="img" aria-label="Zaposleni po sektorima: Njemačka 1, 40 i 59 posto; Poljska 9, 49 i 42 posto; Rumunjska 21, 47 i 32 posto">
         <div class="stupac-red"><div class="ime">Njemačka</div>
@@ -928,6 +997,21 @@
   </details>
 </section>
 
+<!-- ================= PRIČA ================= -->
+<section id="prica">
+  <h2><span class="num">🔗</span>Priča svih pet lekcija</h2>
+  <p>Lekcije su zapravo jedna priča. Pročitaj je, pa je ispričaj naglas u nekoliko rečenica – ako to možeš, razumiješ sve lekcije.</p>
+  <ol class="prica">
+    <li><span><span class="tag">L7</span>Europa je dugo naseljena i ima burnu prošlost → zato ima mnogo naroda, jezika i država.</span></li>
+    <li><span><span class="tag">L7</span>U 19. stoljeću medicina smanji smrtnost, a rodnost ostane visoka → broj ljudi naglo raste. Kasnije padne i rodnost → demografski prijelaz je završen.</span></li>
+    <li><span><span class="tag">L8</span>Sada se rađa malo djece → Europa raste najsporije i stari. Države zato populacijskom politikom potiču rađanje.</span></li>
+    <li><span><span class="tag">L9</span>Ljudi su se uvijek selili za boljim životom: prvo u Novi svijet (četiri vala), a od 1960-ih s juga i istoka prema bogatom zapadu i sjeveru.</span></li>
+    <li><span><span class="tag">L9</span>Bogate države tako dobiju mlade radnike, a države iz kojih se odlazi, poput Hrvatske, brže stare.</span></li>
+    <li><span><span class="tag">L10</span>Zapad je bogat jer je ondje počela industrijska revolucija. Danas većina ljudi radi u uslugama (tercijarizacija), a promet povezuje cijeli kontinent.</span></li>
+    <li><span><span class="tag">L11</span>Zato je gospodarska jezgra od juga Skandinavije do sjeverne Italije, a istok i jugoistok su periferija – i zato se ljudi sele baš prema zapadu.</span></li>
+  </ol>
+</section>
+
 <!-- ================= KARTICE ================= -->
 <section id="kartice">
   <h2><span class="num">★</span>Kartice za brzo ponavljanje</h2>
@@ -965,6 +1049,54 @@
       <button type="button" id="promijesaj">Promiješaj sve</button>
     </div>
   </div>
+</section>
+
+<!-- ================= RJEČNIK ================= -->
+<section id="rjecnik">
+  <h2><span class="num">Aa</span>Rječnik teških riječi</h2>
+  <p class="napomena">Opća objašnjenja riječi koje se pojavljuju u lekcijama. Nisu prepisana iz udžbenika – služe samo da se tekst lakše razumije.</p>
+  <dl class="rjecnik">
+    <div><dt>agnostik<small>L8</small></dt><dd>osoba koja smatra da se ne može znati postoji li Bog</dd></div>
+    <div><dt>ateist<small>L8</small></dt><dd>osoba koja ne vjeruje u Boga</dd></div>
+    <div><dt>autohton<small>L7</small></dt><dd>domaći, starosjedilački – živi na nekom području od davnina</dd></div>
+    <div><dt>automatizacija<small>L10</small></dt><dd>strojevi sami obavljaju poslove koje su prije radili ljudi</dd></div>
+    <div><dt>BDP (bruto domaći proizvod)<small>L11</small></dt><dd>vrijednost svih proizvoda i usluga koje se u državi proizvedu u jednoj godini</dd></div>
+    <div><dt>BND (bruto nacionalni dohodak)<small>L11</small></dt><dd>sličan BDP-u, ali broji ono što zarade stanovnici i tvrtke te države, i u inozemstvu</dd></div>
+    <div><dt>demografski<small>L7</small></dt><dd>koji se odnosi na stanovništvo (broj, rođenja, smrti, dob)</dd></div>
+    <div><dt>dojenčad<small>L7</small></dt><dd>djeca do prve godine života</dd></div>
+    <div><dt>E-ceste<small>L10</small></dt><dd>glavne europske ceste, označene slovom E i brojem</dd></div>
+    <div><dt>euroazijski<small>L7</small></dt><dd>koji je dijelom u Europi, a dijelom u Aziji</dd></div>
+    <div><dt>feudalni odnosi<small>L11</small></dt><dd>srednjovjekovni odnosi u kojima seljaci (kmetovi) obrađuju zemlju vlastelina i ovise o njemu</dd></div>
+    <div><dt>filoksera<small>L9</small></dt><dd>bolest vinove loze; uzrokuje je sitna uš koja napada korijen, pa trs propada</dd></div>
+    <div><dt>globalizacija<small>L10</small></dt><dd>povezivanje cijelog svijeta trgovinom, prometom i informacijama</dd></div>
+    <div><dt>hidroenergija<small>L10</small></dt><dd>energija vode, najčešće rijeka, koja pokreće elektrane</dd></div>
+    <div><dt>industrijalizacija<small>L10</small></dt><dd>razvoj i širenje industrije</dd></div>
+    <div><dt>jedrenjak<small>L9</small></dt><dd>brod koji pokreće vjetar u jedrima</dd></div>
+    <div><dt>kmetstvo<small>L9</small></dt><dd>odnos u kojem kmet obrađuje gospodarevu zemlju i mora mu davati dio uroda i rada; ukidanjem kmetstva seljaci postaju slobodni</dd></div>
+    <div><dt>konjunktura<small>L9</small></dt><dd>razdoblje kad se nečega dobro prodaje i dobro zarađuje</dd></div>
+    <div><dt>kontejner<small>L10</small></dt><dd>veliki metalni sanduk iste veličine u cijelom svijetu, za prijevoz robe brodom, vlakom ili kamionom</dd></div>
+    <div><dt>koridor<small>L10</small></dt><dd>glavni prometni pravac (ceste, pruge, rijeke)</dd></div>
+    <div><dt>metropola<small>L10</small></dt><dd>vrlo velik grad, glavno središte države ili regije</dd></div>
+    <div><dt>migracija<small>L9</small></dt><dd>preseljenje stanovništva s jednog mjesta na drugo</dd></div>
+    <div><dt>nacionalna manjina<small>L7</small></dt><dd>pripadnici naroda koji u nekoj državi nisu većina</dd></div>
+    <div><dt>neteritorijalni narod<small>L8</small></dt><dd>narod koji nema svoje područje ni državu, nego živi raspršen u mnogim državama</dd></div>
+    <div><dt>Novi svijet<small>L9</small></dt><dd>kontinenti do kojih su Europljani stigli nakon geografskih otkrića – Amerika i Australija</dd></div>
+    <div><dt>obnovljivi izvor energije<small>L10</small></dt><dd>izvor koji se ne troši, nego se obnavlja (voda, sunce, vjetar)</dd></div>
+    <div><dt>parlament<small>L7</small></dt><dd>skupština izabranih zastupnika koja donosi zakone; u Hrvatskoj je to Sabor</dd></div>
+    <div><dt>parobrod<small>L9</small></dt><dd>brod koji pokreće parni stroj – brži i veći od jedrenjaka</dd></div>
+    <div><dt>periferija<small>L11</small></dt><dd>rubni dio koji zaostaje za središtem (jezgrom)</dd></div>
+    <div><dt>plankton<small>L10</small></dt><dd>sitna bića koja lebde u moru i hrana su ribama</dd></div>
+    <div><dt>po stanovniku<small>L11</small></dt><dd>ukupni iznos podijeljen s brojem stanovnika – tako se mogu usporediti velike i male države</dd></div>
+    <div><dt>prinos<small>L10</small></dt><dd>količina uroda s jedne površine</dd></div>
+    <div><dt>produktivnost<small>L10</small></dt><dd>koliko se proizvede u odnosu na uloženi rad (broj radnika)</dd></div>
+    <div><dt>pronatalitetna politika<small>L8</small></dt><dd>politika koja potiče rađanje</dd></div>
+    <div><dt>stagnacija<small>L7</small></dt><dd>zastoj – kad nema ni rasta ni pada</dd></div>
+    <div><dt>suverena država<small>L7</small></dt><dd>samostalna država koja sama odlučuje o sebi</dd></div>
+    <div><dt>tranzicija<small>L7</small></dt><dd>prijelaz iz jednog stanja u drugo</dd></div>
+    <div><dt>tranzicijski procesi<small>L8</small></dt><dd>prijelaz bivših socijalističkih država na demokraciju i tržišno gospodarstvo, nakon 1990.</dd></div>
+    <div><dt>vinska klauzula<small>L9</small></dt><dd>odredba trgovinskog ugovora Austro-Ugarske i Italije (1891.) koja je pustila jeftinije talijansko vino u Monarhiju, pa se dalmatinsko vino slabije prodavalo</dd></div>
+    <div><dt>višenacionalna država<small>L8</small></dt><dd>država u kojoj živi više ravnopravnih naroda</dd></div>
+  </dl>
 </section>
 
 </div>
@@ -1040,7 +1172,13 @@ const KVIZ = {
       "Najgušće su male države Monako, Malta, Vatikan i San Marino, zatim Nizozemska i Belgija."],
     ["Koje su europske države najrjeđe naseljene?",
       ["Island, Norveška, Finska", "Nizozemska i Belgija", "Monako, Malta, Vatikan"],
-      "Najrjeđe su naseljeni Island, Norveška i Finska."]
+      "Najrjeđe su naseljeni Island, Norveška i Finska."],
+    ["Zašto je u 19. stoljeću naglo porastao broj stanovnika Europe?",
+      ["smrtnost se smanjila (znanost, medicina), a rodnost je ostala visoka", "rodnost se povećala, a smrtnost je ostala visoka", "doselilo se mnogo ljudi iz Novog svijeta"],
+      "Znanost i medicina smanjile su smrtnost, osobito dojenčadi, a rodnost je ostala visoka – zato se rađalo puno više ljudi nego što je umiralo."],
+    ["Zašto su se granice europskih država često mijenjale?",
+      ["zbog osvajačkih ratova i oslobodilačkih pokreta pokorenih naroda", "zbog demografskog prijelaza", "zbog iseljavanja u Novi svijet"],
+      "Prema udžbeniku, granice su često mijenjane zbog osvajačkih ratova i oslobodilačkih pokreta pokorenih naroda."]
   ],
   l8: [
     ["Kako se stručno zovu rodnost i smrtnost?",
@@ -1107,7 +1245,16 @@ const KVIZ = {
       ["kršćanstvo (72 %); pravoslavci na istoku i jugoistoku",
        "kršćanstvo (72 %); pravoslavci na sjeveru",
        "islam (72 %); pravoslavci na jugu"],
-      "Kršćani 72 %. Trik: sjever = protestanti, jug = katolici, istok = pravoslavci."]
+      "Kršćani 72 %. Trik: sjever = protestanti, jug = katolici, istok = pravoslavci."],
+    ["Zašto Europa stari?",
+      ["desetljećima je rodnost niska, a s juga i jugoistoka ljudi su se i iseljavali", "smrtnost je naglo porasla zbog ratova", "doseljava se mnogo mladih ljudi"],
+      "Starenje je posljedica višedesetljetne niske rodnosti, a u Južnoj i Jugoistočnoj Europi i iseljavanja. Doseljavanje mladih starenje ublažava."],
+    ["Zašto države provode populacijsku politiku?",
+      ["rađa se malo djece, pa bi stanovništvo nakon nekoliko generacija ozbiljno ostarjelo", "imaju previše stanovnika", "žele da se ljudi isele u Novi svijet"],
+      "Poticajnim mjerama države povećavaju rodnost i sprječavaju prirodno smanjenje broja stanovnika koje može prouzročiti ozbiljno starenje."],
+    ["Zašto Europljani žive dugo?",
+      ["visok životni standard: prehrana, zdravstvo, stanovanje, lakši poslovi", "jer je rodnost niska", "jer u Europi ima nešto više žena"],
+      "Visok životni standard (kvalitetna prehrana, zdravstvena zaštita, prikladno stanovanje, manje teških fizičkih poslova) produljio je život. Žena je više jer žive dulje, a ne obrnuto."]
   ],
   l9: [
     ["Koja su četiri vala iseljavanja u Novi svijet?",
@@ -1149,7 +1296,13 @@ const KVIZ = {
       "Najveći udio stranaca ima Luksemburg. (Tri četvrtine stranaca živi u Njemačkoj, Španjolskoj, Francuskoj i Italiji.)"],
     ["Koji su bili najpokretljiviji europski narodi?",
       ["Irci, Židovi, Talijani i Hrvati", "Island, Norveška i Finska", "Baski i Romi"],
-      "Najpokretljiviji narodi: Irci, Židovi, Talijani i Hrvati (Hrvati od kraja 19. st.)."]
+      "Najpokretljiviji narodi: Irci, Židovi, Talijani i Hrvati (Hrvati od kraja 19. st.)."],
+    ["Zašto je „privremeni rad“ stranih radnika često postao trajno preseljenje?",
+      ["nakon nekoliko godina doveli su i svoje obitelji", "zbog filoksere", "jer su se odmah vratili u matične države"],
+      "Strani radnici nakon nekoliko godina u novu domovinu često dovode obitelji – privremeni rad se tako pretvara u trajno preseljenje."],
+    ["Zašto se dalmatinsko vino isprva odlično prodavalo (velika konjunktura)?",
+      ["filoksera je uništila vinograde u Južnoj i Zapadnoj Europi, a dalmatinski još nisu bili zahvaćeni", "zbog vinske klauzule", "zbog parobroda"],
+      "Dok je filoksera uništavala vinograde drugdje, Dalmacija je iskoristila povoljne uvjete na tržištu vina. Vinska klauzula i dolazak bolesti donijeli su poslije katastrofu."]
   ],
   l10: [
     ["Koji su preduvjeti gospodarskog razvoja Europe?",
@@ -1206,7 +1359,16 @@ const KVIZ = {
       ["Mediteranski, Zapadni Balkan – istočno Sredozemlje, Rajna – Dunav, Baltičko – Jadransko more",
        "samo Mediteranski",
        "samo Rajna – Dunav i Baltičko – Jadransko more"],
-      "Hrvatska je na 4 koridora: Mediteranski (Budimpešta – Zagreb – Rijeka), Zapadni Balkan – istočno Sredozemlje (Budimpešta – Osijek – BiH – Ploče), Rajna – Dunav (Dunav), Baltičko – Jadransko more (Rijeka – Split)."]
+      "Hrvatska je na 4 koridora: Mediteranski (Budimpešta – Zagreb – Rijeka), Zapadni Balkan – istočno Sredozemlje (Budimpešta – Osijek – BiH – Ploče), Rajna – Dunav (Dunav), Baltičko – Jadransko more (Rijeka – Split)."],
+    ["Zašto je dio radnika prešao u tercijarni sektor (usluge)?",
+      ["strojevi su zamijenili radnike u poljoprivredi i industriji", "zbog bolesti krumpira", "jer su nestale tvornice zbog filoksere"],
+      "Promjene u sekundarnim i primarnim djelatnostima (strojevi, automatizacija) omogućile su prelazak dijela radne snage u usluge – to je tercijarizacija."],
+    ["Zašto su luke važne za europsku industriju?",
+      ["Europa ovisi o uvozu sirovina i energije", "Europa ne proizvodi dovoljno hrane", "zbog ribarstva u Sredozemlju"],
+      "Europska industrija velikim dijelom ovisi o uvozu sirovina i energije, zato se razvija uz prometnice, osobito uz luke. Hranu Europa ne uvozi, nego čak izvozi."],
+    ["Zašto se nova industrija veže uz gradove?",
+      ["ondje su kupci i radnici", "ondje su izvori sirovina", "ondje je najjeftinija radna snaga"],
+      "Nova industrija nije vezana za izvore energije i sirovina, nego za naselja s mnogo stanovnika – potencijalnih kupaca i radnika."]
   ],
   l11: [
     ["Gdje je gospodarska jezgra Europe?",
@@ -1223,7 +1385,10 @@ const KVIZ = {
       "Što je veći tercijarni, a manji primarni sektor, država je razvijenija."],
     ["Što je od navedenog pokazatelj gospodarske razvijenosti?",
       ["BDP po stanovniku", "gustoća naseljenosti", "broj službenih jezika"],
-      "Pokazatelji: gospodarska struktura, BND, BDP, nacionalni dohodak i BDP po stanovniku."]
+      "Pokazatelji: gospodarska struktura, BND, BDP, nacionalni dohodak i BDP po stanovniku."],
+    ["Zašto je zapad Europe razvijeniji od istoka i jugoistoka?",
+      ["industrijska revolucija počela je na zapadu, a na istoku i jugoistoku dulje su trajali feudalni odnosi", "na zapadu ima više naroda i jezika", "zbog iseljavanja u Novi svijet"],
+      "Zapad se zbog ranije industrijske revolucije brže razvijao; kad je ušao u drugu industrijsku revoluciju, na istoku i jugoistoku tek su se ukidali feudalni odnosi."]
   ]
 };
 
@@ -1269,21 +1434,34 @@ const KARTICE = [
   ["l10", "Četiri sektora djelatnosti?", "primarni (priroda), sekundarni (prerađuje), tercijarni (usluge), kvartarni (znanje)"],
   ["l11", "Gdje je gospodarska jezgra Europe?", "od juga Skandinavije do sjeverne Italije"],
   ["l11", "Koji je dio Europe periferija?", "istok i jugoistok"],
-  ["l11", "Kako struktura zaposlenih pokazuje razvijenost?", "što je veći tercijarni, a manji primarni sektor, država je razvijenija"]
+  ["l11", "Kako struktura zaposlenih pokazuje razvijenost?", "što je veći tercijarni, a manji primarni sektor, država je razvijenija"],
+  ["l7", "Zašto je u 19. st. naglo porastao broj stanovnika?", "smrtnost se smanjila (znanost, medicina), a rodnost je ostala visoka"],
+  ["l7", "Zašto su se granice država često mijenjale?", "osvajački ratovi i oslobodilački pokreti pokorenih naroda"],
+  ["l7", "Zašto je negdje gusto, a negdje rijetko naseljeno?", "gusto: klima, nizine, riječne doline, obala; rijetko: hladni sjever i iznad 500 m"],
+  ["l8", "Zašto je prirodni prirast nizak?", "planiranje obitelji → manja rodnost; više starih → veća smrtnost"],
+  ["l8", "Zašto Europa stari?", "desetljećima niska rodnost, a na jugu i jugoistoku i iseljavanje"],
+  ["l8", "Zašto države provode populacijsku politiku?", "malo rođenih → stanovništvo bi ozbiljno ostarjelo; zato potiču rađanje"],
+  ["l8", "Zašto Europljani žive dugo?", "visok životni standard: prehrana, zdravstvo, stanovanje, lakši poslovi"],
+  ["l9", "Zašto je 2. val iseljavanja bio masovan?", "parobrodi; nedostatak zemlje, ukidanje kmetstva, siromaštvo, glad"],
+  ["l9", "Zašto je privremeni rad postao trajno preseljenje?", "radnici su doveli obitelji"],
+  ["l10", "Zašto većina ljudi danas radi u uslugama?", "strojevi su zamijenili radnike u poljoprivredi i industriji → tercijarizacija"],
+  ["l10", "Zašto su luke važne?", "Europa ovisi o uvozu sirovina i energije"],
+  ["l10", "Zašto rastu gradovi?", "industrija privlači ljude iz poljoprivrede; nova industrija ide gdje su kupci i radnici"],
+  ["l11", "Zašto je zapad jezgra, a istok periferija?", "industrijska revolucija počela je na zapadu; na istoku su dulje trajali feudalni odnosi"]
 ];
 
 
 /* Brzi kviz: indeksi ključnih pitanja iz KVIZ (ono što je u okviru „Moraš znati“). */
 const BRZI = {
-  l7:  [0, 2, 4, 5, 7, 10, 13],
-  l8:  [0, 2, 3, 4, 7, 13, 17],
-  l9:  [0, 3, 4, 6, 7, 8, 9],
-  l10: [0, 1, 3, 4, 5, 7, 8, 14],
-  l11: [0, 1, 2, 3, 4]
+  l7:  [0, 2, 4, 5, 7, 10, 16, 17],
+  l8:  [0, 2, 3, 7, 13, 17, 18, 19],
+  l9:  [0, 2, 3, 4, 6, 7, 8, 12, 13],
+  l10: [0, 1, 4, 5, 7, 14, 15, 16, 17],
+  l11: [0, 1, 2, 3, 4, 5]
 };
 
 const NAZIV_LEKCIJE = { l7: "Lekcija 7", l8: "Lekcija 8", l9: "Lekcija 9", l10: "Lekcija 10", l11: "Lekcija 11" };
-const PUT_KORACI = ["l7", "l8", "l9", "l10", "l11", "kartice", "ujutro"];
+const PUT_KORACI = ["l7", "l8", "l9", "l10", "l11", "prica", "kartice", "ujutro"];
 
 /* ---------- pomoćnici ---------- */
 const $ = (sel, el = document) => el.querySelector(sel);
