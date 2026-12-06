@@ -227,7 +227,8 @@ function gotova(W, oznaka) {
   l.zagonetke.forEach(z => N.zagonetkaPrijedjena(l, z.id));
   N.kvizZavrsen(l, l.kviz.length, l.kviz.length, []);
 }
-const redovi = W => [...W.document.querySelectorAll(".lekcija-red")];
+// samo redovi probnih tema (8, 9); prave lekcije teme 2 su takodjer na pocetnoj
+const redovi = W => [...W.document.querySelectorAll(".lekcija-red")].filter(r => /^[89]\./.test(r.dataset.oznaka));
 provjera("pocetna prikazuje sve lekcije sa stanjem", async ucitaj => {
   const W = await ucitaj(); probne(W, "9.1", "9.2"); W.KEMIJA.prikazi();
   jednako(redovi(W).map(r => r.dataset.stanje), ["nova", "nova"], "obje nove");
@@ -364,9 +365,12 @@ provjera("kraj lekcije ima sve dijelove", async ucitaj => {
 provjera("kviz objasnjava odabranu krivu opciju", async ucitaj => {
   const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz");
   const q = l.kviz.find(x => x.id === kl(W, ".kviz-pitanje").dataset.id);
-  kl(W, 'button.opcija[data-tocno="0"]').click();
+  // opcije su promijesane: odabrana kriva opcija se trazi po tekstu gumba, ne uzima se prva kriva
+  const gumb = kl(W, 'button.opcija[data-tocno="0"]');
+  const odabrana = q.opcije.find(o => !o.tocno && o.tekst === gumb.textContent);
+  gumb.click();
   const tekst = kl(W, ".objasnjenje").textContent;
-  istina(tekst.includes(q.opcije.find(o => !o.tocno).objasnjenje), "objasnjenje odabrane");
+  istina(odabrana && tekst.includes(odabrana.objasnjenje), "objasnjenje odabrane");
   istina(tekst.includes(q.opcije.find(o => o.tocno).objasnjenje), "objasnjenje tocne");
   istina([...W.document.querySelectorAll("button.opcija")].every(b => b.disabled), "sve disabled");
 });
@@ -386,6 +390,92 @@ provjera("kartice lekcije ne znam zakazuje karticu", async ucitaj => {
   const W = await ucitaj(); await otvori(W, "#lekcija/9.1/kartice");
   kl(W, "#okreni").click(); kl(W, "#ne-znam").click();
   jednako(JSON.parse(W.localStorage.getItem("kemija7:raspored"))["k:9.1-k01"].kutija, 0, "kutija");
+});
+
+/* ---------- sadrzaj teme 2 ---------- */
+// svaki task lekcije dodaje svoj redak; provjere ispod vrijede za svaku lekciju iz tablice
+const OCEKIVANO = {
+  "2.1": { udzbenik: 7, zamke: ["isparavanje-hlapljenje", "organsko-prirodno"] }
+};
+function lekcijeTeme2(W) {
+  return Object.keys(OCEKIVANO).map(o => {
+    const l = W.KEMIJA.nadjiLekciju(o);
+    istina(l, "lekcija " + o + " postoji");
+    return [o, l, OCEKIVANO[o]];
+  });
+}
+provjera("lekcije teme 2 su ispravne", async ucitaj => {
+  const W = await ucitaj();
+  istina(W.KEMIJA.teme.some(t => t.broj === 2), "tema 2 postoji");
+  for (const [o, l] of lekcijeTeme2(W)) {
+    jednako(l.tema, 2, o + " tema");
+    jednako(W.KEMIJA.provjeriLekciju(l), [], o + " provjeriLekciju");
+  }
+});
+provjera("lekcije imaju sva pitanja iz udzbenika", async ucitaj => {
+  const W = await ucitaj();
+  for (const [o, l, e] of lekcijeTeme2(W)) {
+    jednako(l.udzbenik.length, e.udzbenik, o + " broj pitanja");
+    jednako(l.udzbenik.map(u => u.broj), Array.from({ length: e.udzbenik }, (_, i) => i + 1), o + " brojevi");
+  }
+});
+provjera("zamke su na svom mjestu", async ucitaj => {
+  const W = await ucitaj();
+  for (const [o, l, e] of lekcijeTeme2(W)) {
+    jednako(l.zagonetke.filter(z => z.zamka).map(z => z.zamka.id).sort(), e.zamke.slice().sort(), o + " zamke");
+  }
+});
+provjera("racunski odgovori su tocni", async ucitaj => {
+  const W = await ucitaj();
+  for (const [o, l, e] of lekcijeTeme2(W)) {
+    Object.keys(e.racun || {}).forEach(broj => {
+      const u = l.udzbenik[broj - 1];
+      istina(u && u.racun && typeof u.racun.odgovor === "string", o + "/" + broj + " ima racun");
+      istina(u.racun.odgovor.includes(e.racun[broj]), o + "/" + broj + ": odgovor \"" + u.racun.odgovor + "\" ne sadrzi \"" + e.racun[broj] + "\"");
+    });
+  }
+});
+provjera("id-evi su jedinstveni kroz cijelu temu", async ucitaj => {
+  const W = await ucitaj();
+  const t = W.KEMIJA.teme.find(t => t.broj === 2);
+  istina(t && t.lekcije.length, "tema 2 ima lekcije");
+  const vidjeni = new Set(), dupli = [];
+  const biljezi = id => { if (vidjeni.has(id)) dupli.push(id); vidjeni.add(id); };
+  t.lekcije.forEach(l => {
+    l.zagonetke.forEach(z => { biljezi(z.id); if (z.zamka) biljezi("zamka:" + z.zamka.id); });
+    l.kviz.forEach(q => biljezi(q.id));
+    l.kartice.forEach(k => biljezi(k.id));
+  });
+  jednako(dupli, [], "ponovljeni id-evi");
+});
+provjera("svaka lekcija teme 2 se iscrta bez greske", async ucitaj => {
+  const W = await ucitaj(), d = W.document, greske = [];
+  W.onerror = (poruka) => { greske.push(String(poruka)); };
+  const glavno = () => d.getElementById("glavno");
+  const puno = (opis) => istina(glavno() && glavno().innerHTML.trim() !== "", opis + ": #glavno je prazan");
+  for (const [o, l] of lekcijeTeme2(W)) {
+    W.location.hash = "#lekcija/" + o; await cekaj(80);
+    puno(o + " lekcija");
+    for (let i = 0; i < l.zagonetke.length; i++) {
+      jednako(d.querySelector(".zagonetka").dataset.id, l.zagonetke[i].id, o + " zagonetka " + (i + 1));
+      d.querySelector("button.nagadanje[data-samo]").click();
+      istina(!d.querySelector(".otkriveno").hidden, o + " zagonetka " + (i + 1) + " otkrivena");
+      d.querySelector("#dalje").click();
+    }
+    await cekaj(80);
+    jednako(W.location.hash, "#lekcija/" + o + "/kraj", o + " nakon zadnje zagonetke");
+    puno(o + " kraj");
+    W.location.hash = "#lekcija/" + o + "/kviz"; await cekaj(80);
+    puno(o + " kviz");
+    for (let i = 0; i < l.kviz.length; i++) {
+      d.querySelector('button.opcija[data-tocno="1"]').click();
+      d.querySelector("#kviz-dalje").click();
+    }
+    istina(d.querySelector(".kviz-rezultat"), o + " kviz zavrsava rezultatom");
+    W.location.hash = "#lekcija/" + o + "/kartice"; await cekaj(80);
+    puno(o + " kartice");
+  }
+  jednako(greske, [], "greske u stranici");
 });
 
 /* ---------- pokretanje ---------- */
