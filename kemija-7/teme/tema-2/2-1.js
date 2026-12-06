@@ -214,7 +214,7 @@ KEMIJA.lekcija({
 
   morasZnati: [
     "<b>Tvari (supstancije)</b> izgrađuju predmete i tijela. Tvari zauzimaju prostor i imaju masu. I zrak je tvar.",
-    "<b>Prirodne tvari:</b> drvo, metal, voda, nafta, vapnenac, bjelančevine, masti, ugljikohidrati. <b>Umjetne (sintetičke):</b> staklo, plastika, guma, sapuni, deterdženti.",
+    "<b>Prirodne tvari:</b> drvo, metal, voda, nafta, vapnenac, bjelančevine, masti, ugljikohidrati. <b>Umjetne (sintetičke):</b> staklo, plastika, guma, sapuni, deterdženti; novije su biorazgradiva plastika i karbonska vlakna.",
     "<b>Organske tvari:</b> svima je zajednički ugljik (masti i ulja, bjelančevine, ugljikohidrati, nafta, alkohol, plastika, deterdženti). <b>Anorganske:</b> voda, zrak, kuhinjska sol, sumpor, željezo.",
     "Organsko nije isto što i prirodno: plastika je <b>organska i umjetna</b>.",
     "Tri agregacijska stanja i znakovi: <b>čvrsto (<i>s</i>)</b>, <b>tekuće (<i>l</i>)</b>, <b>plinovito (<i>g</i>)</b>. Stanje ovisi o vrsti tvari, temperaturi i tlaku.",
@@ -391,7 +391,7 @@ KEMIJA.lekcija({
         { tekst: "Iz vodene pare u zraku, koja se kondenzira na hladnom ogledalu.", tocno: true, objasnjenje: "Točno. Čestice pare udaraju o hladno ogledalo, uspore se i privlačenje ih skupi u kapljice – kondenzacija." },
         { tekst: "Staklo ogledala propušta vlagu iz zida.", objasnjenje: "Staklo ne propušta vodu. Kapljice dolaze iz zraka u kupaonici." },
         { tekst: "Vodena para na ogledalu pretvorila se u led.", objasnjenje: "Ogledalo je hladnije od zraka, ali nije ispod 0 °C – zato nastaju kapljice tekuće vode, a ne led." },
-        { tekst: "Ogledalo je sublimiralo.", objasnjenje: "Ogledalo se ne mijenja. Sublimacija je prijelaz čvrste tvari u plinovitu, a ovdje plin prelazi u tekućinu." }
+        { tekst: "Iz bijele „pare“ koja se vidi u kupaonici – to je vodena para.", objasnjenje: "Bijela „magla“ nije vodena para: to su već sitne kapljice nastale kondenzacijom. Prava vodena para je nevidljiva – njezine su čestice jako udaljene." }
       ]
     },
     {
@@ -428,7 +428,7 @@ KEMIJA.lekcija({
       id: "2.1-q15", vrsta: "pojam",
       pitanje: "Što znači piktogram opasnosti na kojem je nacrtana boca u crvenom rombu?",
       opcije: [
-        { tekst: "Plin pod tlakom – u spremniku je jako stisnut plin.", tocno: true, objasnjenje: "Točno. Takav piktogram ima npr. boca plina za roštilj ili plinsko kuhalo. Spremnik se ne smije zagrijavati jer bi mogao puknuti." },
+        { tekst: "Plin pod tlakom – u spremniku je jako stisnut (često i ukapljen) plin.", tocno: true, objasnjenje: "Točno. Takav piktogram ima npr. boca plina za roštilj ili plinsko kuhalo; u njoj je plin pod tlakom toliko stisnut da je dijelom ukapljen. Spremnik se ne smije zagrijavati jer bi mogao puknuti." },
         { tekst: "Zapaljiva tekućina.", objasnjenje: "Zapaljivost se označava piktogramom s plamenom. Boca u rombu znači plin pod tlakom." },
         { tekst: "Otrovna tvar.", objasnjenje: "Otrovnost se označava piktogramom s lubanjom. Boca u rombu znači plin pod tlakom." }
       ]
@@ -438,7 +438,7 @@ KEMIJA.lekcija({
   kartice: [
     { id: "2.1-k01", prednja: "Što je tvar?", straznja: "Ono od čega su izgrađeni predmeti i tijela. Tvari zauzimaju prostor i imaju masu." },
     { id: "2.1-k02", prednja: "Zašto je zrak tvar?", straznja: "Zato što zauzima prostor i ima masu (napumpana lopta teža je od ispuhane)." },
-    { id: "2.1-k03", prednja: "Navedi tri prirodne i tri umjetne tvari.", straznja: "Prirodne: npr. drvo, voda, nafta (i metal, vapnenac, masti…). Umjetne: npr. staklo, plastika, guma (i sapuni, deterdženti)." },
+    { id: "2.1-k03", prednja: "Navedi tri prirodne i tri umjetne tvari.", straznja: "Prirodne: npr. drvo, voda, nafta (i metal, vapnenac, masti…). Umjetne: npr. staklo, plastika, guma (i sapuni, deterdženti, a od novijih biorazgradiva plastika i karbonska vlakna)." },
     { id: "2.1-k04", prednja: "Što je zajedničko svim organskim tvarima?", straznja: "Ugljik. Organske su npr. masti i ulja, bjelančevine, ugljikohidrati, nafta, alkohol, plastika." },
     { id: "2.1-k05", prednja: "Plastika: prirodna ili umjetna? Organska ili anorganska?", straznja: "Umjetna i organska. Organsko nije isto što i prirodno." },
     { id: "2.1-k06", prednja: "Znakovi agregacijskih stanja?", straznja: "<i>s</i> – čvrsto (<i>solid</i>), <i>l</i> – tekuće (<i>liquid</i>), <i>g</i> – plinovito (<i>gas</i>)." },
