@@ -440,7 +440,8 @@ const OCEKIVANO = {
   "2.2": { udzbenik: 4, zamke: ["fizikalno-kemijsko"] },
   "2.3": { udzbenik: 5, zamke: ["smjesa-spoj", "element-molekula"] },
   "2.4": { udzbenik: 7, zamke: ["homogena-cista", "magla-dim"] },
-  "2.5": { udzbenik: 7, zamke: ["udio-masa-smjese"], racun: { 1: "45,1 kg", 2: "0,14 kg", 3: "1,68 t", 4: "0,36 %", 5: "23,75 g", 6: "38,1 L", 7: "7,69 %" } }
+  "2.5": { udzbenik: 7, zamke: ["udio-masa-smjese"], racun: { 1: "45,1 kg", 2: "0,14 kg", 3: "1,68 t", 4: "0,36 %", 5: "23,75 g", 6: "38,1 L", 7: "7,69 %" } },
+  "2.6": { udzbenik: 7, zamke: ["taljenje-otapanje", "topljivost-otapalo"], racun: { 5: "376 g" } }
 };
 function lekcijeTeme2(W) {
   return Object.keys(OCEKIVANO).map(o => {
