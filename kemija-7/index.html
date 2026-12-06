@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kemija 7. razred</title>
+<meta name="description" content="Učenje kemije za 7. razred: zagonetke iz svakodnevice, kratki kvizovi i kartice za ponavljanje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d2b3a;
+    --paper:#fffdf7;
+    --reakcija:#0e9aa7;   /* glavni naglasak: tirkiz */
+    --plamen:#f08a24;     /* upozorenje, zamke */
+    --ljubicasta:#7b4fc4;
+    --tocno:#2f9e5f;
+    --krivo:#e0544f;
+    --line:#dcd6c6;
+    --muted:#6b7686;
+    --sand:#f1eee2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:400 19px/1.6 "Nunito",system-ui,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    overflow-wrap:anywhere;
+  }
+  a{color:var(--reakcija)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+  header.vrh{display:flex;align-items:center;gap:14px;padding:20px 0 10px;flex-wrap:wrap}
+  .natrag{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
+    border:2px solid var(--ink);border-radius:999px;background:#fff;
+    color:var(--ink);font-weight:700;text-decoration:none;font-size:17px;
+  }
+  .natrag:active{background:var(--plamen)}
+  header.vrh h1{font:800 clamp(28px,7vw,44px)/1.1 "Baloo 2",cursive;margin:0}
+  button,.gumb{min-height:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="vrh">
+    <a class="natrag" href="../">← Natrag</a>
+    <h1>Kemija 7</h1>
+  </header>
+  <main id="glavno"></main>
+</div>
+
+<!-- Redoslijed skripti (svaki task dodaje svoju oznaku na pravo mjesto):
+     osnova, pohrana, provjera, crtezi, kartice, kviz, kraj, lekcija, pocetna,
+     zatim teme/tema-2/tema.js i 2-1.js ... 2-6.js, na kraju KEMIJA.pokreni(). -->
+<script src="js/osnova.js"></script>
+<script>KEMIJA.pokreni();</script>
+</body>
+</html>
