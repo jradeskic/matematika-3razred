@@ -496,7 +496,7 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "Svojstvo tvari da se otapa u vodi ili u alkoholu.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
         { tekst: "Svojstvo tvari da reagira u dodiru s nekom drugom tvari.", tocno: true, objasnjenje: "Točno. Primjeri su zapaljivost alkohola i hrđanje željeza." },
-        { tekst: "Svojstvo tvari da ima određenu gustoću.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
+        { tekst: "Svojstvo tvari da ima određenu gustoću.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je, a tvar ostaje ista." }
       ]
     },
     {
