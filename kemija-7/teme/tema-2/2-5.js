@@ -435,6 +435,126 @@ KEMIJA.lekcija({
         { tekst: "samo u plinovitom", objasnjenje: "I za tekuće smjese – na bocama piše „% vol.“." },
         { tekst: "u svim stanjima jednako", objasnjenje: "Udžbenik kaže da se volumni udio najčešće upotrebljava za tekuće i plinovite smjese." }
       ]
+    },
+    {
+      id: "2.5-q15", vrsta: "pojam",
+      pitanje: "Koja rečenica točno opisuje <b>maseni udio</b> sastojka u smjesi?",
+      opcije: [
+        { tekst: "Maseni udio sastojka u smjesi izražava se omjerom mase tog sastojka i mase drugoga sastojka u smjesi.", objasnjenje: "To je poznata zamka: u nazivniku mora biti masa <b>cijele smjese</b>, a ne masa drugog sastojka (npr. vode)." },
+        { tekst: "Maseni udio sastojka u smjesi izražava se omjerom mase tog sastojka i mase smjese.", tocno: true, objasnjenje: "Točno. Dio cijele smjese koji čini sastojak dobije se kad masu sastojka podijelimo masom smjese." },
+        { tekst: "Maseni udio sastojka u smjesi izražava se zbrojem mase tog sastojka i mase smjese.", objasnjenje: "Udio je omjer, dakle dijeljenje, a ne zbroj. Zbrajanjem bi dobili broj veći od mase smjese." },
+        { tekst: "Maseni udio sastojka u smjesi izražava se omjerom volumena tog sastojka i volumena smjese.", objasnjenje: "To je definicija <b>volumnog</b> udjela (<i>φ</i>). Maseni udio računa se iz masa." }
+      ]
+    },
+    {
+      id: "2.5-q16", vrsta: "pojam",
+      pitanje: "Koja je formula za <b>maseni udio</b> sastojka u smjesi?",
+      opcije: [
+        { tekst: "<i>w</i>(sastojak; smjesa) = <i>m</i>(smjesa) / <i>m</i>(sastojak)", objasnjenje: "Obrnuto je: masa smjese u brojniku dala bi broj veći od 1, a maseni udio je uvijek manji od 1." },
+        { tekst: "<i>w</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa)", objasnjenje: "To je formula za volumni udio, a on se označava s <i>φ</i>, ne s <i>w</i>." },
+        { tekst: "<i>w</i>(sastojak; smjesa) = <i>m</i>(sastojak) / <i>m</i>(smjesa)", tocno: true, objasnjenje: "Točno. Masa sastojka u brojniku, masa cijele smjese u nazivniku." },
+        { tekst: "<i>w</i>(sastojak; smjesa) = <i>m</i>(sastojak) / <i>m</i>(otapalo)", objasnjenje: "Dijeli se masom cijele smjese, a ne samo masom otapala (to je česta greška)." }
+      ]
+    },
+    {
+      id: "2.5-q17", vrsta: "pojam",
+      pitanje: "Koji je opis smjese <b>kvalitativan</b>?",
+      opcije: [
+        { tekst: "Smoothie sadrži 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.", objasnjenje: "To je kvantitativan opis, jer kaže koliko čega ima u smjesi." },
+        { tekst: "Smoothie sadrži povrće, voće, sjemenke, biljno ulje i vodu.", tocno: true, objasnjenje: "Točno. Kvalitativan opis navodi samo sastojke koji čine smjesu, bez količina." },
+        { tekst: "Smoothie sadrži 150 g banane, 100 g jagoda i 50 g špinata.", objasnjenje: "Navedene su mase, dakle količine sastojaka. To je kvantitativan opis." },
+        { tekst: "Smoothie sadrži dvostruko više voća nego povrća.", objasnjenje: "Ovaj opis uspoređuje količine, a kvalitativan opis navodi samo sastojke, bez ikakvih količina." }
+      ]
+    },
+    {
+      id: "2.5-q18", vrsta: "pojam",
+      pitanje: "Dovrši rečenicu: Budući da je masa svakoga sastojka manja od mase smjese, vrijednost masenoga udjela pojedinoga sastojka uvijek je …",
+      opcije: [
+        { tekst: "veća od jedan.", objasnjenje: "Dio ne može biti veći od cjeline, pa broj veći od 1 uvijek znači grešku u računu." },
+        { tekst: "jednaka jedan.", objasnjenje: "Jednak jedan bio bi samo kad bi sastojak bio cijela smjesa, a smjesa ima barem dva sastojka." },
+        { tekst: "manja od jedan.", tocno: true, objasnjenje: "Točno. Manji broj podijeljen većim daje rezultat manji od 1." },
+        { tekst: "manja od nula.", objasnjenje: "Masa nikad nije negativna, pa ni maseni udio ne može biti manji od nule." }
+      ]
+    },
+    {
+      id: "2.5-q19", vrsta: "pojam",
+      pitanje: "Koja je formula za <b>volumni udio</b> sastojka u smjesi?",
+      opcije: [
+        { tekst: "<i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa)", tocno: true, objasnjenje: "Točno. Volumen sastojka podijeljen volumenom cijele smjese." },
+        { tekst: "<i>φ</i>(sastojak; smjesa) = <i>m</i>(sastojak) / <i>m</i>(smjesa)", objasnjenje: "To je formula za maseni udio, a on se označava s <i>w</i>." },
+        { tekst: "<i>φ</i>(sastojak; smjesa) = <i>V</i>(smjesa) / <i>V</i>(sastojak)", objasnjenje: "Obrnuto je: volumen smjese u brojniku dao bi broj veći od 1." },
+        { tekst: "<i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(otapalo)", objasnjenje: "Dijeli se volumenom cijele smjese, a ne samo volumenom otapala (npr. vode)." }
+      ]
+    },
+    {
+      id: "2.5-q20", vrsta: "pojam",
+      pitanje: "Što je <b>volumni udio</b> sastojka u smjesi?",
+      opcije: [
+        { tekst: "Količnik volumena sastojka i volumena otapala.", objasnjenje: "Dijeli se volumenom cijele smjese, a ne samo volumenom otapala." },
+        { tekst: "Količnik mase sastojka i mase smjese.", objasnjenje: "To je maseni udio (<i>w</i>), a on se računa iz masa." },
+        { tekst: "Količnik volumena sastojka i volumena smjese.", tocno: true, objasnjenje: "Točno. Označava se malim grčkim slovom <i>φ</i> („fi“)." },
+        { tekst: "Zbroj volumena svih sastojaka smjese.", objasnjenje: "Zbroj volumena sastojaka nije udio: udio je omjer (dijeljenje), a ne zbroj." }
+      ]
+    },
+    {
+      id: "2.5-q21", vrsta: "pojam",
+      pitanje: "Koja je tvrdnja o iskazivanju sastava smjese <b>točna</b>?",
+      opcije: [
+        { tekst: "Vrijednost masenoga udjela najčešće se iskazuje u postotcima.", tocno: true, objasnjenje: "Točno. Dobivena se vrijednost množi brojem 100 i iza nje se stavlja znak %." },
+        { tekst: "Vrijednost masenoga udjela iskazuje se u gramima.", objasnjenje: "Maseni udio je omjer dviju masa u istoj jedinici, pa se jedinica pokrati i nema je. Grami su jedinica mase." },
+        { tekst: "Vrijednost masenoga udjela može biti veća od 100 %.", objasnjenje: "Ne može: sastojak je dio smjese, pa je njegov maseni udio manji od 1, odnosno od 100 %." },
+        { tekst: "Vrijednost masenoga udjela iskazuje se u litrama.", objasnjenje: "Litra je jedinica volumena. Maseni udio nema jedinicu, a najčešće se piše u postotcima." }
+      ]
+    },
+    {
+      id: "2.5-q22", vrsta: "pojam",
+      pitanje: "Što je istina o volumenu smjese nekih tekućina (npr. vode i alkohola)?",
+      opcije: [
+        { tekst: "Ukupni volumen smjese manji je od zbroja volumena pojedinih sastojaka.", tocno: true, objasnjenje: "Točno. To se zbiva zbog ulaska čestica jednoga sastojka u prostor između čestica drugoga." },
+        { tekst: "Ukupni volumen smjese veći je od zbroja volumena pojedinih sastojaka.", objasnjenje: "Čestice se ne udaljavaju: dio ih ulazi u prostor među druge čestice, pa je volumen manji, ne veći." },
+        { tekst: "Ukupni volumen smjese uvijek je jednak zbroju volumena pojedinih sastojaka.", objasnjenje: "Ne uvijek: 50 mL vode i 50 mL alkohola daju oko 96 mL. Uvijek se zbrajaju samo mase." },
+        { tekst: "Ukupni volumen smjese manji je jer se dio sastojaka pri miješanju uništi.", objasnjenje: "Ništa se ne uništi: masa smjese jednaka je zbroju masa. Čestice samo gušće zauzmu prostor." }
+      ]
+    },
+    {
+      id: "2.5-q23", vrsta: "pojam",
+      pitanje: "Koja je tvrdnja o masenom udjelu <b>netočna</b>?",
+      opcije: [
+        { tekst: "Iza oznake <i>w</i> u zagradi se navodi naziv ili simbol sastojka.", objasnjenje: "Ovo je točna tvrdnja, npr. <i>w</i>(voda) ili <i>w</i>(NaCl). Traži se netočna." },
+        { tekst: "Maseni udio sastojka računa se kao omjer mase sastojka i mase smjese.", objasnjenje: "Ovo je točna tvrdnja i ujedno definicija masenoga udjela. Traži se netočna." },
+        { tekst: "Maseni udio sastojka može biti veći od jedan ako ga ima puno u smjesi.", tocno: true, objasnjenje: "Ovo je netočna tvrdnja, pa je to traženi odgovor: masa sastojka uvijek je manja od mase smjese, pa je udio uvijek manji od jedan." },
+        { tekst: "Maseni udio najčešće se iskazuje u postotcima.", objasnjenje: "Ovo je točna tvrdnja: udio se pomnoži sa 100 i doda znak %. Traži se netočna." }
+      ]
+    },
+    {
+      id: "2.5-q24", vrsta: "pojam",
+      pitanje: "U formuli za volumni udio, što označava slovo <i>V</i>?",
+      opcije: [
+        { tekst: "masa", objasnjenje: "Masa se označava slovom <i>m</i>. Slovo <i>V</i> označava volumen." },
+        { tekst: "gustoća", objasnjenje: "Gustoća nije u ovoj formuli. Slovo <i>V</i> označava volumen." },
+        { tekst: "volumen", tocno: true, objasnjenje: "Točno. <i>V</i>(sastojak) je volumen sastojka, a <i>V</i>(smjesa) volumen cijele smjese." },
+        { tekst: "volumni udio", objasnjenje: "Volumni udio označava se grčkim slovom <i>φ</i>, a <i>V</i> je volumen." }
+      ]
+    },
+    {
+      id: "2.5-q25", vrsta: "pojam",
+      pitanje: "U vrećici mase 2,2 g ima 3,3 mg vitamina B<sub>1</sub>. Što treba napraviti prije računanja masenoga udjela?",
+      opcije: [
+        { tekst: "Masu vitamina iskazati u gramima: 3,3 mg = 0,0033 g.", tocno: true, objasnjenje: "Točno. Obje mase u omjeru moraju biti u istoj jedinici (1 g = 1000 mg)." },
+        { tekst: "Masu vrećice iskazati u kilogramima, a masu vitamina ostaviti u miligramima.", objasnjenje: "Tako bi jedinice i dalje bile različite (kg i mg); obje mase moraju biti u istoj jedinici." },
+        { tekst: "Masu vitamina pomnožiti sa 1000, jer su miligrami veći od grama.", objasnjenje: "Miligram je tisuću puta manji od grama: 1 g = 1000 mg, pa se mg dijele s 1000, a ne množe." },
+        { tekst: "Zamijeniti brojnik i nazivnik, jer vitamin ima manju masu od vrećice.", objasnjenje: "Brojnik je uvijek masa sastojka, a nazivnik masa smjese. Mijenja se samo jedinica, ne redoslijed." }
+      ]
+    },
+    {
+      id: "2.5-q26", vrsta: "pojam",
+      pitanje: "Koliki je maseni udio vitamina B<sub>1</sub> u vrećici mase 2,2 g koja sadrži 0,0033 g vitamina B<sub>1</sub>?",
+      opcije: [
+        { tekst: "0,15 %", tocno: true, objasnjenje: "Točno. 0,0033 g / 2,2 g = 0,0015, a 0,0015 · 100 % = 0,15 %." },
+        { tekst: "1,5 %", objasnjenje: "Pomnoženo je sa 1000 umjesto sa 100: 0,0015 · 100 % = 0,15 %." },
+        { tekst: "0,0015 %", objasnjenje: "0,0015 je udio kao decimalni broj. U postotcima ga treba pomnožiti sa 100." },
+        { tekst: "150 %", objasnjenje: "Takav udio nije moguć, jer je maseni udio manji od 1 (100 %). Vjerojatno su mg i g podijeljeni bez pretvorbe." }
+      ]
     }
   ],
 
@@ -449,6 +569,17 @@ KEMIJA.lekcija({
     { id: "2.5-k08", prednja: "Što treba napraviti s miligramima prije dijeljenja?", straznja: "Pretvoriti ih u grame (1 g = 1000 mg), da obje mase budu u istoj jedinici. 3,3 mg = 0,0033 g." },
     { id: "2.5-k09", prednja: "Što je volumni udio, oznaka i formula?", straznja: "Količnik volumena sastojka i volumena smjese. Oznaka je <i>φ</i> („fi“). <i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa)." },
     { id: "2.5-k10", prednja: "Za koje se smjese najčešće koristi volumni udio? Primjer?", straznja: "Za smjese u tekućem ili plinovitom stanju. Npr. „70 % vol.“ na boci alkohola za dezinfekciju, 21 % kisika u zraku." },
-    { id: "2.5-k11", prednja: "Zašto 50 mL vode i 50 mL alkohola daju manje od 100 mL?", straznja: "Čestice jednog sastojka uđu u prostor između čestica drugoga. Masa se ne mijenja – mase se uvijek zbrajaju, a volumeni nekih tekućina ne." }
+    { id: "2.5-k11", prednja: "Zašto 50 mL vode i 50 mL alkohola daju manje od 100 mL?", straznja: "Čestice jednog sastojka uđu u prostor između čestica drugoga. Masa se ne mijenja – mase se uvijek zbrajaju, a volumeni nekih tekućina ne." },
+    { id: "2.5-k12", prednja: "Što je kvalitativan opis smjese?", straznja: "Opis sastojaka koji čine smjesu, npr. „Osnovni smoothie najčešće sadrži povrće, voće, sjemenke, biljno ulje i vodu.“<br><i>Zašto:</i> sastojci su u smjesi samo pomiješani u bilo kojem omjeru, pa popis sastojaka ne kaže koliko čega ima." },
+    { id: "2.5-k13", prednja: "Što je kvantitativan opis smjese?", straznja: "Detaljniji opis smjese u kojem je navedeno koliko čega ima u smjesi, npr. 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.<br><i>Zašto:</i> tek s količinama smjesu možemo ponoviti i usporediti s drugom." },
+    { id: "2.5-k14", prednja: "Što je maseni udio sastojka?", straznja: "Maseni udio sastojka u smjesi izražava se omjerom mase tog sastojka i mase smjese. Oznaka je <i>w</i>, a iza nje se u zagradi navodi naziv ili simbol sastojka.<br><i>Zašto:</i> omjer prema cijeloj smjesi omogućuje usporedbu smjesa različite veličine." },
+    { id: "2.5-k15", prednja: "Formula za <i>w</i>: što znače simboli i koja je jedinica?", straznja: "<i>w</i>(sastojak; smjesa) = <i>m</i>(sastojak) / <i>m</i>(smjesa)<br><i>w</i> je maseni udio, <i>m</i> je masa. Obje mase moraju biti u istoj jedinici (npr. g), pa se jedinica pokrati: <i>w</i> je broj bez jedinice, između 0 i 1 (0 – 100 %)." },
+    { id: "2.5-k16", prednja: "Kako se zove omjer mase sastojka i mase smjese?", straznja: "Maseni udio (oznaka <i>w</i>).<br><i>Zašto:</i> dijele se mase; kad se dijele volumeni sastojka i smjese, to je volumni udio (<i>φ</i>)." },
+    { id: "2.5-k17", prednja: "Što je volumni udio sastojka?", straznja: "Volumni udio sastojka u smjesi jednak je količniku volumena sastojka i volumena smjese. Oznaka je malo grčko slovo „fi“: <i>φ</i>.<br><i>Zašto:</i> tekućine i plinove lakše je izmjeriti po volumenu nego vagati." },
+    { id: "2.5-k18", prednja: "Formula za <i>φ</i>: što znače simboli i koji je raspon?", straznja: "<i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa)<br><i>φ</i> je volumni udio, <i>V</i> je volumen. Volumeni su u istoj jedinici (npr. mL), pa je <i>φ</i> broj bez jedinice, između 0 i 1 (0 – 100 %). Ako se volumeni zbrajaju, zbroj udjela svih sastojaka je 1 (100 %)." },
+    { id: "2.5-k19", prednja: "Koliki je maseni udio svakoga sastojka u odnosu na broj 1?", straznja: "S obzirom na to da je masa svakoga sastojka manja od mase smjese, vrijednost masenoga udjela pojedinoga sastojka uvijek je manja od jedan.<br><i>Zašto:</i> dio ne može biti veći od cjeline." },
+    { id: "2.5-k20", prednja: "Za znatiželjne: što se događa s volumenom pri stvaranju nekih tekućih smjesa?", straznja: "Prilikom stvaranja nekih tekućih smjesa ukupni volumen smjese manji je od zbroja volumena pojedinih sastojaka, zbog ulaska čestica jednoga sastojka u prostor između čestica drugoga.<br><i>Zašto:</i> čestice se gušće slože, a masa se pritom ne mijenja." },
+    { id: "2.5-k21", prednja: "Primjer: kako se računa maseni udio vitamina B<sub>1</sub> (3,3 mg u vrećici od 2,2 g)?", straznja: "3,3 mg = 0,0033 g<br><i>w</i>(vitamin B<sub>1</sub>) = 0,0033 g / 2,2 g = 0,0015 = 0,15 %<br><i>Zašto:</i> mase u omjeru moraju biti u istoj jedinici." },
+    { id: "2.5-k22", prednja: "Što je maseni udio u postotcima?", straznja: "Vrijednost masenoga udjela sastojka u smjesi najčešće se iskazuje u postotcima: dobivena vrijednost množi se brojem 100 i iza nje se stavlja znak %.<br><i>Zašto:</i> postotak je „dio od 100“, pa je 0,4 · 100 % = 40 %." }
   ]
 });

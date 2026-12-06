@@ -64,7 +64,7 @@
   };
 
   /* ---------- napredak lekcije ---------- */
-  const zadanZapis = () => ({ prijedjene: [], zadnja: 0, kvizNajbolje: null, kvizUkupno: null, gotova: false });
+  const zadanZapis = () => ({ prijedjene: [], zadnja: 0, kvizovi: { pojmovi: null, zasto: null }, gotova: false });
 
   // raspored iz pohrane; smece (nije objekt) postaje prazan raspored
   function ucitajRaspored() {
@@ -78,19 +78,28 @@
       if (!z || typeof z !== "object" || Array.isArray(z)) return zadanZapis();
       const zapis = Object.assign(zadanZapis(), z);
       if (!Array.isArray(zapis.prijedjene)) zapis.prijedjene = [];
+      // stari zapis (jedan kviz) postaje kviz "zasto"; stara polja nestaju pri sljedecem spremanju
+      const stari = z.kvizNajbolje;
+      if (!z.kvizovi && typeof stari === "number" && typeof z.kvizUkupno === "number") {
+        zapis.kvizovi = { pojmovi: null, zasto: { najbolje: stari, ukupno: z.kvizUkupno } };
+      }
+      const kv = zapis.kvizovi && typeof zapis.kvizovi === "object" ? zapis.kvizovi : {};
+      const ispravan = k => k && typeof k === "object" && Number.isFinite(k.najbolje) && Number.isFinite(k.ukupno) ? k : null;
+      zapis.kvizovi = { pojmovi: ispravan(kv.pojmovi), zasto: ispravan(kv.zasto) };
+      delete zapis.kvizNajbolje; delete zapis.kvizUkupno;
       return zapis;
     },
     stanje(lekcija) {
       const z = napredak.ucitaj(lekcija.oznaka);
       if (z.gotova) return "gotova";
-      if (z.prijedjene.length > 0 || z.kvizUkupno !== null) return "u-tijeku";
+      if (z.prijedjene.length > 0 || z.kvizovi.pojmovi || z.kvizovi.zasto) return "u-tijeku";
       return "nova";
     },
     // spremi zapis i, pri prvom prijelazu u gotovo, zakazi kartice lekcije
     _zavrsi(lekcija, z) {
       if (!z.gotova) {
         const sveZagonetke = (lekcija.zagonetke || []).every(g => z.prijedjene.includes(g.id));
-        if (sveZagonetke && z.kvizUkupno !== null) {
+        if (sveZagonetke && z.kvizovi.pojmovi && z.kvizovi.zasto) {
           z.gotova = true;
           pohrana.spremi("raspored", raspored.zakaziLekciju(ucitajRaspored(), lekcija, datum.danas()));
         }
@@ -107,10 +116,10 @@
       z.zadnja = indeks;
       pohrana.spremi("lekcija:" + lekcija.oznaka, z);
     },
-    kvizZavrsen(lekcija, tocnih, ukupno, krivoIds) {
+    kvizZavrsen(lekcija, vrstaKviza, tocnih, ukupno, krivoIds) {
       const z = napredak.ucitaj(lekcija.oznaka);
-      z.kvizNajbolje = z.kvizNajbolje === null ? tocnih : Math.max(z.kvizNajbolje, tocnih);
-      z.kvizUkupno = ukupno;
+      const staro = z.kvizovi[vrstaKviza];
+      z.kvizovi[vrstaKviza] = { najbolje: staro && staro.ukupno === ukupno ? Math.max(staro.najbolje, tocnih) : tocnih, ukupno };
       const danas = datum.danas();
       let r = ucitajRaspored();
       for (const id of (krivoIds || [])) r = raspored.ocijeni(r, "q:" + id, false, danas);
@@ -124,8 +133,14 @@
       }
       return out;
     },
-    rasporedZaDanas(max = 5) {
-      return raspored.zaDanas(ucitajRaspored(), datum.danas(), id => {
+    rasporedZaDanas(max = 10) {
+      // dopuni kartice lekcija zavrsenih prije nego sto su dodane (zakaziLekciju dodaje samo nedostajuce)
+      let r = ucitajRaspored(); const n0 = Object.keys(r).length;
+      for (const t of KEMIJA.teme) {
+        for (const l of t.lekcije) if (napredak.ucitaj(l.oznaka).gotova) r = raspored.zakaziLekciju(r, l, datum.danas());
+      }
+      if (Object.keys(r).length !== n0) pohrana.spremi("raspored", r);
+      return raspored.zaDanas(r, datum.danas(), id => {
         const s = KEMIJA.nadjiStavku(id);
         return !!s && napredak.ucitaj(s.lekcija.oznaka).gotova;
       }, max);

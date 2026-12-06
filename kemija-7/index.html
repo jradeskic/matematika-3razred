@@ -94,7 +94,7 @@
   .zamka{background:#fff0ea;border-color:#d9480f;border-left-width:10px}
   .zamka .oznaka{color:#b53a0a;font-size:15px}
   .nagadanja{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-  .gumb.nagadanje{justify-content:flex-start;text-align:left;padding:8px 18px;font-weight:600;border-color:#e0a800}
+  .gumb.nagadanje{justify-content:flex-start;text-align:left;padding:8px 18px;font-weight:600;border-color:#e0a800;border-radius:22px}
   .gumb.nagadanje.odabrano{background:#ffe08a;border-color:var(--ink)}
   .gumb:disabled{opacity:.45;cursor:default}
   .otkriveno .gumb{margin-top:6px}
@@ -135,10 +135,12 @@
   .odrasla{display:inline-block;margin:0 0 6px;padding:2px 12px;border-radius:999px;background:#fde9d2;color:#9a5410;font-weight:700;font-size:16px}
   .kraj-poveznice{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
   .kraj-poveznice .gumb{flex:1 1 140px}
-  #na-kviz{background:var(--reakcija);border-color:var(--reakcija);color:#fff}
+  .na-kviz{background:var(--reakcija);border-color:var(--reakcija);color:#fff}
+  .kraj-poveznice .na-kviz{flex-basis:100%;flex-direction:column;padding:8px 22px;text-align:center;line-height:1.3}
+  .kviz-najbolje{font-size:15px;font-weight:600}
   .kviz-tekst{font-weight:700;margin:6px 0}
   .opcije{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-  .gumb.opcija{justify-content:flex-start;text-align:left;padding:8px 18px;font-weight:600;height:auto}
+  .gumb.opcija{justify-content:flex-start;text-align:left;padding:8px 18px;font-weight:600;height:auto;border-radius:22px}
   .gumb.opcija:disabled{opacity:1;cursor:default}
   .gumb.opcija.tocno{background:#dcf2e5;border-color:var(--tocno)}
   .gumb.opcija.krivo{background:#fde0de;border-color:var(--krivo)}

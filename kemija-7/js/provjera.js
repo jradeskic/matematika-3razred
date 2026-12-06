@@ -103,7 +103,10 @@
 
     // kviz
     const k = jeNiz(l.kviz) ? l.kviz : [];
-    if (k.length < 12 || k.length > 15) dodaj("kviz mora imati 12-15 pitanja, a ima ih " + k.length);
+    const brojPojam = k.filter(q => q && q.vrsta === "pojam").length;
+    const brojRazum = k.filter(q => q && q.vrsta === "razumijevanje").length;
+    if (brojPojam < 14 || brojPojam > 18) dodaj("kviz mora imati 14-18 pitanja pojma, a ima ih " + brojPojam);
+    if (brojRazum < 10 || brojRazum > 15) dodaj("kviz mora imati 10-15 pitanja razumijevanja, a ima ih " + brojRazum);
     k.forEach((q, i) => {
       const o = "pitanje " + (i + 1) + ": ";
       if (!q || typeof q !== "object") { dodaj(o + "nije objekt"); return; }
@@ -119,12 +122,10 @@
       });
       if (q.crtez !== undefined) KEMIJA.provjeriCrtez(q.crtez).forEach(m => dodaj(o + m));
     });
-    const razum = k.filter(q => q && q.vrsta === "razumijevanje").length;
-    if (razum < Math.ceil(k.length / 2)) dodaj("barem pola pitanja mora biti razumijevanje (ima ih " + razum + " od " + k.length + ")");
 
     // kartice
     const kt = jeNiz(l.kartice) ? l.kartice : [];
-    if (kt.length < 8 || kt.length > 12) dodaj("kartica mora biti 8-12, a ima ih " + kt.length);
+    if (kt.length < 18 || kt.length > 25) dodaj("kartica mora biti 18-25, a ima ih " + kt.length);
     kt.forEach((c, i) => {
       const o = "kartica " + (i + 1) + ": ";
       if (!c || typeof c !== "object") { dodaj(o + "nije objekt"); return; }
@@ -203,6 +204,15 @@
       if (q[3]) r.crtez = q[3];
       return r;
     });
+    // dopuna do raspona validatora: 8 pitanja pojma (ukupno 14) i 4 razumijevanja (ukupno 10)
+    for (let n = 1; n <= 12; n++) {
+      const pojam = n <= 8;
+      kv.push({
+        id: id("q", kv.length + 1), vrsta: pojam ? "pojam" : "razumijevanje",
+        pitanje: (pojam ? "Probni pojam " : "Probno razumijevanje ") + n + ": koja je tvrdnja točna?",
+        opcije: [op("Točna tvrdnja " + n + ".", "Točno.", true), op("Kriva tvrdnja A" + n + ".", "Nije točno."), op("Kriva tvrdnja B" + n + ".", "Nije točno.")]
+      });
+    }
 
     const kar = [
       ["Što je taljenje?", "Prijelaz iz čvrstog u tekuće stanje."], ["Što je isparavanje?", "Prijelaz iz tekućeg u plinovito stanje."],
@@ -210,6 +220,9 @@
       ["Gdje su čestice najrazmaknutije?", "U plinu."], ["Gdje su čestice složene u red?", "U čvrstoj tvari."],
       ["Što je talog?", "Čvrsta tvar na dnu posude."], ["Što radi toplina česticama?", "Ubrzava njihovo gibanje."]
     ].map((k, i) => ({ id: id("k", i + 1), prednja: k[0], straznja: k[1] }));
+    for (let n = kar.length + 1; n <= 18; n++) {
+      kar.push({ id: id("k", n), prednja: "Probno pitanje " + n + "?", straznja: "Probni odgovor " + n + "." });
+    }
 
     return {
       tema: tema, oznaka: oznaka, naslov: "Probna lekcija o česticama", stranice: "1–2",

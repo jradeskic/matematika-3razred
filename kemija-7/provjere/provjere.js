@@ -57,11 +57,16 @@ provjera("hash odredjuje pogled i hashchange ga mijenja", async ucitaj => {
   W.KEMIJA.tema({ broj: 9, naslov: "Probna", stranice: "1" });
   W.KEMIJA.lekcija({ tema: 9, oznaka: "9.1", naslov: "P", zagonetke: [], kviz: [], kartice: [] });
   W.KEMIJA.pogledi.pocetna = () => pozvano.push("pocetna");
-  W.KEMIJA.pogledi.kviz = l => pozvano.push("kviz " + l.oznaka);
-  W.location.hash = "#lekcija/9.1/kviz"; await cekaj(50);
+  W.KEMIJA.pogledi.kviz = (l, v) => pozvano.push("kviz " + l.oznaka + " " + v);
+  W.KEMIJA.pogledi.kraj = l => pozvano.push("kraj " + l.oznaka);
+  W.location.hash = "#lekcija/9.1/kviz/pojmovi"; await cekaj(50);
   W.location.hash = "#lekcija/7.7"; await cekaj(50);      // nepostojeca lekcija
   W.history.back(); await cekaj(100);
-  jednako(pozvano, ["kviz 9.1", "pocetna", "kviz 9.1"], "redoslijed pogleda");
+  jednako(pozvano, ["kviz 9.1 pojmovi", "pocetna", "kviz 9.1 pojmovi"], "redoslijed pogleda");
+  W.location.hash = "#lekcija/9.1/kviz"; await cekaj(50);
+  W.location.hash = "#lekcija/9.1/kviz/zasto"; await cekaj(50);
+  W.location.hash = "#lekcija/9.1/kviz/drugo"; await cekaj(50);
+  jednako(pozvano.slice(3), ["kraj 9.1", "kviz 9.1 zasto", "pocetna"], "kviz bez vrste je kraj, nepoznata vrsta je pocetna");
 });
 provjera("nadjiStavku nalazi karticu i pitanje po id-u", async ucitaj => {
   const W = await ucitaj();
@@ -104,12 +109,51 @@ provjera("lekcija postaje gotova tek uz sve zagonetke i kviz, i tada se zakazuju
   jednako(N.stanje(l), "nova", "na pocetku");
   N.zagonetkaPrijedjena(l, "9.1-z01");
   jednako(N.stanje(l), "u-tijeku", "nakon jedne");
-  N.kvizZavrsen(l, 1, 2, ["9.1-q02"]);
+  N.kvizZavrsen(l, "pojmovi", 1, 2, ["9.1-q02"]);
   jednako(N.stanje(l), "u-tijeku", "kviz bez svih zagonetki");
   N.zagonetkaPrijedjena(l, "9.1-z02");
+  jednako(N.stanje(l), "u-tijeku", "sve zagonetke, samo jedan kviz");
+  N.kvizZavrsen(l, "zasto", 2, 2, []);
   jednako(N.stanje(l), "gotova", "sve");
   const r = W.KEMIJA.pohrana.citaj("raspored", {});
   jednako(Object.keys(r).sort(), ["k:9.1-k01", "k:9.1-k02", "q:9.1-q02"], "zakazano");
+});
+provjera("stari zapis s jednim kvizom postaje kviz zasto", async ucitaj => {
+  const W = await ucitaj(); minimalna(W); const N = W.KEMIJA.napredak, l = W.KEMIJA.nadjiLekciju("9.1");
+  W.KEMIJA.pohrana.spremi("lekcija:9.1", { prijedjene: ["9.1-z01", "9.1-z02"], kvizNajbolje: 7, kvizUkupno: 12, gotova: true });
+  jednako(N.ucitaj("9.1").kvizovi, { pojmovi: null, zasto: { najbolje: 7, ukupno: 12 } }, "kvizovi");
+  jednako(N.stanje(l), "gotova", "stanje");
+  N.kvizZavrsen(l, "pojmovi", 3, 4, []);
+  const spremljeno = JSON.parse(W.localStorage.getItem("kemija7:lekcija:9.1"));
+  istina(!("kvizNajbolje" in spremljeno) && !("kvizUkupno" in spremljeno), "stara polja obrisana");
+  jednako(spremljeno.kvizovi.zasto.najbolje, 7, "zasto ostaje");
+});
+provjera("rasporedZaDanas dopunjuje raspored kartica vec gotovih lekcija", async ucitaj => {
+  const W = await ucitaj(); const K = W.KEMIJA;
+  K.tema({ broj: 9, naslov: "Probna", stranice: "1" });
+  K.lekcija({ tema: 9, oznaka: "9.1", naslov: "P", zagonetke: [{ id: "9.1-z01" }],
+    kartice: [{ id: "9.1-k01" }, { id: "9.1-k02" }, { id: "9.1-k03" }, { id: "9.1-k04" }], kviz: [] });
+  K.pohrana.spremi("lekcija:9.1", { prijedjene: ["9.1-z01"], gotova: true, kvizNajbolje: 5, kvizUkupno: 6 });
+  const staro = { "k:9.1-k01": { kutija: 2, sljedeci: "2099-01-01" }, "k:9.1-k02": { kutija: 1, sljedeci: "2099-02-02" } };
+  K.pohrana.spremi("raspored", staro);
+  K.napredak.rasporedZaDanas();
+  const r = K.pohrana.citaj("raspored", {});
+  jednako(Object.keys(r).sort(), ["k:9.1-k01", "k:9.1-k02", "k:9.1-k03", "k:9.1-k04"], "svi id-ovi");
+  jednako(r["k:9.1-k01"], staro["k:9.1-k01"], "k01 nepromijenjen");
+  jednako(r["k:9.1-k02"], staro["k:9.1-k02"], "k02 nepromijenjen");
+});
+provjera("najbolji rezultat nakon selidbe ne premasuje ukupno", async ucitaj => {
+  const W = await ucitaj(); minimalna(W); const N = W.KEMIJA.napredak, l = W.KEMIJA.nadjiLekciju("9.1");
+  W.KEMIJA.pohrana.spremi("lekcija:9.1", { prijedjene: [], kvizNajbolje: 12, kvizUkupno: 12 });
+  N.kvizZavrsen(l, "zasto", 9, 10, []);
+  jednako(N.ucitaj("9.1").kvizovi.zasto, { najbolje: 9, ukupno: 10 }, "novi ukupno");
+  N.kvizZavrsen(l, "zasto", 7, 10, []);
+  jednako(N.ucitaj("9.1").kvizovi.zasto, { najbolje: 9, ukupno: 10 }, "isti ukupno: max");
+});
+provjera("neispravan zapis kviza u pohrani postaje null", async ucitaj => {
+  const W = await ucitaj(); minimalna(W);
+  W.KEMIJA.pohrana.spremi("lekcija:9.1", { prijedjene: [], kvizovi: { pojmovi: 5, zasto: { najbolje: "a", ukupno: 3 } } });
+  jednako(W.KEMIJA.napredak.ucitaj("9.1").kvizovi, { pojmovi: null, zasto: null }, "kvizovi");
 });
 provjera("pohrana radi i kad localStorage baca", async ucitaj => {
   const W = await ucitaj();
@@ -126,8 +170,8 @@ provjera("probna lekcija je ispravna", async ucitaj => {
 });
 provjera("probna lekcija ima tocan sadrzaj", async ucitaj => {
   const K = (await ucitaj()).KEMIJA, l = K.PROBNA_LEKCIJA();
-  jednako([l.zagonetke.length, l.kviz.length, l.kviz.filter(p => p.vrsta === "razumijevanje").length,
-    l.kartice.length, l.objasni.length, l.morasZnati.length, l.udzbenik.length], [5, 12, 6, 8, 4, 3, 2], "brojevi");
+  jednako([l.zagonetke.length, l.kviz.filter(p => p.vrsta === "pojam").length, l.kviz.filter(p => p.vrsta === "razumijevanje").length,
+    l.kartice.length, l.objasni.length, l.morasZnati.length, l.udzbenik.length], [5, 14, 10, 18, 4, 3, 2], "brojevi");
   istina(l.udzbenik[1].racun && l.pokus, "racun i pokus");
   istina(l.zagonetke.some(z => z.crtez && z.zamka && z.alat && z.alat.ime === "laboratorij"), "zagonetka s crtezom, zamkom i alatom");
   jednako(K.PROBNA_LEKCIJA("4.2").tema, 4, "tema iz oznake");
@@ -140,6 +184,20 @@ provjera("provjeriLekciju hvata tipicne greske", async ucitaj => {
   istina(pokvari(l => l.kviz[0].opcije.forEach(o => o.tocno = true)), "vise tocnih");
   istina(pokvari(l => delete l.kviz[0].opcije[1].objasnjenje), "kriva opcija bez objasnjenja");
   istina(pokvari(l => l.kviz.forEach(p => p.vrsta = "pojam")), "premalo razumijevanja");
+  const pitanja = (l, vrsta, n) => { // lekcija s tocno n pitanja zadane vrste
+    const imaju = l.kviz.filter(q => q.vrsta === vrsta), ostala = l.kviz.filter(q => q.vrsta !== vrsta);
+    const predlozak = imaju[0];
+    l.kviz = ostala.concat(Array.from({ length: n }, (_, i) => Object.assign(JSON.parse(JSON.stringify(predlozak)), { id: l.oznaka + "-q" + String(80 + i) })));
+  };
+  const probaj = (f) => { const l = K.PROBNA_LEKCIJA(); f(l); return K.provjeriLekciju(l); };
+  jednako(probaj(l => pitanja(l, "pojam", 14)), [], "14 pojmova je u redu");
+  jednako(probaj(l => pitanja(l, "pojam", 18)), [], "18 pojmova je u redu");
+  istina(probaj(l => pitanja(l, "pojam", 13)).length > 0, "13 pojmova");
+  istina(probaj(l => pitanja(l, "pojam", 19)).length > 0, "19 pojmova");
+  istina(probaj(l => pitanja(l, "razumijevanje", 9)).length > 0, "9 razumijevanja");
+  istina(probaj(l => pitanja(l, "razumijevanje", 16)).length > 0, "16 razumijevanja");
+  istina(probaj(l => l.kartice.length = 17).length > 0, "17 kartica");
+  istina(probaj(l => { while (l.kartice.length < 26) l.kartice.push({ id: l.oznaka + "-k" + (l.kartice.length + 1), prednja: "a", straznja: "b" }); }).length > 0, "26 kartica");
   istina(pokvari(l => l.zagonetke[0].alat = { ime: "laboratorij", nacin: "stanja" }) , "laboratorij bez crteza");
   istina(pokvari(l => l.udzbenik[0].racun = { zadano: ["a"], traziSe: "b", izradak: ["c"], odgovor: "d" }), "i rjesenje i racun");
   istina(pokvari(l => l.kartice[0].id = "9.1-x01"), "krivi id");
@@ -266,7 +324,9 @@ function probne(W, ...oznake) {
 function gotova(W, oznaka) {
   const N = W.KEMIJA.napredak, l = W.KEMIJA.nadjiLekciju(oznaka);
   l.zagonetke.forEach(z => N.zagonetkaPrijedjena(l, z.id));
-  N.kvizZavrsen(l, l.kviz.length, l.kviz.length, []);
+  const broj = v => l.kviz.filter(q => q.vrsta === v).length;
+  N.kvizZavrsen(l, "pojmovi", broj("pojam"), broj("pojam"), []);
+  N.kvizZavrsen(l, "zasto", broj("razumijevanje"), broj("razumijevanje"), []);
 }
 // samo redovi probnih tema (8, 9); prave lekcije teme 2 su takodjer na pocetnoj
 const redovi = W => [...W.document.querySelectorAll(".lekcija-red")].filter(r => /^[89]\./.test(r.dataset.oznaka));
@@ -279,7 +339,7 @@ provjera("pocetna prikazuje sve lekcije sa stanjem", async ucitaj => {
   jednako(redovi(W).map(r => r.dataset.stanje), ["u-tijeku", "nova"], "9.1 u tijeku");
   istina(redovi(W)[0].textContent.includes("u tijeku"), "oznaka stanja");
   gotova(W, "9.2"); W.KEMIJA.prikazi();
-  istina(redovi(W)[1].textContent.includes("gotova ✓") && redovi(W)[1].textContent.includes("kviz: najbolje 12/12"), "gotova i kviz");
+  istina(redovi(W)[1].textContent.includes("gotova ✓") && redovi(W)[1].textContent.includes("pojmovi 14/14") && redovi(W)[1].textContent.includes("zašto 10/10"), "gotova i oba kviza");
 });
 provjera("danas ponovi bez stavki pokazuje poruku", async ucitaj => {
   const W = await ucitaj(); probne(W, "9.1"); W.KEMIJA.prikazi();
@@ -296,7 +356,7 @@ provjera("danas ponovi vodi kroz dospjele kartice", async ucitaj => {
   Object.keys(r).forEach(id => r[id].sljedeci = jucer); P.spremi("raspored", r);
   W.KEMIJA.prikazi();
   const d = W.document.getElementById("danas-ponovi");
-  jednako(d.dataset.broj, "5", "pet dospjelih");
+  jednako(d.dataset.broj, "10", "najvise deset dospjelih");
   istina(d.querySelector('a[href="#ponovi"]'), "gumb za ponavljanje");
   W.location.hash = "#ponovi"; await cekaj(80);
   const id = W.document.querySelector(".kartica").dataset.id;
@@ -384,7 +444,7 @@ provjera("natrag nakon Danas ponovi i kartica lekcije ne vrti petlju", async uci
   while (d.getElementById("okreni")) { d.getElementById("okreni").click(); d.getElementById("znam").click(); }
   d.getElementById("natrag-spil").click(); await cekaj(100);
   jednako(W.location.hash, "#lekcija/9.1/kraj", "kartice: hash kraja lekcije");
-  istina(d.getElementById("na-kviz"), "kartice: kraj lekcije iscrtan");
+  istina(d.getElementById("na-kviz-pojmovi"), "kartice: kraj lekcije iscrtan");
   W.history.back(); await cekaj(100);
   jednako(W.location.hash, "#start3", "kartice: natrag vodi na zapis prije kartica");
 });
@@ -440,12 +500,12 @@ async function otvori(W, hash) {
 }
 provjera("kraj lekcije ima sve dijelove", async ucitaj => {
   const W = await ucitaj(); await otvori(W, "#lekcija/9.1/kraj");
-  for (const sel of ["#objasni", "#moras-znati", "#udzbenik", "#pokus", "#na-kviz", "#na-kartice"]) istina(kl(W, sel), sel);
+  for (const sel of ["#objasni", "#moras-znati", "#udzbenik", "#pokus", "#na-kviz-pojmovi", "#na-kviz-zasto", "#na-kartice"]) istina(kl(W, sel), sel);
   istina(kl(W, "#udzbenik").textContent.includes("Traži se"), "racun: Traži se");
   istina(kl(W, "#objasni button.pokazi"), "objasni ima gumb");
 });
 provjera("kviz objasnjava odabranu krivu opciju", async ucitaj => {
-  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz");
+  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz/pojmovi");
   const q = l.kviz.find(x => x.id === kl(W, ".kviz-pitanje").dataset.id);
   // opcije su promijesane: odabrana kriva opcija se trazi po tekstu gumba, ne uzima se prva kriva
   const gumb = kl(W, 'button.opcija[data-tocno="0"]');
@@ -457,16 +517,37 @@ provjera("kviz objasnjava odabranu krivu opciju", async ucitaj => {
   istina([...W.document.querySelectorAll("button.opcija")].every(b => b.disabled), "sve disabled");
 });
 provjera("kviz na kraju sprema rezultat i krive", async ucitaj => {
-  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz");
+  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz/zasto");
+  const n = l.kviz.filter(q => q.vrsta === "razumijevanje").length;
+  jednako(kl(W, ".traka-tekst").textContent, "Pitanje 1 od " + n, "traka: samo razumijevanje");
   const prviId = kl(W, ".kviz-pitanje").dataset.id;
-  for (let i = 0; i < l.kviz.length; i++) {
+  for (let i = 0; i < n; i++) {
+    istina(l.kviz.find(q => q.id === kl(W, ".kviz-pitanje").dataset.id).vrsta === "razumijevanje", "samo razumijevanje");
     kl(W, i === 0 ? 'button.opcija[data-tocno="0"]' : 'button.opcija[data-tocno="1"]').click();
     kl(W, "#kviz-dalje").click();
   }
-  istina(kl(W, ".kviz-rezultat").textContent.includes("11 / 12"), "11 / 12");
-  jednako(W.KEMIJA.napredak.ucitaj("9.1").kvizNajbolje, 11, "najbolje");
+  istina(kl(W, ".kviz-rezultat").textContent.includes((n - 1) + " / " + n), "rezultat");
+  istina(kl(W, ".lekcija-naslov").textContent.includes("Kviz: zašto"), "naslov");
+  jednako(W.KEMIJA.napredak.ucitaj("9.1").kvizovi.zasto, { najbolje: n - 1, ukupno: n }, "najbolje");
+  jednako(W.KEMIJA.napredak.ucitaj("9.1").kvizovi.pojmovi, null, "pojmovi netaknuti");
   istina("q:" + prviId in JSON.parse(W.localStorage.getItem("kemija7:raspored")), "kriva u rasporedu");
   jednako(W.document.querySelectorAll(".za-ponoviti li").length, 1, "jedno za ponoviti");
+});
+provjera("kviz pojmovi prikazuje samo pitanja pojma, a kraj lekcije pokazuje najbolji rezultat", async ucitaj => {
+  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz/pojmovi");
+  const n = l.kviz.filter(q => q.vrsta === "pojam").length;
+  jednako(kl(W, ".traka-tekst").textContent, "Pitanje 1 od " + n, "traka");
+  for (let i = 0; i < n; i++) {
+    istina(l.kviz.find(q => q.id === kl(W, ".kviz-pitanje").dataset.id).vrsta === "pojam", "samo pojam");
+    kl(W, 'button.opcija[data-tocno="1"]').click(); kl(W, "#kviz-dalje").click();
+  }
+  istina(kl(W, ".kviz-rezultat").textContent.includes(n + " / " + n), "rezultat");
+  istina(kl(W, ".lekcija-naslov").textContent.includes("Kviz: pojmovi i definicije"), "naslov");
+  kl(W, "#ponovi-kviz").click();
+  jednako(kl(W, ".traka-tekst").textContent, "Pitanje 1 od " + n, "ponovi ostaje isti kviz");
+  W.location.hash = "#lekcija/9.1/kraj"; await cekaj(80);
+  istina(kl(W, "#na-kviz-pojmovi").textContent.includes("najbolje " + n + "/" + n), "najbolje na gumbu");
+  istina(!kl(W, "#na-kviz-zasto").textContent.includes("najbolje"), "zasto bez rezultata");
 });
 provjera("kartice lekcije ne znam zakazuje karticu", async ucitaj => {
   const W = await ucitaj(); await otvori(W, "#lekcija/9.1/kartice");
@@ -552,13 +633,15 @@ provjera("svaka lekcija teme 2 se iscrta bez greske", async ucitaj => {
     await cekaj(80);
     jednako(W.location.hash, "#lekcija/" + o + "/kraj", o + " nakon zadnje zagonetke");
     puno(o + " kraj");
-    W.location.hash = "#lekcija/" + o + "/kviz"; await cekaj(80);
-    puno(o + " kviz");
-    for (let i = 0; i < l.kviz.length; i++) {
-      d.querySelector('button.opcija[data-tocno="1"]').click();
-      d.querySelector("#kviz-dalje").click();
+    for (const [vrsta, v] of [["pojmovi", "pojam"], ["zasto", "razumijevanje"]]) {
+      W.location.hash = "#lekcija/" + o + "/kviz/" + vrsta; await cekaj(80);
+      puno(o + " kviz " + vrsta);
+      for (let i = 0; i < l.kviz.filter(q => q.vrsta === v).length; i++) {
+        d.querySelector('button.opcija[data-tocno="1"]').click();
+        d.querySelector("#kviz-dalje").click();
+      }
+      istina(d.querySelector(".kviz-rezultat"), o + " kviz " + vrsta + " zavrsava rezultatom");
     }
-    istina(d.querySelector(".kviz-rezultat"), o + " kviz zavrsava rezultatom");
     W.location.hash = "#lekcija/" + o + "/kartice"; await cekaj(80);
     puno(o + " kartice");
   }

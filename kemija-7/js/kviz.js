@@ -16,9 +16,17 @@
     return a;
   }
 
-  KEMIJA.pogledi.kviz = function (l) {
+  // vrsta kviza -> vrsta pitanja i naslov
+  const KVIZOVI = {
+    pojmovi: { vrsta: "pojam", naslov: "Kviz: pojmovi i definicije" },
+    zasto: { vrsta: "razumijevanje", naslov: "Kviz: zašto" }
+  };
+
+  KEMIJA.pogledi.kviz = function (l, vrstaKviza) {
     const N = KEMIJA.napredak;
-    const pitanja = promijesaj(l.kviz || []);
+    const kv = KVIZOVI[vrstaKviza] || KVIZOVI.pojmovi;
+    vrstaKviza = KVIZOVI[vrstaKviza] ? vrstaKviza : "pojmovi";
+    const pitanja = promijesaj((l.kviz || []).filter(q => q.vrsta === kv.vrsta));
     const n = pitanja.length;
     const krivo = [];
     let i = 0, tocnih = 0;
@@ -26,19 +34,19 @@
     const natrag = '<a class="natrag-lekcije" href="#lekcija/' + esc(l.oznaka) + '/kraj">← Natrag na kraj lekcije</a>';
 
     function kraj() {
-      N.kvizZavrsen(l, tocnih, n, krivo.map(q => q.id));
+      N.kvizZavrsen(l, vrstaKviza, tocnih, n, krivo.map(q => q.id));
       const lista = krivo.map(q => {
         const t = q.opcije.find(o => o.tocno) || {};
         return '<li><div class="pitanje-tekst">' + q.pitanje + '</div><div class="tocan-odgovor">Točno: <b>' + t.tekst + '</b></div></li>';
       }).join("");
       glavno().innerHTML = natrag +
-        '<h2 class="lekcija-naslov">Kviz: ' + esc(l.oznaka) + ' ' + esc(l.naslov) + '</h2>' +
+        '<h2 class="lekcija-naslov">' + esc(kv.naslov) + ' · ' + esc(l.oznaka) + ' ' + esc(l.naslov) + '</h2>' +
         '<p class="kviz-rezultat">' + esc(tocnih) + ' / ' + esc(n) + '</p>' +
         (krivo.length
           ? '<div class="za-ponoviti-okvir"><div class="oznaka">Za ponoviti</div><ul class="za-ponoviti">' + lista + '</ul></div>'
           : '<p>Sve točno. Bravo!</p>') +
         '<div class="lekcija-gumbi"><button type="button" class="gumb velik" id="ponovi-kviz">Ponovi kviz</button></div>';
-      glavno().querySelector("#ponovi-kviz").addEventListener("click", () => { KEMIJA.pogledi.kviz(l); window.scrollTo(0, 0); });
+      glavno().querySelector("#ponovi-kviz").addEventListener("click", () => { KEMIJA.pogledi.kviz(l, vrstaKviza); window.scrollTo(0, 0); });
     }
 
     function crtaj() {

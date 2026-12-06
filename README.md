@@ -54,13 +54,19 @@ pitanja iz svakodnevice, a odgovor se objašnjava česticama.
   a lekcija se nastavlja tamo gdje je dijete stalo.
 - **Kraj lekcije.** **Sad znaš objasniti** (reci naglas, pa otkrij), **Moraš znati**,
   **Razmislite i odgovorite** iz udžbenika sa skrivenim rješenjima (računi su zapisani kao
-  Zadano / Traži se / Izradak / Odgovor), pokus iz kuhinje, kviz i kartice lekcije.
-- **Kviz.** 12–15 pitanja, barem pola ih provjerava razumijevanje, a nakon svakog odgovora
-  slijedi objašnjenje odabrane opcije.
+  Zadano / Traži se / Izradak / Odgovor), pokus iz kuhinje, dva kviza i kartice lekcije.
+- **Dva kviza.** **Pojmovi i definicije** (14–18 pitanja: iz definicije pogodi pojam, odaberi
+  točnu definiciju, dovrši definiciju, točna/netočna tvrdnja, zaključak pokusa; točna
+  definicija je doslovno iz udžbenika) i **Zašto** (10–15 pitanja razumijevanja). Nakon
+  svakog odgovora slijedi objašnjenje odabrane opcije. Lekcija je gotova kad su prijeđene sve
+  zagonetke i riješena oba kviza.
+- **Kartice.** 18–25 po lekciji: svaka definicija iz „Sad to ima ime“ s jednom rečenicom
+  „Zašto“, obrnute kartice za važne pojmove, zaključci pokusa, podjele, iznimke i formule.
 - **Početna.** Popis tema i lekcija sa stanjem (nije započeta / u tijeku / gotova, uz najbolji
-  rezultat kviza) i kutija **Danas ponovi**. Kad se lekcija završi, sve njezine kartice ulaze u
-  razmaknuto ponavljanje (razmaci 1, 3, 7 i 14 dana). U jednom ponavljanju je najviše 5
-  stavki. Netočno odgovorena pitanja iz kviza i kartice s „Ne znam“ vraćaju se već sutra.
+  rezultat oba kviza) i kutija **Danas ponovi**. Kad se lekcija završi, sve njezine kartice
+  ulaze u razmaknuto ponavljanje (razmaci 1, 3, 7 i 14 dana). U jednom ponavljanju je
+  najviše 10 stavki. Netočno odgovorena pitanja iz kviza i kartice s „Ne znam“ vraćaju se već
+  sutra.
 - **Građa.** Sadržaj teme je čisti podatak (`kemija-7/teme/tema-N/*.js` poziva
   `KEMIJA.tema` i `KEMIJA.lekcija`), a zajednički kod je u `kemija-7/js/`. Lekcije provjerava
   `KEMIJA.provjeriLekciju`, i to u provjerama (harness), ne pri svakom učitavanju stranice.
