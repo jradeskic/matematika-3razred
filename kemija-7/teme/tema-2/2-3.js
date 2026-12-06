@@ -12,7 +12,7 @@ KEMIJA.lekcija({
         "Ne može – voda je uvijek građena jednako.",
         "Može, ako je dovoljno zagrijemo."
       ],
-      zasto: "Limunada je <b>smjesa</b>: u njoj su čestice vode, šećera i limunova soka samo pomiješane, i to u bilo kojem omjeru. Zato je svaka limunada malo drukčija. Čista voda je <b>čista tvar</b>: sve su njezine čestice jednake, a u svakoj je točno jedan atom kisika povezan s dva atoma vodika. Čestica vode jednaka je u čaši, u oblaku i u ledu na Antarktici. Kad bi se ta građa promijenila, to više ne bi bila voda: čestica s dva atoma vodika i dva atoma kisika je vodikov peroksid – posve druga tvar, kojom se (razrijeđenom) izbjeljuje i dezinficira. Zato kemičari tvari najprije dijele na <b>čiste tvari</b>, koje imaju stalan sastav, i <b>smjese</b>, kojima se sastav može mijenjati.",
+      zasto: "Limunada je <b>smjesa</b>: čestice vode, šećera i limunova soka u njoj su samo pomiješane, i to u bilo kojem omjeru. Čista voda je <b>čista tvar</b>: sve su joj čestice jednake, a u svakoj je jedan atom kisika povezan s dva atoma vodika – u čaši, u oblaku i u ledu na Antarktici. Promijeniš li tu građu, to više nije voda: čestica s dva atoma vodika i dva atoma kisika je vodikov peroksid, posve druga tvar. Zato kemičari tvari najprije dijele na <b>čiste tvari</b>, koje imaju stalan sastav, i <b>smjese</b>, kojima se sastav može mijenjati.",
       crtez: {
         okvir: "casa",
         cestice: [{ atomi: ["O", "H", "H"], broj: 14, raspored: "tekuce" }],
@@ -46,8 +46,8 @@ KEMIJA.lekcija({
         { pojam: "metali, nemetali i polumetali", definicija: "Elementarne tvari nalazimo u sva tri agregacijska stanja – čvrstom, tekućem i plinovitom. Prema značajkama elementarne tvari dijelimo na <b>metale, nemetale</b> i <b>polumetale</b>." }
       ],
       provjeri: {
-        pitanje: "Navedi po jednu elementarnu tvar koja je pri sobnoj temperaturi čvrsta, tekuća i plinovita.",
-        odgovor: "Čvrsta: npr. željezo, bakar, zlato, sumpor, ugljik. Tekuća: živa (metal) ili brom (nemetal) – to su jedina dva elementa koja su pri sobnoj temperaturi tekuća. Plinovita: npr. kisik, dušik, klor, helij."
+        pitanje: "Brom je pri sobnoj temperaturi tekućina, kao i živa. Je li brom zato metal? Zašto?",
+        odgovor: "Nije. Agregacijsko stanje samo po sebi ne odlučuje: elementarne tvari nalazimo u sva tri stanja, i među metalima i među nemetalima. Živa je tekući metal – sjajna je i dobro vodi struju i toplinu. Brom je tekući nemetal – tamna crvenosmeđa tekućina koja nije sjajna kao metal i ne vodi struju. Obje su iznimke u svojoj skupini: ostali metali su čvrsti, a ostali nemetali čvrsti ili plinoviti. Je li tvar metal ili nemetal, prosuđujemo po više svojstava zajedno."
       }
     },
     {
@@ -58,7 +58,7 @@ KEMIJA.lekcija({
         "Grafit je nemetal, ali iznimka: vodi struju.",
         "Struja je zapravo prošla kroz papir."
       ],
-      zasto: "Olovka je dobila ime po olovu, ali olova u njoj nema: jezgra je od grafita pomiješanog s glinom. Grafit je jedan oblik elementarne tvari ugljika, a ugljik je nemetal. Većina nemetala (npr. sumpor, jod, kisik) ne vodi struju. Grafit je iznimka: atomi ugljika u njemu složeni su u tanke slojeve, a duž slojeva slobodno se gibaju sitne nabijene čestice (elektroni) – slično kao u metalu. Isti atomi ugljika složeni drukčije daju dijamant, a on struju ne vodi. Zato tablica metala i nemetala ima iznimke koje treba zapamtiti: živa je tekući metal, brom tekući nemetal, zlato je žuto, a bakar crvenkastosmeđ, a grafit je nemetal koji vodi i toplinu i struju. Treća skupina su <b>polumetali</b>, npr. silicij: sjajan je kao metal, ali je krhak i struju vodi slabo. Njegova se vodljivost može mijenjati dodavanjem sasvim malo drugih tvari – zato se od njega rade računalni čipovi.",
+      zasto: "Olovka je dobila ime po olovu, ali olova u njoj nema: jezgra je od grafita pomiješanog s glinom, a grafit je oblik elementarne tvari ugljika – nemetala. Većina nemetala (npr. sumpor, jod, kisik) ne vodi struju, ali grafit je iznimka: atomi ugljika u njemu složeni su u tanke slojeve, a duž slojeva slobodno se gibaju sitne nabijene čestice (elektroni), slično kao u metalu. Isti atomi ugljika složeni drukčije daju dijamant, a on struju ne vodi. Između metala i nemetala su <b>polumetali</b>, npr. silicij: sjajan je kao metal, ali krhak, a vodljivost mu se može mijenjati dodavanjem sasvim malo drugih tvari – zato se od njega rade računalni čipovi.",
       ime: [
         { pojam: "metali (tablica 1.)", definicija: "• u standardnim uvjetima su u čvrstom agregacijskom stanju (izuzev žive koja je u tekućem agregacijskom stanju)<br>• većina metala sjajne su površine, srebrnosive boje (izuzev žutoga zlata i crvenkastosmeđega bakra)<br>• imaju visoko talište i vrelište<br>• dobri su vodiči topline i elektriciteta<br>• neki se mogu kovati, izvlačiti u žice ili tanke listove, valjati u limove<br>primjeri: željezo, zlato, bakar, magnezij, natrij, živa" },
         { pojam: "nemetali (tablica 1.)", definicija: "• u standardnim uvjetima su u čvrstom ili plinovitom agregacijskom stanju (izuzev tekućega broma)<br>• imaju niže talište i vrelište od metala<br>• ne provode toplinu (osim ugljika u obliku grafita)<br>• ne provode električnu struju (osim grafita)<br>primjeri: sumpor, kisik, dušik, klor, helij, ugljik, jod" }
@@ -76,7 +76,7 @@ KEMIJA.lekcija({
         "Željezo i sumpor spojili su se u novu tvar s drukčijim svojstvima.",
         "Željezo je izgorjelo i nestalo."
       ],
-      zasto: "U <b>smjesi</b> su zrnca željeza i zrnca sumpora samo izmiješana. Svako je zrnce i dalje građeno od svojih atoma, pa sastojci zadržavaju svoja svojstva: željezo je sivo i magnetično, sumpor žut, a magnet može izvući željezo. Kad smjesu zagrijemo, željezo i sumpor <b>reagiraju</b>: atomi željeza povezuju se s atomima sumpora u novu tvar, željezov(II) sulfid. To je <b>kemijski spoj</b> i ima svoja, nova svojstva: siv je i nije magnetičan. Atomi željeza nisu nestali, ali više nisu željezo kao tvar – vezani su uz atome sumpora, pa magnet nema što izvući. Spoj ima i <b>stalan sastav</b>: na svaki atom željeza dolazi jedan atom sumpora, a po masi je to otprilike 7 g željeza na 4 g sumpora. Smjesu smo mogli složiti u bilo kojem omjeru, a spoj ne. (Pokus izvodi samo učitelj: pri zagrijavanju dio sumpora izgori i nastaje otrovan plin – zato je uz pokus u udžbeniku znak otrovnosti.)",
+      zasto: "U <b>smjesi</b> su zrnca željeza i zrnca sumpora samo izmiješana, pa sastojci zadržavaju svoja svojstva: željezo je sivo i magnetično, sumpor žut, a magnet izvuče željezo. Kad smjesu zagrijemo, atomi željeza i sumpora <b>reagiraju</b> i povezuju se u novu tvar, željezov(II) sulfid – <b>kemijski spoj</b> s novim svojstvima: siv je i nije magnetičan. Atomi željeza nisu nestali, ali su vezani uz atome sumpora, pa željeza kao tvari više nema i magnet nema što izvući. Spoj ima i <b>stalan sastav</b>: na svaki atom željeza dolazi jedan atom sumpora, po masi otprilike 7 g željeza na 4 g sumpora – a smjesu smo mogli složiti u bilo kojem omjeru.",
       crtez: {
         okvir: "kutija",
         cestice: [{ atomi: ["Fe", "S"], broj: 12, raspored: "resetka" }],
@@ -90,7 +90,7 @@ KEMIJA.lekcija({
       ],
       provjeri: {
         pitanje: "Učenik je pomiješao 10 g željeza i samo 4 g sumpora, pa je smjesu zagrijao. Hoće li magnet nakon pokusa ipak nešto privući? Zašto?",
-        odgovor: "Hoće. Spoj ima stalan sastav: 4 g sumpora spoji se sa samo oko 7 g željeza. Preostala 3 g željeza nisu imala s čim reagirati i ostala su željezo, pomiješano s nastalim spojem – a to željezo magnet privlači. Nakon pokusa tako imamo smjesu željezova(II) sulfida i viška željeza."
+        odgovor: "Hoće. Spoj ima stalan sastav: 4 g sumpora spoji se sa samo oko 7 g željeza. Preostala 3 g željeza nisu imala s čim reagirati i ostala su željezo, pomiješano s nastalim spojem – a to željezo magnet privlači. Nakon pokusa tako imamo smjesu željezova(II) sulfida i viška željeza.<br><i>Napomena: pokus izvodi samo učitelj. Pri zagrijavanju dio sumpora izgori i nastaje otrovan plin – zato je uz pokus u udžbeniku znak otrovnosti.</i>"
       },
       zamka: {
         id: "smjesa-spoj",
@@ -108,7 +108,7 @@ KEMIJA.lekcija({
         "Vodu treba procijediti kroz jako gust filtar.",
         "Vodu treba rastaviti kemijskim postupkom, npr. električnom strujom."
       ],
-      zasto: "Voda nije smjesa vodika i kisika nego <b>kemijski spoj</b>: u svakoj čestici vode atom kisika povezan je s dva atoma vodika. Filtar zadržava samo ono što je veće od njegovih rupica, a čestica vode prođe kroz njega cijela – ne raspadne se. Ni magnet ni isparavanje ne pomažu, jer ne kidaju veze među atomima: vodena para je i dalje voda. Potreban je <b>kemijski postupak</b>. Kad kroz vodu (u koju se doda malo tvari da bolje vodi struju) pustimo istosmjernu električnu struju, čestice vode se raspadaju: na jednoj elektrodi skuplja se vodik, a na drugoj kisik, i to vodika dvostruko više po volumenu. Vodik i kisik imaju posve drukčija svojstva od vode – to su nove tvari. Budući da se voda kemijskim postupkom rastavila na jednostavnije tvari, ona je kemijski spoj.",
+      zasto: "Voda nije smjesa vodika i kisika nego <b>kemijski spoj</b>: u svakoj čestici vode atom kisika povezan je s dva atoma vodika. Ni filtar, ni magnet, ni isparavanje ne kidaju veze među atomima – čestica vode prođe kroz filtar cijela, a vodena para je i dalje voda. Potreban je <b>kemijski postupak</b>: kad kroz vodu (uz malo dodane tvari da bolje vodi struju) pustimo istosmjernu električnu struju, na jednoj elektrodi skuplja se vodik, a na drugoj kisik, vodika dvostruko više po volumenu. Voda se tako kemijskim postupkom rastavila na jednostavnije tvari posve drukčijih svojstava – zato je kemijski spoj.",
       ime: [
         { pojam: "kemijski spojevi", definicija: "<b>Kemijski spojevi su složene čiste tvari koje se kemijskim postupkom mogu rastaviti na jednostavnije tvari.</b>" },
         { pojam: "elektroliza", definicija: "Djelovanjem istosmjerne električne struje kemijski spoj voda razlaže se na dvije elementarne tvari – vodik i kisik. Taj kemijski postupak naziva se <b>elektroliza</b>. Tijekom učenja kemije upoznat ćete još nekoliko vrsta kemijskih postupaka rastavljanja kemijskih spojeva na jednostavnije tvari." }
@@ -126,27 +126,26 @@ KEMIJA.lekcija({
         "Nije – oba su atoma ista, atomi dušika.",
         "Ovisi o tome je li dušik plin ili tekućina."
       ],
-      zasto: "Je li tvar element ili spoj ne ovisi o tome koliko je atoma u čestici, nego o tome <b>jesu li ti atomi iste vrste</b>. U dušiku su obje kuglice atomi dušika (N<sub>2</sub>), a sve su čestice jednake – to je elementarna tvar. Isto vrijedi za kisik (O<sub>2</sub>), vodik (H<sub>2</sub>) i klor (Cl<sub>2</sub>): njihovi su atomi povezani u parove. Kod helija su čestice pojedinačni atomi – i on je elementarna tvar. Spoj nastaje tek kad su u istoj čestici povezani <b>različiti</b> atomi, kao u vodi (H<sub>2</sub>O). Na čestičnom crtežu zato pitaj redom: 1) Jesu li sve čestice jednake? Ako nisu – smjesa. 2) Ako jesu: ima li u čestici samo jedna vrsta atoma? Ako ima – elementarna tvar, a ako nema – kemijski spoj.<br><b>Riješeni primjer (razvrstavanje, crteži A–F na str. 36):</b><br>A – pojedinačne ružičaste kuglice i parovi zelenih: dvije vrste čestica, svaka od samo jedne vrste atoma → <b>smjesa elementarnih tvari</b>.<br>B – čestice vode (crveno-bijele) i čestice od jednog sivog i dva crvena atoma: dvije vrste čestica, obje od različitih atoma → <b>smjesa kemijskih spojeva</b>.<br>C – samo parovi zelenih kuglica → <b>elementarna tvar</b>.<br>D – pojedinačne svijetloplave kuglice i čestice od jednog sivog i dva crvena atoma → <b>smjesa elementarne tvari i kemijskoga spoja</b>.<br>E – samo pojedinačne svijetloplave kuglice → <b>elementarna tvar</b>.<br>F – samo čestice vode → <b>kemijski spoj</b>.",
+      zasto: "Je li tvar element ili spoj ne ovisi o broju atoma u čestici, nego o tome <b>jesu li ti atomi iste vrste</b>. U dušiku (N<sub>2</sub>) obje su kuglice atomi dušika, a sve su čestice jednake – to je elementarna tvar, kao i kisik (O<sub>2</sub>), vodik (H<sub>2</sub>), klor (Cl<sub>2</sub>) ili helij, čije su čestice pojedinačni atomi. Spoj nastaje tek kad su u istoj čestici povezani <b>različiti</b> atomi, kao u vodi (H<sub>2</sub>O). Na čestičnom crtežu zato pitaj redom: 1) Jesu li sve čestice jednake? Ako nisu – smjesa. 2) Ako jesu: ima li u čestici samo jedna vrsta atoma? Ako ima – elementarna tvar, a ako nema – kemijski spoj.",
       crtez: {
         okvir: "kutija",
         cestice: [{ atomi: ["N", "N"], broj: 8, raspored: "plin" }],
-        natpis: "Dušik (N₂): sve su čestice jednake, a u svakoj su dva ista atoma – atomi dušika (plavo)."
+        natpis: "Elementarna tvar dušik (N₂), kao na str. 34: sve su čestice jednake, a u svakoj su dva ista atoma – atomi dušika (plavo)."
       },
       alat: { ime: "laboratorij", nacin: "razvrstavanje" },
       ime: [
-        { pojam: "čestični crteži (str. 34.)", definicija: "elementarna tvar dušik<br>kemijski spoj voda<br>smjesa dušik i kisik" },
         { pojam: "vrste tvari na čestičnim crtežima (problemsko pitanje)", definicija: "Čestični crteži (A-F) prikazuju različite vrste tvari: elementarnu tvar, kemijski spoj, smjesu elementarnih tvari, smjesu kemijskih spojeva te smjesu elementarne tvari i kemijskoga spoja." }
       ],
       provjeri: {
-        pitanje: "Na crtežu su u kutiji parovi plavih kuglica (dušik) i parovi crvenih kuglica (kisik). Je li to kemijski spoj dušika i kisika?",
-        odgovor: "Nije. Na crtežu su dvije vrste čestica, a u svakoj su atomi samo jedne vrste – atomi dušika i atomi kisika nisu povezani u istoj čestici. To je smjesa elementarnih tvari; tako (pojednostavljeno) izgleda zrak. Spoj dušika i kisika bio bi tek kad bi u istoj čestici bili povezani atomi dušika i kisika."
+        pitanje: "Udžbenik na str. 36 ima šest čestičnih crteža, A–F. Razvrstaj ih: elementarna tvar, kemijski spoj, smjesa elementarnih tvari, smjesa kemijskih spojeva ili smjesa elementarne tvari i kemijskoga spoja.",
+        odgovor: "A – pojedinačne ružičaste kuglice i parovi zelenih: dvije vrste čestica, svaka od samo jedne vrste atoma → <b>smjesa elementarnih tvari</b>.<br>B – čestice vode (crveno-bijele) i čestice od jednog sivog i dva crvena atoma: dvije vrste čestica, obje od različitih atoma → <b>smjesa kemijskih spojeva</b>.<br>C – samo parovi zelenih kuglica → <b>elementarna tvar</b>.<br>D – pojedinačne svijetloplave kuglice i čestice od jednog sivog i dva crvena atoma → <b>smjesa elementarne tvari i kemijskoga spoja</b>.<br>E – samo pojedinačne svijetloplave kuglice → <b>elementarna tvar</b>.<br>F – samo čestice vode → <b>kemijski spoj</b>."
       },
       zamka: {
         id: "element-molekula",
         naslov: "Dva atoma u čestici – element ili spoj?",
         razlika: "Broj atoma u čestici ne odlučuje. Odlučuje <b>vrsta</b> atoma. Dušik (N<sub>2</sub>), kisik (O<sub>2</sub>), vodik (H<sub>2</sub>) i klor (Cl<sub>2</sub>) imaju čestice od dva <b>ista</b> atoma – to su elementarne tvari. Voda (H<sub>2</sub>O) i ugljikov dioksid (CO<sub>2</sub>) imaju u čestici <b>različite</b> atome povezane zajedno – to su kemijski spojevi. Pazi i obrnuto: zrak sadrži atome dušika i kisika, ali nije spoj, jer oni nisu povezani u istoj čestici – zrak je smjesa.",
         pitanje: "Ozon (O<sub>3</sub>) ima tri atoma kisika u svakoj čestici. Je li ozon elementarna tvar ili kemijski spoj?",
-        odgovor: "Elementarna tvar. U njegovoj su čestici samo atomi kisika, a sve su čestice jednake. Ozon je samo drugi oblik elementarne tvari kisika (onaj od kojeg je ozonski omotač)."
+        odgovor: "Elementarna tvar. U njegovoj su čestici samo atomi kisika, a sve su čestice jednake. Ozon je samo drugi oblik elementarne tvari kisika (onaj kojeg ima u ozonskom omotaču)."
       }
     },
     {
@@ -157,7 +156,7 @@ KEMIJA.lekcija({
         "U vodovodnoj vodi otopljene su tvari koje ostanu kad voda ispari.",
         "Destilirana voda je samo dulje prokuhana."
       ],
-      zasto: "Vodovodna voda nije čista tvar nego <b>smjesa</b>. Dok voda teče kroz tlo i stijene, u njoj se otope male količine različitih tvari, najviše spojeva kalcija i magnezija. Ne vidimo ih, jer su raspršene u sitne čestice među česticama vode. Kad se voda u kuhalu grije i isparava, dio tih tvari izdvaja se i nakuplja kao kamenac. <b>Destilirana</b> voda dobiva se tako da se voda ispari, a para se hlađenjem kondenzira: u paru odlaze samo čestice vode, a otopljene tvari ostaju u posudi. Zato je destilirana voda gotovo čista tvar, i kad ispari, za njom ne ostaje ništa.",
+      zasto: "Vodovodna voda nije čista tvar nego <b>smjesa</b>: dok teče kroz tlo i stijene, u njoj se otope male količine različitih tvari, najviše spojeva kalcija i magnezija, raspršene u sitne čestice među česticama vode – zato ih ne vidimo. Kad se voda u kuhalu grije i isparava, dio tih tvari izdvaja se i nakuplja kao kamenac. <b>Destilirana</b> voda dobiva se tako da voda vrenjem ispari, a para se hlađenjem kondenzira: u paru odlaze samo čestice vode, a otopljene tvari ostaju u posudi. Zato je destilirana voda gotovo čista tvar, i kad ishlapi ili ispari, za njom ne ostaje ništa.",
       ime: [
         { pojam: "smjese tvari", definicija: "<b>Smjese tvari nastaju miješanjem dviju ili više tvari.</b> O vrstama i svojstvima smjesa detaljnije ćete se upoznati u temi koja slijedi." }
       ],
@@ -174,7 +173,7 @@ KEMIJA.lekcija({
         "U šećeru ima ugljika, a u soli nema.",
         "Sol je tvrđa od šećera."
       ],
-      zasto: "Šećer je <b>organski spoj</b>: u njegovim su česticama povezani atomi ugljika, vodika i kisika. Kad ga jako zagrijemo, te se čestice raspadaju: vodik i kisik odlaze uglavnom kao vodena para, a zaostaje crni ugljik – zato šećer pocrni. Kuhinjska sol (natrijev klorid) je <b>anorganski spoj</b> građen od natrija i klora. U njoj nema ugljika koji bi zaostao kao crni trag, a tali se tek na 801 °C – mnogo više nego što se tava na štednjaku zagrije. Zato ostaje bijela. Organskim spojevima zajedničko je to da u njima ima ugljika: glukoza, alkohol etanol, octena kiselina. (Ali ne obrnuto: ugljikov dioksid ima ugljik, a ubraja se u anorganske tvari.)",
+      zasto: "Šećer je <b>organski spoj</b>: u njegovim su česticama povezani atomi ugljika, vodika i kisika. Kad ga jako zagrijemo, te se čestice raspadaju: vodik i kisik odlaze uglavnom kao vodena para, a zaostaje crni ugljik – zato šećer pocrni. Kuhinjska sol (natrijev klorid) je <b>anorganski spoj</b> građen od natrija i klora: u njoj nema ugljika koji bi zaostao kao crni trag, a tali se tek na 801 °C, mnogo više nego što se tava na štednjaku zagrije – zato ostaje bijela. Organskim spojevima zajedničko je to da u njima ima ugljika: glukoza, alkohol etanol, octena kiselina. (Ali ne obrnuto: ugljikov dioksid ima ugljik, a ubraja se u anorganske tvari.)",
       ime: [
         { pojam: "organski i anorganski spojevi", definicija: "Kemijske spojeve možemo podijeliti na <b>organske spojeve</b> i <b>anorganske spojeve</b>. Neki organski spojevi su glukoza, alkohol etanol, octena kiselina. Primjeri anorganskih spojeva su modra galica, natrijev klorid, voda." }
       ],
@@ -193,7 +192,7 @@ KEMIJA.lekcija({
     { pitanje: "Kako dokazujemo da je voda kemijski spoj?", odgovor: "Elektrolizom: istosmjerna električna struja rastavi vodu na dvije elementarne tvari, vodik i kisik (vodika dvostruko više po volumenu). Tvar koja se kemijskim postupkom može rastaviti na jednostavnije tvari je kemijski spoj." },
     { pitanje: "Zašto je dušik (N<sub>2</sub>) elementarna tvar iako mu čestica ima dva atoma?", odgovor: "Za to nije važan broj atoma, nego njihova vrsta. Oba atoma u čestici dušika su atomi dušika, a sve su čestice jednake. Spoj bi bio tek kad bi u istoj čestici bili povezani različiti atomi." },
     { pitanje: "Zašto grafit vodi struju iako je ugljik nemetal?", odgovor: "U grafitu su atomi ugljika složeni u slojeve, a duž slojeva slobodno se gibaju sitne nabijene čestice (elektroni), slično kao u metalu. Grafit je iznimka među nemetalima – vodi i struju i toplinu." },
-    { pitanje: "Kako razlikovati destiliranu i vodovodnu vodu, i zašto to radi?", odgovor: "Malo svake vode ispari: destilirana ne ostavi gotovo ništa, a vodovodna ostavi bijeli trag. Vodovodna voda je smjesa – u njoj su otopljene tvari koje ne isparavaju s vodom. Destilirana voda je gotovo čista tvar." }
+    { pitanje: "Kako razlikovati destiliranu i vodovodnu vodu, i zašto to uspijeva?", odgovor: "Pusti da malo svake vode ishlapi: destilirana ne ostavi gotovo ništa, a vodovodna ostavi bijeli trag. Vodovodna voda je smjesa – u njoj su otopljene tvari koje ne hlape s vodom. Destilirana voda je gotovo čista tvar." }
   ],
 
   morasZnati: [
@@ -217,7 +216,7 @@ KEMIJA.lekcija({
     {
       broj: 2,
       pitanje: "Objasnite razliku između elementarnih tvari i kemijskih spojeva.",
-      rjesenje: "I jedne i druge su čiste tvari. <b>Elementarne tvari</b> građene su od samo jedne vrste atoma (npr. željezo, sumpor, kisik, dušik) i ne možemo ih kemijskim postupcima rastaviti na jednostavnije tvari. <b>Kemijski spojevi</b> su složene čiste tvari: u njima su povezani atomi dviju ili više različitih elementarnih tvari, u stalnom omjeru, pa se kemijskim postupkom mogu rastaviti na jednostavnije tvari (voda se elektrolizom rastavlja na vodik i kisik). Spoj ima nova svojstva, drukčija od svojstava elementarnih tvari iz kojih je nastao: željezo je magnetično, a željezov(II) sulfid nije; vodik i kisik su plinovi, a voda je pri sobnoj temperaturi tekućina."
+      rjesenje: "I jedne i druge su čiste tvari. <b>Elementarne tvari</b> građene su od samo jedne vrste atoma (npr. željezo, sumpor, kisik, dušik) i ne možemo ih kemijskim postupcima rastaviti na jednostavnije tvari. <b>Kemijski spojevi</b> su složene čiste tvari: u njima su povezani atomi dvaju ili više različitih elemenata, u stalnom omjeru, pa se kemijskim postupkom mogu rastaviti na jednostavnije tvari (voda se elektrolizom rastavlja na vodik i kisik). Spoj ima nova svojstva, drukčija od svojstava elementarnih tvari iz kojih je nastao: željezo je magnetično, a željezov(II) sulfid nije; vodik i kisik su plinovi, a voda je pri sobnoj temperaturi tekućina."
     },
     {
       broj: 3,
@@ -232,7 +231,7 @@ KEMIJA.lekcija({
     {
       broj: 5,
       pitanje: "U jednu laboratorijsku čašu ulili smo 100 mL destilirane vode, a u drugu čašu 100 mL vodovodne vode. No, čaše smo slučajno pomiješali te ne znamo što se nalazi u kojoj čaši. Opišite kako možemo otkriti što se nalazi u kojoj čaši.",
-      rjesenje: "Izgledom ih ne možemo razlikovati – obje su bistre i bezbojne, a u laboratoriju se tvari ne kušaju. Iz svake čaše uzmemo malo vode (npr. nekoliko kapi na čisto satno staklo ili u porculansku zdjelicu) i pustimo da voda ishlapi ili je zagrijavanjem ispari. <b>Destilirana</b> voda je (gotovo) čista tvar, pa nakon nje ne ostane ništa. <b>Vodovodna</b> voda je smjesa – u njoj su otopljene soli (npr. spojevi kalcija i magnezija), pa nakon isparavanja ostane bijeli trag. Može se usporediti i električna vodljivost: vodovodna voda vodi struju bolje, jer su u njoj otopljene soli s nabijenim česticama, a destilirana gotovo ne vodi."
+      rjesenje: "Izgledom ih ne možemo razlikovati – obje su bistre i bezbojne, a u laboratoriju se tvari ne kušaju. Iz svake čaše uzmemo malo vode (npr. nekoliko kapi na čisto satno staklo ili u porculansku zdjelicu) i pustimo da voda ishlapi ili je zagrijavanjem ispari. <b>Destilirana</b> voda je (gotovo) čista tvar, pa nakon nje ne ostane ništa. <b>Vodovodna</b> voda je smjesa – u njoj su otopljene soli (npr. spojevi kalcija i magnezija), pa nakon hlapljenja ili isparavanja ostane bijeli trag. Može se usporediti i električna vodljivost: vodovodna voda vodi struju bolje, jer su u njoj otopljene soli s nabijenim česticama, a destilirana gotovo ne vodi."
     }
   ],
 
@@ -260,7 +259,7 @@ KEMIJA.lekcija({
         natpis: "Plavo – atom dušika."
       },
       opcije: [
-        { tekst: "elementarnu tvar", tocno: true, objasnjenje: "Točno. Sve su čestice jednake, a u svakoj su samo atomi dušika. To je dušik (N₂), elementarna tvar." },
+        { tekst: "elementarnu tvar", tocno: true, objasnjenje: "Točno. Sve su čestice jednake, a u svakoj su samo atomi dušika. To je dušik (N<sub>2</sub>), elementarna tvar." },
         { tekst: "kemijski spoj, jer su u svakoj čestici povezana dva atoma", objasnjenje: "Broj atoma ne odlučuje. Spoj bi bio tek da su u čestici povezani različiti atomi, a ovdje su oba atoma dušika." },
         { tekst: "smjesu, jer ima mnogo čestica", objasnjenje: "I čista tvar ima mnogo čestica. Smjesa je tek kad su čestice različite, a ovdje su sve jednake." },
         { tekst: "smjesu dušika i kisika", objasnjenje: "Na crtežu nema crvenih atoma kisika – samo plavi atomi dušika." }
@@ -306,12 +305,12 @@ KEMIJA.lekcija({
         okvir: "kutija",
         cestice: [
           { atomi: ["O", "H", "H"], broj: 5, raspored: "plin" },
-          { atomi: ["C", "O"], broj: 4, raspored: "plin" }
+          { atomi: ["C", "O", "O"], broj: 4, raspored: "plin" }
         ],
         natpis: "Crveno – kisik, bijelo – vodik, sivo – ugljik."
       },
       opcije: [
-        { tekst: "smjesu kemijskih spojeva", tocno: true, objasnjenje: "Točno. Dvije su vrste čestica, a u svakoj su povezani različiti atomi: voda (kisik i vodik) i ugljikov monoksid (ugljik i kisik)." },
+        { tekst: "smjesu kemijskih spojeva", tocno: true, objasnjenje: "Točno. Dvije su vrste čestica, a u svakoj su povezani različiti atomi: voda (kisik i vodik) i ugljikov dioksid (ugljik i kisik). Tako izgleda i crtež B u udžbeniku." },
         { tekst: "kemijski spoj", objasnjenje: "Čestice nisu sve jednake – neke su od kisika i vodika, a neke od ugljika i kisika. Dvije vrste čestica znače smjesu." },
         { tekst: "smjesu elementarnih tvari", objasnjenje: "Čestice elementarnih tvari imaju samo jednu vrstu atoma. Ovdje svaka čestica ima dvije vrste – to su spojevi." },
         { tekst: "smjesu elementarne tvari i kemijskog spoja", objasnjenje: "Za to bi trebala i čestica od samo jedne vrste atoma. Ovdje takve nema." }
@@ -329,8 +328,8 @@ KEMIJA.lekcija({
         natpis: "Crveno – atom kisika, bijelo – atom vodika."
       },
       opcije: [
-        { tekst: "smjesu elementarne tvari i kemijskog spoja", tocno: true, objasnjenje: "Točno. Parovi crvenih kuglica su kisik (O₂), elementarna tvar, a čestice od kisika i vodika su voda, kemijski spoj. Dvije vrste čestica čine smjesu." },
-        { tekst: "kemijski spoj vodika i kisika", objasnjenje: "Dio kisika je u svojim česticama (O₂), nepovezan s vodikom. Čestice nisu sve jednake, pa to nije jedna čista tvar." },
+        { tekst: "smjesu elementarne tvari i kemijskog spoja", tocno: true, objasnjenje: "Točno. Parovi crvenih kuglica su kisik (O<sub>2</sub>), elementarna tvar, a čestice od kisika i vodika su voda, kemijski spoj. Dvije vrste čestica čine smjesu." },
+        { tekst: "kemijski spoj vodika i kisika", objasnjenje: "Dio kisika je u svojim česticama (O<sub>2</sub>), nepovezan s vodikom. Čestice nisu sve jednake, pa to nije jedna čista tvar." },
         { tekst: "smjesu elementarnih tvari", objasnjenje: "Čestice od kisika i vodika imaju dvije vrste atoma – to je spoj (voda), a ne elementarna tvar." },
         { tekst: "elementarnu tvar kisik", objasnjenje: "Osim čestica kisika ima i čestica vode – dvije vrste čestica znače smjesu." }
       ]
@@ -382,7 +381,7 @@ KEMIJA.lekcija({
         { tekst: "Pustiti da malo svake vode ishlapi – vodovodna ostavi bijeli trag, a destilirana gotovo ništa.", tocno: true, objasnjenje: "Točno. U vodovodnoj vodi otopljene su tvari koje ne hlape s vodom, pa ostaju." },
         { tekst: "Po boji – destilirana je prozirnija.", objasnjenje: "Obje su bistre i bezbojne. Otopljene tvari u vodovodnoj vodi raspršene su u sitne čestice i ne vide se." },
         { tekst: "Kušati ih.", objasnjenje: "U laboratoriju se tvari nikad ne kušaju. A ni po okusu se razlika ne bi pouzdano osjetila." },
-        { tekst: "Izmjeriti koja vrije na 100 °C.", objasnjenje: "Razlika u vrelištu toliko je mala da je običnim termometrom ne bismo izmjerili. Ostatak nakon isparavanja razliku pokazuje jasno." }
+        { tekst: "Izmjeriti koja vrije na 100 °C.", objasnjenje: "Razlika u vrelištu toliko je mala da je običnim termometrom ne bismo izmjerili. Ostatak nakon hlapljenja razliku pokazuje jasno." }
       ]
     },
     {

@@ -44,7 +44,9 @@
       else if (atomi[0] === atomi[1] && atomi[2] !== atomi[0]) c = 2;
       const ostali = [0, 1, 2].filter(i => i !== c);
       poz = [];
-      poz[c] = [0, -3.5]; poz[ostali[0]] = [-7, 3.5]; poz[ostali[1]] = [7, 3.5];
+      // s ugljikom u sredini cestica je ravna (CO2, CS2: X-C-X), ostale su savijene kao H2O
+      if (atomi[c] === "C") { poz[c] = [0, 0]; poz[ostali[0]] = [-9.5, 0]; poz[ostali[1]] = [9.5, 0]; }
+      else { poz[c] = [0, -3.5]; poz[ostali[0]] = [-7, 3.5]; poz[ostali[1]] = [7, 3.5]; }
     }
     const at = atomi.map((n, i) => ({ n, dx: poz[i][0] * s, dy: poz[i][1] * s, r: R(n) * s }));
     return {

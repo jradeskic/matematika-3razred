@@ -186,8 +186,39 @@ const SLUCAJEVI = [
   ["kutija", [{ atomi: ["O", "H", "H"], broj: 12, raspored: "resetka" }, { atomi: ["O", "H", "H"], broj: 3, raspored: "plin" }]],
   ["kutija", [{ atomi: ["X"], broj: 16, raspored: "resetka" }, { atomi: ["Y"], broj: 6, raspored: "plin" }]],
   ["casa", [{ atomi: ["O", "H", "H"], broj: 12, raspored: "tekuce" }, { atomi: ["O", "H", "H"], broj: 3, raspored: "plin" }]],
-  ["casa", [{ atomi: ["X"], broj: 14, raspored: "tekuce" }, { atomi: ["N", "N"], broj: 5, raspored: "plin" }]]
+  ["casa", [{ atomi: ["X"], broj: 14, raspored: "tekuce" }, { atomi: ["N", "N"], broj: 5, raspored: "plin" }]],
+  ["kutija", [{ atomi: ["C", "O", "O"], broj: 6, raspored: "plin" }, { atomi: ["O", "H", "H"], broj: 6, raspored: "plin" }, { atomi: ["N", "N"], broj: 8, raspored: "plin" }]],
+  ["kutija", [{ atomi: ["C", "O", "O"], broj: 12, raspored: "resetka" }]],
+  ["casa", [{ atomi: ["O", "H", "H"], broj: 12, raspored: "tekuce" }, { atomi: ["C", "O", "O"], broj: 4, raspored: "plin" }]]
 ];
+// CO2 (sredisnji atom C) je ravna crta O-C-O, a voda ostaje savijena
+provjera("crtez: cestica s ugljikom u sredini je ravna, voda je savijena", async ucitaj => {
+  const W = await ucitaj(), K = W.KEMIJA;
+  const vektorski = at => {   // povrsina trokuta tri sredista; 0 = na pravcu
+    const [a, b, c] = at;
+    return Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) / 2;
+  };
+  const opis = { okvir: "kutija", cestice: [{ atomi: ["C", "O", "O"], broj: 3, raspored: "plin" }, { atomi: ["O", "C", "O"], broj: 2, raspored: "plin" }, { atomi: ["O", "H", "H"], broj: 3, raspored: "plin" }], natpis: "n" };
+  const { div, cestice } = atomiCrteza(W, K, opis);
+  const boje = [...div.querySelectorAll("g.cestica")].map(g => [...g.querySelectorAll("circle")].map(c => c.getAttribute("fill")));
+  const sivo = "#4a4f57", bijelo = "#ffffff";
+  let co2 = 0, voda = 0;
+  cestice.forEach((p, i) => {
+    jednako(p.atomi.length, 3, "cestica ima 3 atoma");
+    if (boje[i].includes(sivo)) {
+      co2++;
+      istina(vektorski(p.atomi) < 0.01, "CO2: sredista atoma su na pravcu");
+      const c = p.atomi[boje[i].indexOf(sivo)], o = p.atomi.filter((_, k) => boje[i][k] !== sivo);
+      istina(Math.abs(Math.hypot(o[0].x - c.x, o[0].y - c.y) - Math.hypot(o[1].x - c.x, o[1].y - c.y)) < 0.01, "CO2: C je u sredini");
+      istina(Math.hypot(o[0].x - o[1].x, o[0].y - o[1].y) > Math.hypot(o[0].x - c.x, o[0].y - c.y), "CO2: kisici su s dvije strane ugljika");
+    } else if (boje[i].includes(bijelo)) {
+      voda++;
+      istina(vektorski(p.atomi) > 5, "H2O: sredista atoma nisu na pravcu (savijena)");
+    }
+  });
+  jednako(co2, 5, "pet cestica CO2");
+  jednako(voda, 3, "tri cestice vode");
+});
 provjera("crtez: atomi se ne preklapaju i svi su unutar okvira", async ucitaj => {
   const W = await ucitaj(), K = W.KEMIJA;
   SLUCAJEVI.forEach(([okvir, cestice], si) => {
