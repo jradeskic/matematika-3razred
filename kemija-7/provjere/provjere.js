@@ -438,7 +438,8 @@ provjera("kartice lekcije ne znam zakazuje karticu", async ucitaj => {
 const OCEKIVANO = {
   "2.1": { udzbenik: 7, zamke: ["isparavanje-hlapljenje", "organsko-prirodno"] },
   "2.2": { udzbenik: 4, zamke: ["fizikalno-kemijsko"] },
-  "2.3": { udzbenik: 5, zamke: ["smjesa-spoj", "element-molekula"] }
+  "2.3": { udzbenik: 5, zamke: ["smjesa-spoj", "element-molekula"] },
+  "2.4": { udzbenik: 7, zamke: ["homogena-cista", "magla-dim"] }
 };
 function lekcijeTeme2(W) {
   return Object.keys(OCEKIVANO).map(o => {
