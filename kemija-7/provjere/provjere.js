@@ -119,6 +119,58 @@ provjera("pohrana radi i kad localStorage baca", async ucitaj => {
   W.KEMIJA.pohrana.spremi("bilo", 1);   // ne smije baciti
 });
 
+/* ---------- provjera podataka i cestični crteži ---------- */
+provjera("probna lekcija je ispravna", async ucitaj => {
+  const K = (await ucitaj()).KEMIJA;
+  jednako(K.provjeriLekciju(K.PROBNA_LEKCIJA()), [], "bez gresaka");
+});
+provjera("probna lekcija ima tocan sadrzaj", async ucitaj => {
+  const K = (await ucitaj()).KEMIJA, l = K.PROBNA_LEKCIJA();
+  jednako([l.zagonetke.length, l.kviz.length, l.kviz.filter(p => p.vrsta === "razumijevanje").length,
+    l.kartice.length, l.objasni.length, l.morasZnati.length, l.udzbenik.length], [5, 12, 6, 8, 4, 3, 2], "brojevi");
+  istina(l.udzbenik[1].racun && l.pokus, "racun i pokus");
+  istina(l.zagonetke.some(z => z.crtez && z.zamka && z.alat && z.alat.ime === "laboratorij"), "zagonetka s crtezom, zamkom i alatom");
+  jednako(K.PROBNA_LEKCIJA("4.2").tema, 4, "tema iz oznake");
+  jednako(K.provjeriLekciju(K.PROBNA_LEKCIJA("4.2")), [], "druga oznaka");
+});
+provjera("provjeriLekciju hvata tipicne greske", async ucitaj => {
+  const K = (await ucitaj()).KEMIJA;
+  const pokvari = f => { const l = JSON.parse(JSON.stringify(K.PROBNA_LEKCIJA())); f(l); return K.provjeriLekciju(l).length > 0; };
+  istina(pokvari(l => l.zagonetke.length = 4), "premalo zagonetki");
+  istina(pokvari(l => l.kviz[0].opcije.forEach(o => o.tocno = true)), "vise tocnih");
+  istina(pokvari(l => delete l.kviz[0].opcije[1].objasnjenje), "kriva opcija bez objasnjenja");
+  istina(pokvari(l => l.kviz.forEach(p => p.vrsta = "pojam")), "premalo razumijevanja");
+  istina(pokvari(l => l.zagonetke[0].alat = { ime: "laboratorij", nacin: "stanja" }) , "laboratorij bez crteza");
+  istina(pokvari(l => l.udzbenik[0].racun = { zadano: ["a"], traziSe: "b", izradak: ["c"], odgovor: "d" }), "i rjesenje i racun");
+  istina(pokvari(l => l.kartice[0].id = "9.1-x01"), "krivi id");
+  istina(pokvari(l => l.objasni[0].odgovor = "<script>x</script>"), "script u tekstu");
+  const poruke = (() => { const l = K.PROBNA_LEKCIJA(); l.kartice[0].id = "x"; return K.provjeriLekciju(l); })();
+  istina(poruke.every(m => m.startsWith("9.1")), "poruka pocinje oznakom: " + poruke[0]);
+});
+provjera("crtez je deterministican i postuje broj cestica", async ucitaj => {
+  const W = await ucitaj(), K = W.KEMIJA;
+  const opis = { okvir: "kutija", cestice: [{ atomi: ["O","H","H"], broj: 6, raspored: "plin" }], natpis: "voda" };
+  jednako(K.crtez(opis), K.crtez(opis), "isti opis, isti SVG");
+  const div = W.document.createElement("div"); div.innerHTML = K.crtez(opis);
+  jednako(div.querySelectorAll("g.cestica").length, 6, "6 cestica");
+  jednako(div.querySelector("svg").getAttribute("aria-label"), "voda", "aria-label");
+  istina(K.provjeriCrtez({ okvir: "kutija", cestice: [{ atomi: ["Zz"], broj: 3, raspored: "plin" }] }).length > 0, "nepoznat atom");
+});
+provjera("crtez: casa i dno, cestice unutar okvira", async ucitaj => {
+  const W = await ucitaj(), K = W.KEMIJA;
+  for (const okvir of ["kutija", "casa"]) for (const r of ["resetka", "tekuce", "plin", "dno"]) {
+    const div = W.document.createElement("div");
+    div.innerHTML = K.crtez({ okvir, cestice: [{ atomi: ["X"], broj: 20, raspored: r }, { atomi: ["Y", "Cl"], broj: 20, raspored: r }], natpis: "n" });
+    jednako(div.querySelectorAll("g.cestica").length, 40, okvir + " " + r);
+    const vb = div.querySelector("svg").getAttribute("viewBox").split(" ").map(Number);
+    div.querySelectorAll("g.cestica").forEach(g => {
+      const c = g.getAttribute("data-x"), d = g.getAttribute("data-y");
+      istina(c > 0 && c < vb[2] && d > 0 && d < vb[3], "unutar crteza " + okvir + " " + r);
+    });
+  }
+  istina(K.crtez({ okvir: "casa", cestice: [], natpis: "a" }).includes("<figcaption>a</figcaption>"), "figcaption");
+});
+
 /* ---------- pokretanje ---------- */
 
 (async () => {
