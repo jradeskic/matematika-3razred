@@ -152,7 +152,14 @@
     oznaka = oznaka || "9.1";
     const tema = Number(String(oznaka).split(".")[0]);
     const id = (v, n) => oznaka + "-" + v + String(n).padStart(2, "0");
+    // druga zagonetka ima crtez, zamku i alat (prva je bez crteza: provjere je kvare)
     const zag = [
+      { zagonetka: "Zašto miris juhe osjetimo i iz drugog kuta kuhinje?",
+        nagadanje: ["Zrak nosi miris.", "Čestice juhe se kreću zrakom sve dok ne dođu do nosa."],
+        zasto: "Čestice plina i pare neprestano se gibaju i razmaknute su. Čestice mirisa se miješaju sa zrakom i šire u svim smjerovima, pa stignu i do nosa.",
+        ime: [{ pojam: "difuzija", definicija: "Difuzija je samostalno miješanje čestica zbog njihova neprestanog gibanja." }],
+        provjeri: { pitanje: "Zašto se miris širi sam od sebe?", odgovor: "Jer se čestice neprestano gibaju i miješaju." },
+        alat: { ime: "detektiv" } },
       { zagonetka: "Zašto se led u čaši pretvori u vodu, a voda ostane voda?",
         nagadanje: ["Led se otopi jer je hladan.", "Čestice leda se zagriju i počnu se slobodnije gibati.", "Led se pretvori u drugu tvar."],
         zasto: "U ledu čestice vode drže red i samo titraju. Kad im toplina doda energije, titraju sve jače i izlaze iz reda. Čestice ostaju iste molekule vode, mijenja se samo njihov raspored i gibanje.",
@@ -161,12 +168,6 @@
         provjeri: { pitanje: "Mijenjaju li se čestice vode kad se led tali?", odgovor: "Ne, ostaju iste čestice vode; mijenja se samo njihov raspored." },
         zamka: { id: "taljenje-otapanje", naslov: "Taljenje nije otapanje", razlika: "Pri taljenju jedna tvar prelazi iz čvrste u tekuću. Pri otapanju se jedna tvar raspodijeli među česticama druge.", pitanje: "Led se u čaši tali. Otapa li se?", odgovor: "Ne, tali se; otapanje traži dvije tvari." },
         alat: { ime: "laboratorij", nacin: "stanja" } },
-      { zagonetka: "Zašto miris juhe osjetimo i iz drugog kuta kuhinje?",
-        nagadanje: ["Zrak nosi miris.", "Čestice juhe se kreću zrakom sve dok ne dođu do nosa."],
-        zasto: "Čestice plina i pare neprestano se gibaju i razmaknute su. Čestice mirisa se miješaju sa zrakom i šire u svim smjerovima, pa stignu i do nosa.",
-        ime: [{ pojam: "difuzija", definicija: "Difuzija je samostalno miješanje čestica zbog njihova neprestanog gibanja." }],
-        provjeri: { pitanje: "Zašto se miris širi sam od sebe?", odgovor: "Jer se čestice neprestano gibaju i miješaju." },
-        alat: { ime: "detektiv" } },
       { zagonetka: "Zašto se šećer nakon miješanja više ne vidi u čaju?",
         nagadanje: ["Šećer nestane.", "Čestice šećera se raspodijele među česticama vode."],
         zasto: "Čestice vode odvoje čestice šećera jedne od drugih i rasporede ih po cijeloj tekućini. Šećer nije nestao, samo se ne vidi jer su čestice vrlo sitne.",
@@ -183,9 +184,6 @@
         ime: [{ pojam: "otopina", definicija: "Otopina je homogena smjesa otopljene tvari i otapala." }],
         provjeri: { pitanje: "Kako iz otopine soli dobiti sol?", odgovor: "Isparavanjem vode." } }
     ].map((z, i) => Object.assign({ id: id("z", i + 1) }, z));
-    // prva zagonetka je bez crteza (provjere je kvare); crtez, zamka i alat su u drugoj
-    zag.splice(0, 0, zag.splice(1, 1)[0]);
-    zag.forEach((z, i) => { z.id = id("z", i + 1); });
 
     const kv = [
       ["razumijevanje", "Što se događa s česticama leda kad se led tali?", [op("Počnu se slobodnije gibati.", "Točno: toplina povećava gibanje čestica.", true), op("Pretvore se u druge čestice.", "Čestice ostaju iste, mijenja se samo raspored."), op("Nestanu.", "Čestice ne nestaju, samo mijenjaju raspored.")], crtezVode],

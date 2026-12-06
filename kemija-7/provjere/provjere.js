@@ -156,19 +156,65 @@ provjera("crtez je deterministican i postuje broj cestica", async ucitaj => {
   jednako(div.querySelector("svg").getAttribute("aria-label"), "voda", "aria-label");
   istina(K.provjeriCrtez({ okvir: "kutija", cestice: [{ atomi: ["Zz"], broj: 3, raspored: "plin" }] }).length > 0, "nepoznat atom");
 });
-provjera("crtez: casa i dno, cestice unutar okvira", async ucitaj => {
+// pomocno: atomi (krugovi) po cesticama iz SVG-a crteza
+function atomiCrteza(W, K, opis) {
+  const div = W.document.createElement("div"); div.innerHTML = K.crtez(opis);
+  const cestice = [...div.querySelectorAll("g.cestica")].map(g => ({
+    x: +g.getAttribute("data-x"), y: +g.getAttribute("data-y"),
+    atomi: [...g.querySelectorAll("circle")].map(c => ({ x: +c.getAttribute("cx"), y: +c.getAttribute("cy"), r: +c.getAttribute("r") }))
+  }));
+  const crta = [...div.querySelectorAll("path")].find(p => p.getAttribute("stroke-dasharray"));
+  return { div, cestice, povrsinaY: crta ? +crta.getAttribute("d").split(" ")[1] : null };
+}
+function najblizi(cestice) {   // prosjecna udaljenost do najblize susjedne cestice
+  const d = cestice.map((a, i) => Math.min(...cestice.filter((_, j) => j !== i).map(b => Math.hypot(a.x - b.x, a.y - b.y))));
+  return d.reduce((s, v) => s + v, 0) / d.length;
+}
+const X = broj => ({ atomi: ["X"], broj });
+const SLUCAJEVI = [
+  ["kutija", [{ atomi: ["X"], broj: 16, raspored: "resetka" }]],
+  ["kutija", [{ atomi: ["X"], broj: 16, raspored: "tekuce" }]],
+  ["kutija", [{ atomi: ["O", "H", "H"], broj: 8, raspored: "plin" }]],
+  ["kutija", [{ atomi: ["N", "N"], broj: 5, raspored: "plin" }, { atomi: ["O", "O"], broj: 3, raspored: "plin" }]],
+  ["kutija", [{ atomi: ["Na"], broj: 12, raspored: "dno" }]],
+  ["casa", [{ atomi: ["O", "H", "H"], broj: 14, raspored: "tekuce" }, { atomi: ["Na"], broj: 6, raspored: "dno" }]],
+  ["casa", [{ atomi: ["X"], broj: 12, raspored: "tekuce" }, { atomi: ["Y", "Cl"], broj: 12, raspored: "dno" }]],
+  ["casa", [{ atomi: ["O", "H", "H"], broj: 20, raspored: "resetka" }]],
+  ["kutija", [{ atomi: ["X"], broj: 20, raspored: "plin" }, { atomi: ["Y", "Cl"], broj: 20, raspored: "plin" }]],
+  ["kutija", [{ atomi: ["X"], broj: 20, raspored: "dno" }, { atomi: ["Y", "Cl"], broj: 20, raspored: "tekuce" }]]
+];
+provjera("crtez: atomi se ne preklapaju i svi su unutar okvira", async ucitaj => {
   const W = await ucitaj(), K = W.KEMIJA;
-  for (const okvir of ["kutija", "casa"]) for (const r of ["resetka", "tekuce", "plin", "dno"]) {
-    const div = W.document.createElement("div");
-    div.innerHTML = K.crtez({ okvir, cestice: [{ atomi: ["X"], broj: 20, raspored: r }, { atomi: ["Y", "Cl"], broj: 20, raspored: r }], natpis: "n" });
-    jednako(div.querySelectorAll("g.cestica").length, 40, okvir + " " + r);
-    const vb = div.querySelector("svg").getAttribute("viewBox").split(" ").map(Number);
-    div.querySelectorAll("g.cestica").forEach(g => {
-      const c = g.getAttribute("data-x"), d = g.getAttribute("data-y");
-      istina(c > 0 && c < vb[2] && d > 0 && d < vb[3], "unutar crteza " + okvir + " " + r);
+  SLUCAJEVI.forEach(([okvir, cestice], si) => {
+    const opis = { okvir, cestice, natpis: "n" }, ime = "slucaj " + si + " " + okvir;
+    const { cestice: c, povrsinaY } = atomiCrteza(W, K, opis);
+    jednako(c.length, cestice.reduce((s, g) => s + g.broj, 0), ime + " broj cestica");
+    const gr = okvir === "casa" ? { x0: 44.5, x1: 155.5, y0: 14, y1: 139 } : { x0: 5.5, x1: 194.5, y0: 5.5, y1: 144.5 };
+    c.forEach((p, i) => {
+      p.atomi.forEach(a => {
+        istina(a.x - a.r >= gr.x0 && a.x + a.r <= gr.x1 && a.y - a.r >= gr.y0 && a.y + a.r <= gr.y1, ime + ": atom izvan okvira");
+        if (povrsinaY !== null) istina(a.y - a.r >= povrsinaY, ime + ": atom iznad povrsine tekucine");
+      });
+      c.slice(i + 1).forEach(q => p.atomi.forEach(a => q.atomi.forEach(b =>
+        istina(Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r - 0.1, ime + ": atomi razlicitih cestica se preklapaju"))));
     });
-  }
+  });
   istina(K.crtez({ okvir: "casa", cestice: [], natpis: "a" }).includes("<figcaption>a</figcaption>"), "figcaption");
+});
+provjera("crtez: plin je rjedi od tekuceg, a resetka je gusta", async ucitaj => {
+  const W = await ucitaj(), K = W.KEMIJA, mjeri = (r, n) =>
+    najblizi(atomiCrteza(W, K, { okvir: "kutija", cestice: [{ atomi: ["X"], broj: n, raspored: r }], natpis: "n" }).cestice);
+  for (const n of [8, 16, 24]) {
+    const t = mjeri("tekuce", n), p = mjeri("plin", n);
+    istina(p >= 1.8 * t, "n=" + n + ": plin " + p.toFixed(1) + " treba biti >= 1.8 x tekuce " + t.toFixed(1));
+  }
+  istina(mjeri("plin", 40) >= 1.3 * mjeri("tekuce", 40), "i pri 40 cestica je plin jasno rjedi");
+  const r = mjeri("resetka", 16);
+  istina(r <= 12 + 1, "resetka: cestice se dodiruju, razmak " + r.toFixed(1));
+  istina(mjeri("tekuce", 16) <= 12 + 5, "tekuce: susjedi su blizu");
+  const redovi = new Set(atomiCrteza(W, K, { okvir: "kutija", cestice: [{ atomi: ["X"], broj: 16, raspored: "resetka" }], natpis: "n" })
+    .cestice.map(p => Math.round(p.y))).size;
+  jednako(redovi, 4, "16 cestica resetke su 4 puna reda");
 });
 
 /* ---------- pokretanje ---------- */

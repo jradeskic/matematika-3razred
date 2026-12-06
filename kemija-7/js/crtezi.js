@@ -1,4 +1,6 @@
-/* Cesticni crtezi kao SVG. Isti opis uvijek daje isti crtez (generator sa sjemenom). */
+/* Cesticni crteza kao SVG. Isti opis uvijek daje isti crtez (generator sa sjemenom).
+   Model: cvrsto = gusto slozene cestice u pravilnom bloku; tekuce = cestice se skoro
+   dodiruju, ali nepravilno; plinovito = cestice jako udaljene; dno = talog (hrpa). */
 (function () {
   const KEMIJA = window.KEMIJA;
   const BOJE = { H: "#ffffff", O: "#e0544f", N: "#3f6fd1", C: "#4a4f57", S: "#f2d14b", Fe: "#9aa0a6",
@@ -23,88 +25,189 @@
   }
 
   const SIRINA = 200, VISINA = 150;
-  // podrucja u koja smiju doci sredista cestica (rub je 14 px od okvira)
-  const PODRUCJE = {
-    kutija: { x0: 18, x1: 182, y0: 18, y1: 132 },
-    casa: { x0: 54, x1: 146, y0: 34, y1: 126 }
+  // granice u koje moraju stati SVI atomi (ne samo sredista); okvir ima 3 px zraka
+  const GRANICE = {
+    kutija: { x0: 8, x1: 192, y0: 8, y1: 142 },
+    casa: { x0: 46, x1: 154, y0: 16, y1: 135 }
   };
 
-  // pozicije za jedan raspored; n cestica, vraca [{x,y}]
-  function polozaji(raspored, n, p, rnd) {
-    const sir = p.x1 - p.x0, vis = p.y1 - p.y0, izlaz = [];
-    if (raspored === "resetka") {
-      const stupaca = Math.max(1, Math.min(n, Math.ceil(Math.sqrt(n * sir / vis))));
-      const redova = Math.ceil(n / stupaca);
-      const dx = Math.min(22, sir / stupaca), dy = Math.min(22, vis / redova);
-      const ox = p.x0 + (sir - dx * (stupaca - 1)) / 2, oy = p.y0 + (vis - dy * (redova - 1)) / 2;
-      for (let i = 0; i < n; i++) izlaz.push({ x: ox + (i % stupaca) * dx, y: oy + Math.floor(i / stupaca) * dy });
-    } else if (raspored === "dno") {
-      // hrpa: redovi odozdo, svaka dva reda uza za jednu cesticu
-      const dx = 14, dy = 10, najviseURedu = Math.max(1, Math.floor(sir / dx));
-      let red = 0;
-      while (izlaz.length < n) {
-        const u = Math.max(1, najviseURedu - Math.floor(red / 2));
-        const ox = p.x0 + (sir - dx * (u - 1)) / 2;
-        for (let i = 0; i < u && izlaz.length < n; i++) {
-          izlaz.push({ x: ox + i * dx + (rnd() - 0.5) * 3, y: Math.max(p.y0, p.y1 - red * dy) + (rnd() - 0.5) * 2 });
-        }
-        red++;
-      }
-    } else {
-      // tekuce: donjih ~65 % prostora, blizu; plin: cijeli prostor, daleko
-      const y0 = raspored === "tekuce" ? p.y1 - vis * 0.65 : p.y0;
-      const visina = p.y1 - y0;
-      let razmak = raspored === "tekuce" ? 15 : Math.min(40, Math.sqrt((sir * visina) / n) * 0.9);
-      for (let i = 0; i < n; i++) {
-        let najbolja = null, najboljaUdaljenost = -1;
-        for (let pokusaj = 0; pokusaj < 40; pokusaj++) {
-          const c = { x: p.x0 + rnd() * sir, y: y0 + rnd() * visina };
-          const d = izlaz.reduce((m, o) => Math.min(m, Math.hypot(o.x - c.x, o.y - c.y)), Infinity);
-          if (d >= razmak) { najbolja = c; break; }
-          if (d > najboljaUdaljenost) { najboljaUdaljenost = d; najbolja = c; }
-        }
-        izlaz.push(najbolja);
-        if (izlaz.length % 8 === 0 && raspored === "tekuce") razmak = Math.max(11, razmak - 1);
-      }
+  // oblik jedne cestice: atomi s pomacima, opseg (l,d,g,b) i polumjer opisane kruznice
+  function oblik(atomi, s) {
+    const k = atomi.length;
+    let poz;
+    if (k === 1) poz = [[0, 0]];
+    else if (k === 2) poz = [[-3.75, 0], [3.75, 0]];
+    else {
+      // sredisnji atom je onaj koji se razlikuje od druga dva (H2O: O), inace prvi
+      let c = 0;
+      if (atomi[0] === atomi[2] && atomi[1] !== atomi[0]) c = 1;
+      else if (atomi[0] === atomi[1] && atomi[2] !== atomi[0]) c = 2;
+      const ostali = [0, 1, 2].filter(i => i !== c);
+      poz = [];
+      poz[c] = [0, -3.5]; poz[ostali[0]] = [-7, 3.5]; poz[ostali[1]] = [7, 3.5];
     }
-    return izlaz;
+    const at = atomi.map((n, i) => ({ n, dx: poz[i][0] * s, dy: poz[i][1] * s, r: R(n) * s }));
+    return {
+      at,
+      l: Math.max(...at.map(a => a.r - a.dx)), d: Math.max(...at.map(a => a.r + a.dx)),
+      g: Math.max(...at.map(a => a.r - a.dy)), b: Math.max(...at.map(a => a.r + a.dy)),
+      rp: Math.max(...at.map(a => Math.hypot(a.dx, a.dy) + a.r))
+    };
   }
 
-  function cestica(atomi, x, y) {
-    const k = atomi.length;
+  // Zajednicki raspored svih cestica pri mjerilu s. Redoslijed: talog, resetka, tekuce, plin;
+  // svaka sljedeca skupina zaobilazi vec postavljene cestice. Vraca { cestice, uspjeh, vrhTekuceg }.
+  function rasporedi(opis, s, rnd) {
+    const B = GRANICE[opis.okvir] || GRANICE.kutija;
+    const postavljene = [];
+    let uspjeh = true, vrhTekuceg = null;
+    const bazeni = { dno: [], resetka: [], tekuce: [], plin: [] };
+    opis.cestice.forEach((skupina, gi) => {
+      for (let i = 0; i < skupina.broj; i++) bazeni[skupina.raspored].push({ gi, o: oblik(skupina.atomi, s) });
+    });
+    const unutra = (x, y, o) => x - o.l >= B.x0 && x + o.d <= B.x1 && y - o.g >= B.y0 && y + o.b <= B.y1;
+    const slobodno = (x, y, o, m) => postavljene.every(q => Math.hypot(q.x - x, q.y - y) >= q.o.rp + o.rp + m);
+    // pokusaj s nasumicnim pomakom, pa bez njega; false ako ne stane
+    function stavi(c, x, y, jit) {
+      const kandidati = jit ? [[x + (rnd() * 2 - 1) * jit, y + (rnd() * 2 - 1) * jit], [x, y]] : [[x, y]];
+      for (const [px, py] of kandidati) {
+        if (unutra(px, py, c.o) && slobodno(px, py, c.o, 0.2)) {
+          postavljene.push({ gi: c.gi, o: c.o, x: px, y: py });
+          return true;
+        }
+      }
+      return false;
+    }
+    const izmijesaj = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } };
+    const maxRp = l => Math.max(...l.map(c => c.o.rp));
+    const sirina = B.x1 - B.x0, cx = (B.x0 + B.x1) / 2;
+
+    // talog: hrpa, redovi odozdo, svaki sljedeci uzi; susjedni redovi su pomaknuti za pola razmaka
+    const dno = bazeni.dno;
+    if (dno.length) {
+      izmijesaj(dno);
+      const rp = maxRp(dno), d = 2 * rp + 3, n = dno.length;
+      const cmax = Math.max(1, Math.floor((sirina - 2 * rp - d) / d) + 1);
+      let b = 1; while (b * (b + 1) / 2 < n) b++;
+      b = Math.min(b, cmax);
+      const maxRedova = Math.floor((B.y1 - B.y0 - 2 * rp) / (0.866 * d)) + 1;
+      let brojevi = null;
+      for (const korak of [1, 0.5, 0.34, 0.2]) {
+        const r = []; let ukupno = 0;
+        for (let k = 0; ukupno < n && k <= maxRedova; k++) { const c = Math.max(1, b - Math.floor(k * korak)); r.push(c); ukupno += c; }
+        if (ukupno >= n) { brojevi = r; break; }
+      }
+      if (!brojevi) { uspjeh = false; brojevi = [cmax]; }
+      let ostalo = n, faza = 0;
+      for (let k = 0; ostalo > 0; k++) {
+        const puni = brojevi[k] === undefined ? cmax : brojevi[k];
+        const c = Math.min(puni, ostalo);
+        let e = 0;
+        if (k > 0) { e = (((faza + d / 2 + (puni - 1) / 2 * d) % d) + d) % d; if (e > d / 2) e -= d; }
+        faza = (((e - (puni - 1) / 2 * d) % d) + d) % d;
+        for (let i = 0; i < c; i++) {
+          const x = cx + (i - (c - 1) / 2) * d + e, y = B.y1 - rp - k * 0.866 * d;
+          if (!stavi(dno[n - ostalo + i], x, y, 0.8)) uspjeh = false;
+        }
+        ostalo -= c;
+      }
+    }
+
+    // resetka: pravilan blok cestica koje se dodiruju; stupci tako da su redovi puni, zadnji se centrira
+    const rs = bazeni.resetka;
+    if (rs.length) {
+      izmijesaj(rs);
+      const n = rs.length, rp = maxRp(rs), d = 2 * rp + 0.6;
+      const cmax = Math.max(1, Math.floor((sirina - 2 * rp) / d) + 1);
+      let c = 1, najbolji = Infinity;
+      for (let k = 1; k <= Math.min(cmax, n); k++) {
+        const ocjena = (n % k === 0 ? 0 : 1.5) + Math.abs(k - Math.sqrt(n * 1.3));
+        if (ocjena < najbolji) { najbolji = ocjena; c = k; }
+      }
+      for (let i = 0; i < n; i++) {
+        const red = Math.floor(i / c), uRedu = Math.min(c, n - red * c);
+        const x = cx + ((i % c) - (uRedu - 1) / 2) * d, y = B.y1 - rp - red * d;
+        if (!stavi(rs[i], x, y, 0)) uspjeh = false;
+      }
+    }
+
+    // tekucina: sesterokutni raspored odozdo, susjedi se skoro dodiruju, nepravilno; ravna povrsina
+    const tk = bazeni.tekuce;
+    if (tk.length) {
+      izmijesaj(tk);
+      const rp = maxRp(tk), d = 2 * rp + 3.8, n = tk.length;
+      const stupaca = Math.max(1, Math.floor((sirina - 2 * rp - d / 2) / d) + 1);
+      const x0 = cx - ((stupaca - 1) * d + d / 2) / 2;
+      let ostalo = n;
+      for (let r = 0; ostalo > 0; r++) {
+        const y = B.y1 - rp - r * 0.866 * d;
+        if (y - rp < B.y0) { uspjeh = false; break; }
+        const slobodni = [];
+        for (let i = 0; i < stupaca; i++) {
+          const x = x0 + (r % 2) * d / 2 + i * d;
+          if (slobodno(x, y, { rp }, 0.2)) slobodni.push(x);
+        }
+        let uzmi = slobodni;
+        if (slobodni.length > ostalo) { const od = Math.floor((slobodni.length - ostalo) / 2); uzmi = slobodni.slice(od, od + ostalo); }
+        uzmi.forEach(x => { if (stavi(tk[n - ostalo], x, y, 1.3)) ostalo--; });
+      }
+      if (ostalo > 0) uspjeh = false;
+    }
+
+    // plin: svaka cestica na mjesto najudaljenije od ostalih (najbolji od 40 kandidata)
+    const pl = bazeni.plin;
+    izmijesaj(pl);
+    pl.forEach(c => {
+      let naj = null, najOcjena = -Infinity;
+      for (let t = 0; t < 40; t++) {
+        const x = B.x0 + c.o.l + rnd() * (B.x1 - B.x0 - c.o.l - c.o.d);
+        const y = B.y0 + c.o.g + rnd() * (B.y1 - B.y0 - c.o.g - c.o.b);
+        if (!slobodno(x, y, c.o, 2)) continue;
+        const ocjena = postavljene.reduce((m, q) => Math.min(m, Math.hypot(q.x - x, q.y - y) - q.o.rp - c.o.rp), 1e9);
+        if (ocjena > najOcjena) { najOcjena = ocjena; naj = { x, y }; }
+      }
+      if (!naj || !stavi(c, naj.x, naj.y, 0)) uspjeh = false;
+    });
+
+    if (bazeni.tekuce.length) postavljene.filter(q => ["tekuce", "dno"].includes(opis.cestice[q.gi].raspored)).forEach(q => {
+      const v = q.y - q.o.g;
+      vrhTekuceg = vrhTekuceg === null ? v : Math.min(vrhTekuceg, v);
+    });
+    return { cestice: postavljene, uspjeh, vrhTekuceg };
+  }
+
+  function cestica(o, x, y) {
     let s = '<g class="cestica" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '">';
-    atomi.forEach((a, i) => {
-      const dx = (i - (k - 1) / 2) * 7.5;
-      const dy = k === 3 && i === 1 ? -4 : (k === 3 ? 2 : 0);
-      s += '<circle cx="' + (x + dx).toFixed(1) + '" cy="' + (y + dy).toFixed(1) + '" r="' + R(a) +
-        '" fill="' + BOJE[a] + '" stroke="#333" stroke-width="0.8"/>';
+    o.at.forEach(a => {
+      s += '<circle cx="' + (x + a.dx).toFixed(1) + '" cy="' + (y + a.dy).toFixed(1) + '" r="' + a.r.toFixed(2) +
+        '" fill="' + BOJE[a.n] + '" stroke="#333" stroke-width="0.8"/>';
     });
     return s + "</g>";
   }
 
   KEMIJA.crtez = function (opis) {
-    const rnd = generator(hash(JSON.stringify(opis)));
-    const p = PODRUCJE[opis.okvir] || PODRUCJE.kutija;
+    const sjeme = hash(JSON.stringify(opis));
     const natpis = KEMIJA.esc(opis.natpis || "");
-    // sve cestice istog rasporeda dijele isti prostor, pa se ne preklapaju medu skupinama
-    const bazeni = {};
-    (opis.cestice || []).forEach((skupina, gi) => {
-      for (let i = 0; i < skupina.broj; i++) (bazeni[skupina.raspored] = bazeni[skupina.raspored] || []).push(gi);
-    });
-    let tijelo = "";
-    Object.keys(bazeni).forEach(r => {
-      const lista = bazeni[r];
-      for (let i = lista.length - 1; i > 0; i--) {   // izmijesaj skupine
-        const j = Math.floor(rnd() * (i + 1)); [lista[i], lista[j]] = [lista[j], lista[i]];
+    // ako ne stane, cestice se smanje (cijeli crtez isto); ishod ovisi samo o opisu
+    let r = null;
+    for (let mjerilo = 1; mjerilo >= 0.45; mjerilo -= 0.1) {
+      r = rasporedi(opis, mjerilo, generator(sjeme));
+      if (r.uspjeh) break;
+    }
+    const tijelo = r.cestice.map(q => cestica(q.o, q.x, q.y)).join("");
+    let okvir;
+    if (opis.okvir === "casa") {
+      okvir = '<path d="M40 14 L44 132 Q44 140 52 140 L148 140 Q156 140 156 132 L160 14" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>';
+      if (r.vrhTekuceg !== null) {
+        // povrsina tekucine tik iznad najvise cestice; stijenka je blago kosa
+        const y = Math.max(15, r.vrhTekuceg - 2.5), zid = v => 40 + 4 * (v - 14) / 118;
+        const crta = "M" + zid(y).toFixed(1) + " " + y.toFixed(1) + " L" + (200 - zid(y)).toFixed(1) + " " + y.toFixed(1);
+        okvir = '<path d="' + crta + ' L156 132 Q156 140 148 140 L52 140 Q44 140 44 132 Z" fill="#cfe6f5" fill-opacity="0.7"/>' +
+          okvir + '<path d="' + crta + '" stroke="#5a9bc7" stroke-width="1" stroke-dasharray="3 3"/>';
       }
-      polozaji(r, lista.length, p, rnd).forEach((pos, i) => {
-        tijelo += cestica(opis.cestice[lista[i]].atomi, pos.x, pos.y);
-      });
-    });
-    const okvir = opis.okvir === "casa"
-      ? '<path d="M40 14 L44 132 Q44 140 52 140 L148 140 Q156 140 156 132 L160 14" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<path d="M44.4 62 L155.6 62" stroke="#7fb6d9" stroke-width="1" stroke-dasharray="3 3"/>'
-      : '<rect x="4" y="4" width="192" height="142" rx="6" fill="none" stroke="#555" stroke-width="2.5"/>';
+    } else {
+      okvir = '<rect x="4" y="4" width="192" height="142" rx="6" fill="none" stroke="#555" stroke-width="2.5"/>';
+    }
     return '<figure class="crtez" style="margin:8px 0;text-align:center">' +
       '<svg viewBox="0 0 ' + SIRINA + " " + VISINA + '" width="100%" style="max-width:360px;height:auto;background:#f6f8fa;border-radius:8px"' +
       ' role="img" aria-label="' + natpis + '">' + okvir + tijelo + "</svg>" +
