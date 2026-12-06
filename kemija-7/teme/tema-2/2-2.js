@@ -397,28 +397,29 @@ KEMIJA.lekcija({
       id: "2.2-q16", vrsta: "pojam",
       pitanje: "Što su fizikalna svojstva?",
       opcije: [
-        { tekst: "Svojstva tvari da reagiraju u dodiru s nekom drugom tvari.", objasnjenje: "To je definicija kemijskog svojstva, a ne fizikalnih svojstava." },
+        { tekst: "Karakteristike koje tvar dobiva zagrijavanjem.", objasnjenje: "Tvar ima fizikalna svojstva i bez zagrijavanja (oblik, tvrdoća, gustoća). To su karakteristike kojima je opisujemo." },
         { tekst: "Karakteristike kojima tvari opisujemo.", tocno: true, objasnjenje: "Točno. Fizikalna svojstva su karakteristike kojima tvari opisujemo, npr. oblik, tvrdoća, gustoća, talište." },
-        { tekst: "Karakteristike koje se mijenjaju kad tvar reagira.", objasnjenje: "Kad tvar reagira, nastaje nova tvar. Fizikalna svojstva opažamo a da tvar ostane ista tvar." },
-        { tekst: "Karakteristike kojima tvari međusobno spajamo.", objasnjenje: "Fizikalna svojstva ne služe za spajanje tvari, nego za njihovo opisivanje." }
+        { tekst: "Karakteristike koje nastaju miješanjem tvari.", objasnjenje: "Miješanjem tvari ne nastaju fizikalna svojstva; svaka tvar ih već ima. Opažamo ih a da tvar ostane ista." },
+        { tekst: "Karakteristike koje vidimo samo mikroskopom.", objasnjenje: "Mnoga fizikalna svojstva (oblik, boja, tvrdoća) vidimo i golim okom. Služe za opisivanje tvari." }
       ]
     },
     {
       id: "2.2-q17", vrsta: "pojam",
       pitanje: "Koja su od navedenih fizikalnih svojstava lako uočljiva (bez mjernih instrumenata)?",
       opcije: [
-        { tekst: "električna vodljivost, toplinska vodljivost, magnetičnost, kovnost", objasnjenje: "To su svojstva koja mjerimo mjernim instrumentima i opisujemo, a ne ona koja lako uočimo." },
-        { tekst: "gustoća, talište, vrelište, kemijska reaktivnost", objasnjenje: "Gustoća, talište i vrelište su karakteristična svojstva tvari. Reaktivnost je kemijsko svojstvo, a ne lako uočljivo fizikalno." },
+        { tekst: "tvrdoća, kovnost, toplinska vodljivost, topljivost", objasnjenje: "Kovnost i toplinska vodljivost nisu lako uočljive: njih mjerimo mjernim instrumentima i opisujemo." },
+        { tekst: "oblik, tvrdoća, agregacijsko stanje, magnetičnost", objasnjenje: "Magnetičnost nije lako uočljiva; mjerimo je mjernim instrumentima. Umjesto nje treba topljivost." },
         { tekst: "oblik, tvrdoća, agregacijsko stanje, topljivost", tocno: true, objasnjenje: "Točno. Ta fizikalna svojstva možemo lako uočiti." }
       ]
     },
     {
       id: "2.2-q18", vrsta: "pojam",
-      pitanje: "Koja su fizikalna svojstva mjerljiva mjernim instrumentima?",
+      pitanje: "Koje se od navedenih fizikalnih svojstava može izmjeriti mjernim instrumentom?",
       opcije: [
-        { tekst: "oblik, tvrdoća, agregacijsko stanje, topljivost", objasnjenje: "To su fizikalna svojstva koja možemo lako uočiti, bez mjernih instrumenata." },
-        { tekst: "električna vodljivost, toplinska vodljivost, magnetičnost, kovnost", tocno: true, objasnjenje: "Točno. To su svojstva koja možemo izmjeriti mjernim instrumentima i opisati." },
-        { tekst: "zapaljivost, hrđanje, korozija, reaktivnost", objasnjenje: "To su kemijska svojstva: pokazuju se kad tvar reagira s drugom tvari." }
+        { tekst: "oblik", objasnjenje: "Oblik lako uočimo okom, ne treba nam mjerni instrument." },
+        { tekst: "tvrdoća", objasnjenje: "Tvrdoću lako uočimo (npr. ogrebemo li tvar), pa je ubrajamo među lako uočljiva svojstva." },
+        { tekst: "magnetičnost", tocno: true, objasnjenje: "Točno. Električnu i toplinsku vodljivost, magnetičnost i kovnost možemo izmjeriti mjernim instrumentima i opisati." },
+        { tekst: "agregacijsko stanje", objasnjenje: "Je li tvar čvrsta, tekuća ili plinovita, lako uočimo bez instrumenata." }
       ]
     },
     {
@@ -454,10 +455,10 @@ KEMIJA.lekcija({
       id: "2.2-q22", vrsta: "pojam",
       pitanje: "Koje metale, uz željezo, privlači magnet?",
       opcije: [
-        { tekst: "aluminij i bakar", objasnjenje: "Aluminij i bakar nisu magnetični." },
-        { tekst: "zlato i srebro", objasnjenje: "Ni zlato ni srebro magnet ne privlači." },
+        { tekst: "aluminij i nikal", objasnjenje: "Nikal magnet privlači, ali aluminij ne: aluminij nije magnetičan." },
+        { tekst: "bakar i kobalt", objasnjenje: "Kobalt magnet privlači, ali bakar ne: bakar nije magnetičan." },
         { tekst: "kobalt i nikal", tocno: true, objasnjenje: "Točno. Magnetičnost imaju željezo, kobalt i nikal." },
-        { tekst: "svi metali", objasnjenje: "Magnet ne privlači sve metale, samo neke." }
+        { tekst: "zlato i srebro", objasnjenje: "Ni zlato ni srebro magnet ne privlači." }
       ]
     },
     {
@@ -476,7 +477,7 @@ KEMIJA.lekcija({
         { tekst: "Omjerom volumena i mase tijela.", objasnjenje: "Obrnuto: omjer je mase i volumena, a ne volumena i mase." },
         { tekst: "Omjerom mase i volumena tijela.", tocno: true, objasnjenje: "Točno. Osnovna jedinica je kg/m³, a u kemiji često g/cm³ ili g/mL." },
         { tekst: "Umnoškom mase i volumena tijela.", objasnjenje: "Masa se ne množi nego dijeli volumenom." },
-        { tekst: "Zbrojem mase i volumena tijela.", objasnjenje: "Masa i volumen su različite veličine, ne mogu se zbrajati." }
+        { tekst: "Omjerom mase i površine tijela.", objasnjenje: "Gustoća se računa po volumenu, a ne po površini; površina se mjeri u m², a gustoća u kg/m³." }
       ]
     },
     {
@@ -493,9 +494,9 @@ KEMIJA.lekcija({
       id: "2.2-q26", vrsta: "pojam",
       pitanje: "Što je kemijsko svojstvo tvari?",
       opcije: [
-        { tekst: "Svojstvo tvari da se otapa u vodi.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
+        { tekst: "Svojstvo tvari da se otapa u vodi ili alkoholu pri sobnoj temperaturi.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
         { tekst: "Svojstvo tvari da reagira u dodiru s nekom drugom tvari.", tocno: true, objasnjenje: "Točno. Primjeri su zapaljivost alkohola i hrđanje željeza." },
-        { tekst: "Svojstvo tvari da ima određenu gustoću.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
+        { tekst: "Svojstvo tvari da ima određenu gustoću pri određenoj temperaturi i tlaku.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
       ]
     },
     {
@@ -515,7 +516,7 @@ KEMIJA.lekcija({
         { tekst: "Nagrizanje konstrukcijskih metala na zraku.", tocno: true, objasnjenje: "Točno. Veliki je problem u graditeljstvu jer skraćuje vijek konstrukcija i poskupljuje održavanje." },
         { tekst: "Otapanje konstrukcijskih metala u vodi.", objasnjenje: "Korozija nije otapanje: metal se kemijski mijenja u doticaju sa zrakom i vlagom." }
       ]
-    },
+    }
   ],
 
   kartice: [
@@ -532,14 +533,14 @@ KEMIJA.lekcija({
     { id: "2.2-k11", prednja: "Taljenje i hrđanje željeza – fizikalno ili kemijsko?", straznja: "Talište je fizikalno svojstvo – rastaljeno željezo i dalje je željezo. To što željezo hrđa kemijsko je svojstvo – nastaje nova tvar, hrđa." },
     { id: "2.2-k12", prednja: "Što je korozija?", straznja: "Nagrizanje konstrukcijskih metala na zraku. Skraćuje vijek trajanja konstrukcija i poskupljuje njihovo održavanje." },
     { id: "2.2-k13", prednja: "Što su električni vodiči?", straznja: "Tvari koje dobro vode električnu struju: metali, grafit, vodene otopine soli, kiselina i lužina.<br><i>Zašto:</i> u njima se slobodno gibaju nabijene čestice koje nose struju." },
-    { id: "2.2-k14", prednja: "Što su električni izolatori?", straznja: "Tvari koje ne vode električnu struju: plastika, guma, papir ili staklo.<br><i>Zašto:</i> u njima nema slobodnih nabijenih čestica, pa zato kabel ima plastični omotač." },
+    { id: "2.2-k14", prednja: "Što su električni izolatori?", straznja: "Tvari koje ne vode električnu struju: plastika, guma, papir ili staklo.<br><i>Zašto:</i> u njima nema slobodnih nabijenih čestica, pa kabel ima plastični omotač." },
     { id: "2.2-k15", prednja: "Što su toplinski vodiči, a što toplinski izolatori?", straznja: "Dobri toplinski vodiči su metali. Tvari koje lošije vode toplinu, npr. guma, staklo ili plastika, su toplinski izolatori.<br><i>Zašto:</i> zato metalna žlica u vrućoj juhi opeče ruku, a drška od plastike ne." },
     { id: "2.2-k16", prednja: "Što je magnetičnost?", straznja: "Fizikalno svojstvo koje ima veliku primjenu u industriji. Uz željezo, magnet privlači predmete izrađene od metala kobalta i nikla.<br><i>Zašto:</i> zato magnet na otpadu odvaja čelične limenke od aluminijskih." },
     { id: "2.2-k17", prednja: "Što je gustoća i kako se računa?", straznja: "Gustoća tvari iskazuje se omjerom mase i volumena tijela: gustoća = masa / volumen, <i>ρ</i> = <i>m</i> / <i>V</i> (<i>ρ</i> – gustoća, <i>m</i> – masa, <i>V</i> – volumen). Osnovna jedinica je kg/m<sup>3</sup>, a u kemiji često g/cm<sup>3</sup> ili g/mL.<br><i>Zašto:</i> gustoća kaže koliko mase stane u jedinicu volumena, pa jednako veliki komadi različitih tvari imaju različitu masu." },
     { id: "2.2-k18", prednja: "Koja su fizikalna svojstva karakteristična za pojedinu tvar?", straznja: "Gustoća, talište i vrelište. Svaka čista tvar ima svoje talište i vrelište: talište vode pri 101 325 Pa je 0 °C, a vrelište 100 °C.<br><i>Zašto:</i> po njima prepoznajemo nepoznatu tvar i određujemo je li čista." },
     { id: "2.2-k19", prednja: "Što zaključujemo iz pokusa s kuhinjskom soli i šećerom?", straznja: "Sol se otapa u vodi, ali ne u alkoholu, a šećer se otapa i u vodi i u alkoholu. Čvrsta sol i čvrsti šećer ne vode struju, ali je vodena otopina soli električni vodič, a otopina šećera nije.<br><i>Zašto:</i> u otopini soli gibaju se nabijene čestice, a čestice šećera nisu nabijene." },
     { id: "2.2-k20", prednja: "Što zaključujemo iz pokusa sa željezom, plastikom i staklom?", straznja: "Željezo je metal sive boje, magnetično je i vodi električnu struju. Plastika i staklo ne vode električnu struju i nisu magnetični.<br><i>Zašto:</i> među njima se razlikuju po fizikalnim svojstvima, pa ih po njima možemo prepoznati." },
-    { id: "2.2-k21", prednja: "Što zaključujemo iz pokusa s hrđanjem željeza i plastike?", straznja: "Željezni predmet u doticaju s vodom i zrakom počinje hrđati, a plastika se stajanjem u vodi nije promijenila. Plastika je inertna i jako se sporo razgrađuje, pa se plastični otpad nagomilava u okolišu.<br><i>Zašto:</i> željezo lako reagira s kisikom i vodom, a plastika gotovo ni s čim." },
+    { id: "2.2-k21", prednja: "Što zaključujemo iz pokusa s hrđanjem željeza i plastike?", straznja: "Željezni predmet u doticaju s vodom i zrakom počinje hrđati, a plastika se stajanjem u vodi nije promijenila. Plastika je inertna i jako se sporo razgrađuje, pa se plastični otpad nagomilava u okolišu.<br><i>Zašto:</i> željezo reagira s kisikom i vodom (hrđa), a plastika gotovo ni s čim." },
     { id: "2.2-k22", prednja: "Što je zapaljivost? Je li fizikalno ili kemijsko svojstvo?", straznja: "Zapaljivost je kemijsko svojstvo (npr. alkohola). Zato u laboratoriju koristimo grijalice s alkoholom.<br><i>Zašto:</i> pri gorenju alkohol reagira s kisikom i nastaju nove tvari." },
     { id: "2.2-k23", prednja: "Kako se zovu tvari koje lako i brzo reagiraju, a kako one koje ne reagiraju ili reagiraju vrlo teško?", straznja: "Tvari koje lako i brzo reagiraju u dodiru s drugom tvari su reaktivne tvari. Tvari koje ne reagiraju ili reagiraju vrlo teško su inertne tvari (npr. plastika).<br><i>Zašto:</i> reaktivne tvari se brzo mijenjaju, a inertne ostaju iste." }
   ]
