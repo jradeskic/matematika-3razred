@@ -15,7 +15,7 @@ KEMIJA.lekcija({
         "Ne mogu – ne znam koliko čega ima.",
         "Mogu, ako uzmem isto voće i povrće."
       ],
-      zasto: "Smoothie je <b>smjesa</b>: čestice sastojaka u njemu su samo pomiješane, i to u bilo kojem omjeru. Zato je jedan isti popis sastojaka i gusti zeleni napitak s puno špinata i rijetki voćni sok s listićem špinata. Popis kaže <b>što</b> je u smjesi – to je <b>kvalitativan</b> opis. Da bi smjesu ponovio, trebaš znati i <b>koliko</b> je čega – a to je <b>kvantitativan</b> opis, npr. „40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka“.",
+      zasto: "Smoothie je <b>smjesa</b>: čestice sastojaka u njemu su samo pomiješane, i to u bilo kojem omjeru. Zato isti popis sastojaka može opisivati i gusti zeleni napitak s puno špinata i rijetki voćni sok s listićem špinata. Popis kaže <b>što</b> je u smjesi – to je <b>kvalitativan</b> opis. Da bi smjesu ponovio, trebaš znati i <b>koliko</b> je čega – a to je <b>kvantitativan</b> opis, npr. „40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka“.",
       ime: [
         { pojam: "kvalitativan opis smjese", definicija: "Osnovni “smoothie” najčešće sadrži povrće, voće, sjemenke, biljno ulje i vodu.<br>Ovakav opis sastojaka koji čine smjesu jest <b>kvalitativan opis</b> smjese." },
         { pojam: "kvantitativan opis smjese", definicija: "Nutricionisti kažu da “smoothie” treba imati 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.<br>Ovakav detaljniji opis smjese, u kojem je navedeno koliko čega ima u smjesi, jest <b>kvantitativan</b> opis." }
@@ -33,7 +33,7 @@ KEMIJA.lekcija({
         "Nema – u oba je smoothieja voće polovica mase.",
         "Ne može se znati bez kušanja."
       ],
-      zasto: "Jan uspoređuje samo mase voća, a njegov je i lonac pet puta veći. Da bi se smjese različite veličine mogle usporediti, pitamo koliki je <b>dio cijele smjese</b> neki sastojak: masu sastojka podijelimo masom <b>cijele smjese</b>. Kod Mie je 200 g / 400 g = 0,5, a kod Jana 1 kg / 2 kg = 0,5. U oba je smoothieja voće točno polovica mase – jednako su „voćni“. Taj se broj zove <b>maseni udio</b> (<i>w</i>), a pomnožen sa 100 % daje postotak: 0,5 · 100 % = 50 %.",
+      zasto: "Jan uspoređuje samo mase voća, a njegov je i lonac pet puta veći. Da bi se smjese različite veličine mogle usporediti, pitamo koliki je <b>dio cijele smjese</b> neki sastojak: masu sastojka podijelimo masom <b>cijele smjese</b>. Kod Mije je 200 g / 400 g = 0,5, a kod Jana 1 kg / 2 kg = 0,5. U oba je smoothieja voće točno polovica mase – jednako su „voćni“. Taj se broj zove <b>maseni udio</b> (<i>w</i>), a pomnožen sa 100 % daje postotak: 0,5 · 100 % = 50 %.",
       alat: { ime: "racunanje" },
       ime: [
         { pojam: "maseni udio sastojka", definicija: "<b>Maseni udio sastojka</b> u smjesi izražava se omjerom mase tog sastojka i mase smjese. Oznaka za maseni udio je <i>w</i>, a iza te oznake u zagradi se navodi naziv ili simbol sastojka." },
@@ -93,7 +93,7 @@ KEMIJA.lekcija({
         "Oko pola mase tijela – više od dvije kante.",
         "Gotovo cijela masa tijela."
       ],
-      zasto: "Tijelo je smjesa mnogih tvari, a najviše je vode – u tijelu odrasloga čovjeka prosječno 55 %. Masu vode računamo iz iste formule, samo okrenute: <i>m</i>(voda) = <i>w</i>(voda) · <i>m</i>(tijelo). Postotak najprije vratimo u decimalni broj tako da ga podijelimo sa 100 – suprotno od množenja sa 100: 55 % = 0,55. Za osobu od 40 kg: 0,55 · 40 kg = 22 kg vode. Litra vode ima masu oko 1 kg, pa je to oko 22 L – više od dvije pune kante!",
+      zasto: "Tijelo je smjesa mnogih tvari, a najviše je vode – u tijelu odrasloga čovjeka prosječno 55 %. Masu vode računamo iz iste formule, samo okrenute: <i>m</i>(voda) = <i>w</i>(voda) · <i>m</i>(tijelo). Postotak najprije vratimo u decimalni broj tako da ga podijelimo sa 100 – suprotno od množenja sa 100: 55 % = 0,55. Za osobu od 40 kg to je otprilike 0,55 · 40 kg = 22 kg vode, a djeca obično imaju i nešto više, oko 60 %. Litra vode ima masu oko 1 kg, pa je to oko 22 L – više od dvije pune kante!",
       alat: { ime: "racunanje" },
       ime: [
         { pojam: "maseni udio u postotcima", definicija: "Vrijednost masenoga udjela sastojka u smjesi najčešće se iskazuje u postotcima. Dobivena vrijednost masenoga udjela sastojka množi se brojem 100 i stavlja se iza toga znak %." }
@@ -105,13 +105,13 @@ KEMIJA.lekcija({
     },
     {
       id: "2.5-z06",
-      zagonetka: "Na boci alkohola za dezinfekciju ruku piše „70 % vol.“ Na vrećici šećera ili soli nikad nećeš vidjeti „vol.“. Što znači taj „vol.“ i zašto ga ima baš na tekućinama?",
+      zagonetka: "Na boci alkohola za dezinfekciju ruku piše „70 % vol.“ Na vrećici šećera ili soli nikad nećeš vidjeti „vol.“. Što znači taj „vol.“ i zašto ga ima baš na tekućinama?",
       nagadanje: [
         "„vol.“ znači da je tekućina jaka.",
         "Udio je izračunan iz volumena, a ne iz mase.",
         "„vol.“ je kratica za volumen boce."
       ],
-      zasto: "Tekućine i plinove lakše je odmjeriti po volumenu – menzurom, mjericom ili bocom – nego vagati. Zato se za njih sastav najčešće iskazuje <b>volumnim udjelom</b>, kojemu je oznaka grčko slovo <i>φ</i> („fi“): volumen sastojka dijelimo volumenom cijele smjese. „70 % vol.“ znači <i>φ</i>(alkohol) = 0,70 – u svakih 100 mL tekućine iz boce ima 70 mL alkohola. Isto vrijedi za zrak: volumni udio kisika u zraku je 21 %, pa je u svakih 100 L zraka 21 L kisika.",
+      zasto: "Tekućine i plinove lakše je odmjeriti po volumenu – menzurom, mjericom ili bocom – nego vagati. Zato se za njih sastav najčešće iskazuje <b>volumnim udjelom</b>, kojemu je oznaka grčko slovo <i>φ</i> („fi“): volumen sastojka dijelimo volumenom cijele smjese. „70 % vol.“ znači <i>φ</i>(alkohol) = 0,70 – u svakih 100 mL tekućine iz boce ima 70 mL alkohola. Isto vrijedi za zrak: volumni udio kisika u zraku je 21 %, pa je u svakih 100 L zraka 21 L kisika.",
       crtez: {
         okvir: "kutija",
         cestice: [
@@ -154,7 +154,7 @@ KEMIJA.lekcija({
     { pitanje: "Zašto pri računanju masenog udjela dijelimo masom smjese, a ne masom drugog sastojka?", odgovor: "Maseni udio kaže koliki je dio <b>cijele smjese</b> neki sastojak. Cjelinu čine svi sastojci zajedno, pa i onaj čiji udio računamo. Za 20 g šećera u 80 g vode: <i>w</i> = 20 g / 100 g = 20 %, a ne 20 g / 80 g = 25 %." },
     { pitanje: "Zašto miligrame moramo pretvoriti u grame prije dijeljenja?", odgovor: "Obje mase moraju biti u istoj jedinici, inače rezultat ispadne tisuću puta prevelik. 3,3 mg = 0,0033 g, pa je 0,0033 g / 2,2 g = 0,0015 = 0,15 %, a ne 1,5. Kad su jedinice iste, one se pokrate i maseni udio je broj bez jedinice." },
     { pitanje: "Kako iz masenog udjela i mase smjese izračunati masu sastojka?", odgovor: "Formulu okrenemo: <i>m</i>(sastojak) = <i>w</i>(sastojak) · <i>m</i>(smjesa). Postotak prije toga podijelimo sa 100 (55 % = 0,55). Npr. 0,55 · 82 kg = 45,1 kg vode u tijelu čovjeka." },
-    { pitanje: "Zašto se za tekućine i plinove češće koristi volumni udio?", odgovor: "Tekućine i plinove lakše je izmjeriti po volumenu nego vagati. Volumni udio <i>φ</i> = <i>V</i>(sastojak) / <i>V</i>(smjesa); npr. „40 % vol.“ znači 40 mL sastojka u 100 mL smjese, a u zraku je 21 % kisika po volumenu." },
+    { pitanje: "Zašto se za tekućine i plinove češće koristi volumni udio?", odgovor: "Tekućine i plinove lakše je izmjeriti po volumenu nego vagati. Volumni udio <i>φ</i> = <i>V</i>(sastojak) / <i>V</i>(smjesa); npr. „40 % vol.“ znači 40 mL sastojka u 100 mL smjese, a u zraku je 21 % kisika po volumenu." },
     { pitanje: "Zašto 50 mL vode i 50 mL alkohola ne daju 100 mL smjese?", odgovor: "Čestice jednog sastojka uđu u prostor između čestica drugoga, pa smjesa zauzme manje mjesta – oko 96 mL. Ništa nije nestalo: masa smjese jednaka je zbroju masa sastojaka. Mase se uvijek zbrajaju, a volumeni nekih tekućina ne." }
   ],
 
@@ -165,7 +165,7 @@ KEMIJA.lekcija({
     "<b>Postotci:</b> maseni udio pomnožimo sa 100 i dodamo znak % (0,0015 = 0,15 %). Obrnuto, postotak podijelimo sa 100 (55 % = 0,55) prije uvrštavanja u formulu.",
     "<b>Masa sastojka:</b> <i>m</i>(sastojak) = <i>w</i> · <i>m</i>(smjesa). <b>Masa smjese:</b> <i>m</i>(smjesa) = <i>m</i>(sastojak) / <i>w</i>.",
     "<b>Iste jedinice</b> prije dijeljenja: 1 g = 1000 mg, 1 kg = 1000 g, 1 t = 1000 kg. Primjer: 3,3 mg vitamina B<sub>1</sub> = 0,0033 g; 0,0033 g / 2,2 g = 0,0015 = 0,15 %.",
-    "<b>Volumni udio</b> sastojka: <i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa); oznaka je malo grčko slovo „fi“. Koristi se najčešće za smjese u <b>tekućem ili plinovitom</b> stanju (npr. „% vol.“ na boci, 21 % kisika u zraku).",
+    "<b>Volumni udio</b> sastojka: <i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa); oznaka je malo grčko slovo „fi“. Koristi se najčešće za smjese u <b>tekućem ili plinovitom</b> stanju (npr. „% vol.“ na boci, 21 % kisika u zraku).",
     "<b>Za znatiželjne:</b> pri miješanju nekih tekućina (voda i alkohol) volumen smjese manji je od zbroja volumena sastojaka, jer čestice jednog sastojka ulaze u prostor između čestica drugoga. Mase se uvijek zbrajaju."
   ],
 
@@ -312,9 +312,9 @@ KEMIJA.lekcija({
       pitanje: "Učenik je izračunao da je maseni udio šećera u limunadi 1,2. Što zaključuješ?",
       opcije: [
         { tekst: "Pogriješio je – maseni udio sastojka uvijek je manji od 1.", tocno: true, objasnjenje: "Točno. Masa sastojka manja je od mase cijele smjese, pa je udio manji od 1. Vjerojatno je dijelio obrnuto ili masom drugog sastojka." },
-        { tekst: "Limunada je jako slatka.", objasnjenje: "Ni najslađa limunada ne može imati više šećera nego što je teška cijela limunada. <i>w</i> = 1,2 to bi značio." },
+        { tekst: "Limunada je jako slatka.", objasnjenje: "Ni najslađa limunada ne može imati više šećera nego što je teška cijela limunada. A upravo bi to značio <i>w</i> = 1,2." },
         { tekst: "To je 1,2 % šećera.", objasnjenje: "Iz 1,2 množenjem sa 100 dobije se 120 % – a to je nemoguće. Udio sastojka manji je od 1, tj. od 100 %." },
-        { tekst: "Sve je u redu ako je limunada hladna.", objasnjenje: "Temperatura ne mijenja to pravilo: dio smjese ne može biti veći od cijele smjese." }
+        { tekst: "Izračunao je dobro – rezultat samo treba zaokružiti na 1.", objasnjenje: "Ni 1 nije moguće: <i>w</i> = 1 značilo bi da je cijela limunada šećer, bez vode. Rezultat veći od 1 nije stvar zaokruživanja nego znak greške u računu." }
       ]
     },
     {
@@ -322,8 +322,8 @@ KEMIJA.lekcija({
       pitanje: "Tableta ima masu 2 g, a u njoj je 500 mg vitamina C. Koliki je maseni udio vitamina C u tableti?",
       opcije: [
         { tekst: "25 %", tocno: true, objasnjenje: "Točno. 500 mg = 0,5 g, pa je <i>w</i> = 0,5 g / 2 g = 0,25 = 25 %." },
-        { tekst: "250 %", objasnjenje: "To je 500 / 2 bez pretvorbe miligrama u grame. Udio veći od 100 % je uvijek znak greške." },
-        { tekst: "4 %", objasnjenje: "Dijeljeno je obrnuto (2 / 0,5 = 4). Masa sastojka ide u brojnik, a masa smjese u nazivnik." },
+        { tekst: "25 000 %", objasnjenje: "Miligrami nisu pretvoreni u grame: 500 / 2 = 250, a 250 · 100 % = 25 000 %. Udio veći od 100 % uvijek je znak greške – ovdje je rezultat tisuću puta prevelik." },
+        { tekst: "400 %", objasnjenje: "Dijeljeno je obrnuto: 2 g / 0,5 g = 4, a 4 · 100 % = 400 %. Masa sastojka ide u brojnik, a masa smjese u nazivnik – zato udio ne može biti veći od 100 %." },
         { tekst: "0,25 %", objasnjenje: "0,25 je točan udio kao decimalni broj, ali nije pomnožen sa 100. U postotcima je 25 %." }
       ]
     },
@@ -332,7 +332,7 @@ KEMIJA.lekcija({
       pitanje: "U 300 g jogurta ima 4 % mliječne masti. Koliko je to grama masti?",
       opcije: [
         { tekst: "12 g", tocno: true, objasnjenje: "Točno. <i>m</i>(mast) = <i>w</i> · <i>m</i>(jogurt) = 0,04 · 300 g = 12 g." },
-        { tekst: "75 g", objasnjenje: "To je 300 / 4. Masu sastojka dobiješ množenjem: <i>m</i>(sastojak) = <i>w</i> · <i>m</i>(smjesa)." },
+        { tekst: "75 g", objasnjenje: "To je 300 / 4 – kao da je 4 % četvrtina. Četvrtina je 25 %, a 4 % je 4 dijela od 100: <i>m</i>(mast) = 0,04 · 300 g = 12 g." },
         { tekst: "1200 g", objasnjenje: "Postotak nije pretvoren u decimalni broj (4 % = 0,04). Masti ne može biti više od cijelog jogurta." },
         { tekst: "4 g", objasnjenje: "4 % nije 4 g. Tek u 100 g jogurta bilo bi 4 g masti, a ovdje ga je 300 g." }
       ]
@@ -358,7 +358,7 @@ KEMIJA.lekcija({
     },
     {
       id: "2.5-q07", vrsta: "razumijevanje",
-      pitanje: "Na boci alkohola za dezinfekciju piše „70 % vol.“. Što to znači?",
+      pitanje: "Na boci alkohola za dezinfekciju piše „70 % vol.“. Što to znači?",
       opcije: [
         { tekst: "U 100 mL tekućine iz boce ima 70 mL alkohola.", tocno: true, objasnjenje: "Točno. To je volumni udio: <i>φ</i>(alkohol) = 0,70 – volumen alkohola podijeljen volumenom cijele smjese." },
         { tekst: "U 100 g tekućine ima 70 g alkohola.", objasnjenje: "„vol.“ znači volumen, a ne masu. Grami bi bili maseni udio, a on se za ovu smjesu razlikuje od volumnog." },
@@ -383,7 +383,7 @@ KEMIJA.lekcija({
         { tekst: "20 %", tocno: true, objasnjenje: "Točno. <i>V</i>(sok) = 1 L + 4 L = 5 L, pa je <i>φ</i> = 1 L / 5 L = 0,2 = 20 %." },
         { tekst: "25 %", objasnjenje: "To je 1 L / 4 L – volumen koncentrata podijeljen volumenom vode. Dijeli se volumenom cijelog soka, 5 L." },
         { tekst: "80 %", objasnjenje: "80 % je volumni udio <b>vode</b> u soku (4 L od 5 L), a ne koncentrata." },
-        { tekst: "5 %", objasnjenje: "5 L je volumen soka, a ne udio. Udio je 1 L od 5 L, tj. 20 %." }
+        { tekst: "0,2 %", objasnjenje: "0,2 je točan volumni udio kao decimalni broj, ali nije pomnožen sa 100: 0,2 · 100 % = 20 %." }
       ]
     },
     {
@@ -403,7 +403,7 @@ KEMIJA.lekcija({
         { tekst: "Smoothie ima 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.", tocno: true, objasnjenje: "Točno. Kvantitativan opis kaže koliko čega ima u smjesi." },
         { tekst: "Smoothie sadrži povrće, voće, sjemenke, biljno ulje i vodu.", objasnjenje: "To je kvalitativan opis – kaže samo koji su sastojci, ali ne i koliko ih ima." },
         { tekst: "Smoothie je gust i zelen.", objasnjenje: "To je opis izgleda, a ne sastava smjese." },
-        { tekst: "Smoothie je smjesa.", objasnjenje: "To kaže samo koja je vrsta tvari, a ništa o sastojcima ni njihovim količinama." }
+        { tekst: "Smoothie ima puno voća i malo povrća.", objasnjenje: "„Puno“ i „malo“ ne kažu točno koliko je čega. Kvantitativan opis navodi količine – mase ili postotke." }
       ]
     },
     {
@@ -430,9 +430,9 @@ KEMIJA.lekcija({
       id: "2.5-q14", vrsta: "pojam",
       pitanje: "Za smjese u kojem se agregacijskom stanju najčešće upotrebljava volumni udio?",
       opcije: [
-        { tekst: "u tekućem ili plinovitom", tocno: true, objasnjenje: "Točno. Tekućine i plinove lakše je odmjeriti po volumenu (npr. „% vol.“ na boci, 21 % kisika u zraku)." },
+        { tekst: "u tekućem ili plinovitom", tocno: true, objasnjenje: "Točno. Tekućine i plinove lakše je odmjeriti po volumenu (npr. „% vol.“ na boci, 21 % kisika u zraku)." },
         { tekst: "samo u čvrstom", objasnjenje: "Za čvrste smjese (npr. smjesu praškova) obično se koristi maseni udio – lakše ih je vagati." },
-        { tekst: "samo u plinovitom", objasnjenje: "I za tekuće smjese – na bocama piše „% vol.“." },
+        { tekst: "samo u plinovitom", objasnjenje: "I za tekuće smjese – na bocama piše „% vol.“." },
         { tekst: "u svim stanjima jednako", objasnjenje: "Udžbenik kaže da se volumni udio najčešće upotrebljava za tekuće i plinovite smjese." }
       ]
     }
@@ -448,7 +448,7 @@ KEMIJA.lekcija({
     { id: "2.5-k07", prednja: "Zamka: čime se dijeli masa sastojka?", straznja: "Masom <b>cijele smjese</b> (svih sastojaka zajedno), a ne masom drugog sastojka. 20 g šećera + 80 g vode: 20 g / 100 g = 20 %." },
     { id: "2.5-k08", prednja: "Što treba napraviti s miligramima prije dijeljenja?", straznja: "Pretvoriti ih u grame (1 g = 1000 mg), da obje mase budu u istoj jedinici. 3,3 mg = 0,0033 g." },
     { id: "2.5-k09", prednja: "Što je volumni udio, oznaka i formula?", straznja: "Količnik volumena sastojka i volumena smjese. Oznaka je <i>φ</i> („fi“). <i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa)." },
-    { id: "2.5-k10", prednja: "Za koje se smjese najčešće koristi volumni udio? Primjer?", straznja: "Za smjese u tekućem ili plinovitom stanju. Npr. „70 % vol.“ na boci alkohola za dezinfekciju, 21 % kisika u zraku." },
+    { id: "2.5-k10", prednja: "Za koje se smjese najčešće koristi volumni udio? Primjer?", straznja: "Za smjese u tekućem ili plinovitom stanju. Npr. „70 % vol.“ na boci alkohola za dezinfekciju, 21 % kisika u zraku." },
     { id: "2.5-k11", prednja: "Zašto 50 mL vode i 50 mL alkohola daju manje od 100 mL?", straznja: "Čestice jednog sastojka uđu u prostor između čestica drugoga. Masa se ne mijenja – mase se uvijek zbrajaju, a volumeni nekih tekućina ne." }
   ]
 });
