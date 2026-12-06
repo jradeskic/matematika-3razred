@@ -25,6 +25,7 @@ KEMIJA.lekcija({
       alat: { ime: "laboratorij", nacin: "otapanje" },
       ime: [
         { pojam: "pijesak u vodi", definicija: "Pijesak u vodi primjer je <b>heterogene smjese</b>." },
+        { pojam: "šećer u vodi", definicija: "U ovom slučaju kažemo da se glukoza otopila u vodi. Dobivena tekućina je <b>homogena smjesa</b> i nazivamo ju vodena otopina glukoze." },
         { pojam: "otapanje", definicija: "<b>Otapanje</b> je <b>fizikalan proces</b> miješanja čestica dviju ili više različitih tvari na razini čestica." },
         { pojam: "otopina", definicija: "Pri tome dolazi do međusobnoga djelovanja čestica otapala i čestica otopljene tvari. U dodiru kristala šećera i vode dolazi do usitnjavanja kristala šećera sve do pojedinačnih čestica šećera koje se potom okruže molekulama vode. Dobivena homogena smjesa naziva se <b>otopina</b>." }
       ],
@@ -35,7 +36,7 @@ KEMIJA.lekcija({
       zamka: {
         id: "taljenje-otapanje",
         naslov: "Šećer se u čaju ne tali – otapa se",
-        razlika: "<b>Taljenje</b> je prijelaz čvrste tvari u tekuću zbog topline, a sudjeluje samo jedna tvar: led postaje voda, maslac u tavi postaje tekuć. <b>Otapanje</b> je miješanje čestica dviju ili više različitih tvari: čestice šećera odlaze među čestice vode. Za otapanje treba otapalo, a za taljenje dovoljno visoka temperatura. Šećer se otapa i u hladnoj vodi, a tali se tek kad ga se zagrije daleko iznad 100 °C.",
+        razlika: "<b>Taljenje</b> je prijelaz čvrste tvari u tekuću zbog topline, a sudjeluje samo jedna tvar: led postaje tekuća voda, a kositar na vrućem lemilu postaje tekući metal. <b>Otapanje</b> je miješanje čestica dviju ili više različitih tvari: čestice šećera odlaze među čestice vode. Za otapanje treba otapalo, a za taljenje dovoljno visoka temperatura. Šećer se otapa i u hladnoj vodi, a tali se tek kad ga se zagrije daleko iznad 100 °C.",
         pitanje: "Kocka leda i kocka šećera stave se svaka u svoju čašu vode i obje za neko vrijeme „nestanu“. Koja se tali, a koja otapa?",
         odgovor: "Led se tali: toplina vode pretvara čvrstu vodu u tekuću, a i dalje je riječ o jednoj tvari. Šećer se otapa: njegove čestice raspršuju se među česticama vode, pa nastaje smjesa dviju različitih tvari – otopina."
       }
@@ -68,7 +69,7 @@ KEMIJA.lekcija({
         "Vodu treba zagrijati da prijeđe u paru, a paru ohladiti.",
         "Treba pričekati da se sol slegne na dno."
       ],
-      zasto: "Sol je u morskoj vodi otopljena: njezine su čestice raspršene među česticama vode i manje od rupica bilo kojeg filtra, a ne talože se. Ali voda i sol jako se razlikuju po vrelištu. Kad otopinu zagrijavaš, voda vrije i prelazi u paru, a sol ostaje u posudi. Paru zatim ohladiš u hladilu, pa se kondenzira u čistu tekuću vodu. To je destilacija; tako se i iz otopine modre galice dobije bezbojna voda.",
+      zasto: "Sol je u morskoj vodi otopljena: njezine su čestice raspršene među česticama vode i manje od rupica običnog filtra (filtar-papira), a ne talože se. Ali voda i sol jako se razlikuju po vrelištu. Kad otopinu zagrijavaš, voda vrije i prelazi u paru, a sol ostaje u posudi. Paru zatim ohladiš u hladilu, pa se kondenzira u čistu tekuću vodu. To je destilacija; tako se i iz otopine modre galice dobije bezbojna voda.",
       alat: { ime: "razdvajanje" },
       ime: [
         { pojam: "destilacija", definicija: "Za odvajanje otapala od otopljene čvrste tvari najčešće se primjenjuje <b>destilacija</b>. Ona se temelji na svojstvu odjeljivanja tekućine (otapala) od otopljene čvrste tvari pri čemu tekućina isparava i ponovno kondenzira. Tekući sastojci smjese odjeljuju se na temelju različitih vrelišta tekućina u smjesi." },
@@ -87,7 +88,7 @@ KEMIJA.lekcija({
         "Svaka tvar ima svoju topljivost – za šećer je ona mnogo veća.",
         "Sol je teža pa tone, a šećer ne."
       ],
-      zasto: "Koliko se neke tvari može otopiti ovisi o tome kako se njezine čestice slažu s česticama vode, a to je za svaku tvar drukčije. Zato kemičari pokusom mjere <b>topljivost</b>: najveću masu tvari koja se može otopiti u 100 g otapala. Pri 20 °C u 100 g vode otopi se oko 200 g šećera, a kuhinjske soli tek oko 36 g. Brojevi se uvijek navode za istu masu otapala i za određenu temperaturu, da bi se tvari mogle uspoređivati. Za veću masu vode računa se razmjerom: dvostruko više vode otopi dvostruko više tvari.",
+      zasto: "Koliko se neke tvari može otopiti ovisi o tome kako se njezine čestice slažu s česticama vode, a to je za svaku tvar drukčije. Zato kemičari pokusom mjere <b>topljivost</b>: najveću masu tvari koja se može otopiti u 100 g otapala. Pri 20 °C u 100 g vode otopi se oko 200 g šećera, a kuhinjske soli (natrijeva klorida) tek oko 36 g. Brojevi se uvijek navode za istu masu otapala i za određenu temperaturu, da bi se tvari mogle uspoređivati. Za veću masu vode računa se razmjerom: dvostruko više vode otopi dvostruko više tvari.",
       alat: { ime: "racunanje" },
       ime: [
         { pojam: "topljivost tvari", definicija: "Tvari se međusobno razlikuju po svojoj topljivosti u nekom otapalu. <b>Topljivost tvari</b> fizikalna je veličina koja prikazuje maksimalnu masu tvari topljivu u 100 g otapala." },
@@ -96,7 +97,7 @@ KEMIJA.lekcija({
       ],
       provjeri: {
         pitanje: "Riješeni primjer iz udžbenika: na 20 °C u 100 g vode najviše se može otopiti 73 g limunske kiseline. Koliko limunske kiseline možemo otopiti u 150 g vode na istoj temperaturi?",
-        odgovor: "<b>Zadano:</b> m<sub>1</sub>(limunska kiselina) = 73 g, m<sub>1</sub>(voda) = 100 g, m<sub>2</sub>(voda) = 150 g.<br><b>Traži se:</b> m<sub>2</sub>(limunska kiselina).<br><b>Izradak:</b> m<sub>1</sub>(voda) / m<sub>1</sub>(limunska kiselina) = m<sub>2</sub>(voda) / m<sub>2</sub>(limunska kiselina)<br>m<sub>2</sub>(limunska kiselina) = m<sub>1</sub>(limunska kiselina) · m<sub>2</sub>(voda) / m<sub>1</sub>(voda) = 73 g · 150 g / 100 g = 109,5 g<br><b>Odgovor:</b> U 150 g vode, na temperaturi od 20 °C, otapa se 109,5 g limunske kiseline."
+        odgovor: "Ovdje indeksi 1 i 2 znače prvi i drugi slučaj (100 g i 150 g vode), a ne otapalo i otopljenu tvar kao u formuli za w<sub>sat</sub>.<br><b>Zadano:</b> m<sub>1</sub>(limunska kiselina) = 73 g, m<sub>1</sub>(voda) = 100 g, m<sub>2</sub>(voda) = 150 g.<br><b>Traži se:</b> m<sub>2</sub>(limunska kiselina).<br><b>Izradak:</b> m<sub>1</sub>(voda) / m<sub>1</sub>(limunska kiselina) = m<sub>2</sub>(voda) / m<sub>2</sub>(limunska kiselina)<br>m<sub>2</sub>(limunska kiselina) = m<sub>1</sub>(limunska kiselina) · m<sub>2</sub>(voda) / m<sub>1</sub>(voda) = 73 g · 150 g / 100 g = 109,5 g<br><b>Odgovor:</b> U 150 g vode, na temperaturi od 20 °C, otapa se 109,5 g limunske kiseline."
       },
       zamka: {
         id: "topljivost-otapalo",
@@ -151,7 +152,7 @@ KEMIJA.lekcija({
       ],
       provjeri: {
         pitanje: "Na 50 °C u jednu čašu sa 100 g vode staviš 30 g kalijeva nitrata, a u drugu čašu sa 100 g vode 30 g kalijeva sulfata. Što ćeš vidjeti u svakoj čaši i kakve su otopine? (Pomoć: tablica 1.)",
-        odgovor: "Kako se čita: na krivulji (ili u tablici) nađi temperaturu 50 °C i očitaj topljivost.<br><b>Kalijev nitrat:</b> topljivost na 50 °C je 80 g. Otopilo se 30 g, a to je manje od 80 g, pa se sve otopi. Otopina je <b>nezasićena</b>, a mogla bi primiti još 50 g.<br><b>Kalijev sulfat:</b> topljivost na 50 °C je samo 15 g. Otopi se 15 g, a 15 g ostaje na dnu kao talog. Otopina iznad taloga je <b>zasićena</b>, a ne prezasićena: višak je ostao neotopljen."
+        odgovor: "Kako se čita: u tablici 1. nađi topljivost svake soli na 50 °C.<br><b>Kalijev nitrat:</b> topljivost na 50 °C je 80 g. Otopilo se 30 g, a to je manje od 80 g, pa se sve otopi. Otopina je <b>nezasićena</b>, a mogla bi primiti još 50 g.<br><b>Kalijev sulfat:</b> topljivost na 50 °C je samo 15 g. Otopi se 15 g, a 15 g ostaje na dnu kao talog. Otopina iznad taloga je <b>zasićena</b>, a ne prezasićena: višak je ostao neotopljen."
       }
     },
     {
@@ -180,7 +181,7 @@ KEMIJA.lekcija({
         "Iz plina koji je bio otopljen u soku i sada izlazi iz otopine.",
         "Otvaranjem boce počne kemijska reakcija u kojoj nastaje plin."
       ],
-      zasto: "U tvornici se u sok pod povišenim tlakom utiskuje plin ugljikov dioksid. Topljivost plinova u vodi veća je pri povišenom tlaku, pa se u zatvorenoj boci otopi mnogo plina i njegove su čestice nevidljive među česticama vode. Kad bocu otvoriš, tlak padne, topljivost se smanji, a višak plina izlazi iz otopine u mjehurićima. Za plinove je s temperaturom obrnuto nego za većinu čvrstih tvari: na višoj temperaturi topljivost je manja, pa topao sok gubi plin brže.",
+      zasto: "U tvornici se u sok pod povišenim tlakom utiskuje plin ugljikov dioksid. Topljivost plinova u vodi veća je pri povišenom tlaku, pa se u zatvorenoj boci otopi mnogo plina, a njegove su čestice raspršene pojedinačno među česticama vode, pa mjehurića nema. Kad bocu otvoriš, tlak padne, topljivost se smanji, a višak plina izlazi iz otopine u mjehurićima. Za plinove je s temperaturom obrnuto nego za većinu čvrstih tvari: na višoj temperaturi topljivost je manja, pa topao sok gubi plin brže.",
       crtez: {
         okvir: "casa",
         cestice: [
@@ -219,7 +220,7 @@ KEMIJA.lekcija({
     "<b>Destilacija</b> odvaja otapalo od otopljene čvrste tvari: tekućina isparava i ponovno se kondenzira u <b>destilat</b>. Aparatura: tikvica za destilaciju, termometar, Liebigovo hladilo (ulaz i izlaz vode), lula, Erlenmeyerova tikvica.",
     "<b>Topljivost tvari</b> je maksimalna masa tvari topljiva u <b>100 g otapala</b> (ne otopine!). Ovisi o temperaturi, vrsti otapala i otopljene tvari, tlaku…",
     "Topljivost kao maseni udio: <b>w<sub>sat</sub> = m<sub>2</sub> / (m<sub>1</sub> + m<sub>2</sub>)</b> (m<sub>1</sub> – masa otapala, m<sub>2</sub> – masa otopljene tvari). Računanje razmjerom: 73 g u 100 g vode → 109,5 g u 150 g vode.",
-    "<b>Nezasićena</b> otopina: manje od topljivosti. <b>Zasićena</b>: točno koliko iznosi topljivost, dodana tvar ostaje kao talog. <b>Prezasićena</b>: više od topljivosti, dobiva se postupnim hlađenjem vruće zasićene otopine.",
+    "<b>Nezasićena</b> otopina: manje od topljivosti. <b>Zasićena</b>: točno koliko iznosi topljivost, dodana tvar ostaje kao talog. <b>Prezasićena</b>: više od topljivosti; može se pripremiti npr. postupnim hlađenjem vruće zasićene otopine.",
     "Krivulja topljivosti: ispod krivulje nezasićena, na krivulji zasićena, iznad krivulje (otopljeno) prezasićena. Za <b>većinu</b> čvrstih tvari topljivost raste s temperaturom, ali ne za sve (litijev sulfat).",
     "<b>Plinovi</b>: topljivost u vodi manja je na višoj temperaturi, a veća pri povišenom tlaku."
   ],
@@ -263,25 +264,25 @@ KEMIJA.lekcija({
     {
       broj: 6,
       pitanje: "Predložite postupak za pripremu zasićene otopine natrijeva klorida na 30 °C.",
-      rjesenje: "1. U čašu ulij odmjerenu vodu (npr. 100 g) i zagrij je na 30 °C (npr. u vodenoj kupelji), uz termometar u vodi. Temperaturu cijelo vrijeme drži na 30 °C.<br>2. Dodaj natrijev klorid malo po malo i miješaj staklenim štapićem dok se otapa.<br>3. Nastavi dodavati dok se sol više ne otapa, nego i nakon duljeg miješanja ostane malo taloga na dnu (za 100 g vode treba nešto više od 36 g soli, jer je topljivost na 30 °C oko 36 g). Tada je otopina zasićena.<br>4. Otopinu iznad taloga odlij (dekantiraj) ili profiltriraj, još uvijek na 30 °C – dobiješ zasićenu otopinu bez taloga."
+      rjesenje: "1. U čašu ulij odmjerenu vodu (npr. 100 g) i zagrij je na 30 °C (npr. u vodenoj kupelji), uz termometar u vodi. Temperaturu cijelo vrijeme drži na 30 °C.<br>2. Dodaj natrijev klorid malo po malo i miješaj staklenim štapićem dok se otapa.<br>3. Nastavi dodavati dok se sol više ne otapa, nego i nakon duljeg miješanja ostane malo taloga na dnu (za 100 g vode treba nešto više od 37 g soli, jer je topljivost na 30 °C prema krivulji u udžbeniku oko 37 g). Tada je otopina zasićena.<br>4. Otopinu iznad taloga odlij (dekantiraj) ili profiltriraj, još uvijek na 30 °C – dobiješ zasićenu otopinu bez taloga."
     },
     {
       broj: 7,
       pitanje: "Na laboratorijskom stolu dulje se vrijeme nalazi posuda s vodenom otopinom modre galice. Nije poznato koliko je modre galice otopljeno u vodi. Objasnite kako možete utvrditi je li otopina nezasićena, zasićena ili prezasićena.",
-      rjesenje: "U otopinu (na istoj temperaturi) dodaj nekoliko kristalića modre galice i promiješaj:<br>– ako se kristalići <b>otope</b>, otopina je bila <b>nezasićena</b> (mogla je primiti još tvari);<br>– ako kristalići <b>ostanu na dnu nepromijenjeni</b>, otopina je <b>zasićena</b>;<br>– ako se oko dodanih kristalića <b>naglo izluči još kristala</b>, otopina je bila <b>prezasićena</b> (izbacila je suvišak otopljene tvari)."
+      rjesenje: "U otopinu (na istoj temperaturi) dodaj jedan mali kristalić modre galice i promiješaj:<br>– ako se kristalić <b>otopi</b>, otopina je bila <b>nezasićena</b> (mogla je primiti još tvari);<br>– ako kristalić <b>ostane na dnu nepromijenjen</b>, otopina je <b>zasićena</b>;<br>– ako se oko dodanog kristalića <b>naglo izluči još kristala</b>, otopina je bila <b>prezasićena</b> (izbacila je suvišak otopljene tvari)."
     }
   ],
 
   pokus: {
     naslov: "Koliko šećera stane u hladnu, a koliko u toplu vodu?",
-    pribor: ["dvije jednake čaše", "kuhinjska vaga ili menzura", "hladna voda iz slavine", "topla voda (oko 60 °C) – neka je pripremi odrasla osoba", "šećer", "žličica", "papir i olovka za bilješke"],
+    pribor: ["dvije male jednake čašice", "žličica (5 mL) za mjerenje vode", "hladna voda iz slavine", "topla voda (oko 60 °C)", "zdjela s vrućom vodom – neka je pripremi odrasla osoba", "šećer", "papir i olovka za bilješke"],
     koraci: [
-      "U svaku čašu odmjeri 50 g (50 mL) vode: u jednu hladne, u drugu tople. Toplu vodu neka ulije odrasla osoba.",
-      "U obje čaše istodobno dodaj po jednu ravnu žličicu šećera i miješaj. Gdje šećer prije nestane?",
-      "Nastavi u svaku čašu dodavati po jednu ravnu žličicu. Nakon svake žličice miješaj jednu minutu i zapiši broj žličica.",
-      "Kad i nakon minute miješanja na dnu ostanu zrnca koja se ne otapaju, u toj čaši prestani dodavati. Usporedi koliko je žličica stalo u koju čašu."
+      "U svaku čašicu odmjeri četiri žličice vode (oko 20 mL): u jednu hladne, u drugu tople. Čašicu s toplom vodom stavi u zdjelu s vrućom vodom da se ne ohladi. Vruću vodu neka ulije odrasla osoba.",
+      "U obje čašice istodobno dodaj po jednu ravnu žličicu šećera i miješaj. Gdje šećer prije nestane?",
+      "Nastavi u svaku čašicu dodavati po jednu ravnu žličicu šećera. Nakon svake miješaj pola minute i zapiši broj žličica.",
+      "Kad i nakon pola minute miješanja na dnu ostanu zrnca koja se ne otapaju, u toj čašici prestani dodavati. Usporedi koliko je žličica stalo u koju čašicu. Cijeli pokus traje oko 15 minuta."
     ],
-    opazanje: "Prva žličica u toploj vodi nestane primjetno brže. U toplu vodu stane primjetno više žličica nego u hladnu (šećera stane jako puno – otopina postane gusta kao sirup, pa budi strpljiv/a). Točan broj žličica ovisi o tome koliko je voda topla i koliko su žličice pune.",
+    opazanje: "Prva žličica u toploj vodi nestane primjetno brže. U toplu vodu stane primjetno više žličica nego u hladnu, a otopina postane gusta kao sirup. Točan broj žličica ovisi o tome koliko je voda topla i koliko su žličice pune.",
     zasto: "U toploj vodi čestice vode gibaju se brže i brže odnose čestice šećera s kristala, pa je otapanje brže. Topljivost šećera, kao i većine čvrstih tvari, raste s temperaturom, pa topla voda može otopiti veću masu šećera prije nego što otopina postane zasićena. Zrnca koja ostaju na dnu su talog: otopina iznad njih je zasićena.",
     odrasla: true
   },
@@ -357,11 +358,11 @@ KEMIJA.lekcija({
     },
     {
       id: "2.6-q08", vrsta: "razumijevanje",
-      pitanje: "Topljivost kalijeva sulfata na 50 °C je 15 g. U 100 g vode na 50 °C staviš 30 g kalijeva sulfata i dobro promiješaš. Kakva je otopina?",
+      pitanje: "Topljivost bezvodnog bakrova(II) sulfata na 50 °C je 34 g. U 100 g vode na 50 °C staviš 50 g te tvari i dobro promiješaš. Kakva je otopina?",
       opcije: [
-        { tekst: "zasićena, a na dnu je 15 g taloga", tocno: true, objasnjenje: "Točno. Otopi se samo 15 g, koliko iznosi topljivost, a ostatak ostaje na dnu kao talog." },
-        { tekst: "prezasićena, jer je stavljeno više od topljivosti", objasnjenje: "Važno je koliko je otopljeno, a ne koliko je stavljeno. Višak koji se ne otopi ostaje kao talog. Prezasićena otopina nastaje tek postupnim hlađenjem vruće zasićene otopine." },
-        { tekst: "nezasićena", objasnjenje: "Nezasićena otopina ima manje otopljene tvari od topljivosti. Ovdje je otopljeno točno 15 g, a višak leži na dnu." }
+        { tekst: "zasićena, a na dnu je 16 g taloga", tocno: true, objasnjenje: "Točno. Otopi se samo 34 g, koliko iznosi topljivost, a ostatak (16 g) ostaje na dnu kao talog." },
+        { tekst: "prezasićena, jer je stavljeno više od topljivosti", objasnjenje: "Važno je koliko je otopljeno, a ne koliko je stavljeno: višak koji se ne otopi ostaje kao talog. Prezasićena otopina priprema se drukčije, npr. postupnim hlađenjem vruće zasićene otopine." },
+        { tekst: "nezasićena", objasnjenje: "Nezasićena otopina ima manje otopljene tvari od topljivosti. Ovdje je otopljeno točno 34 g, a višak leži na dnu." }
       ]
     },
     {
@@ -371,7 +372,7 @@ KEMIJA.lekcija({
         okvir: "casa",
         cestice: [
           { atomi: ["O", "H", "H"], broj: 12, raspored: "tekuce" },
-          { atomi: ["X"], broj: 5, raspored: "tekuce" },
+          { atomi: ["X"], broj: 4, raspored: "tekuce" },
           { atomi: ["X"], broj: 6, raspored: "dno" }
         ],
         natpis: "Čestice tvari X (plavo-sive) u vodi; dio ih leži na dnu i ne otapa se ni uz miješanje."
@@ -427,7 +428,7 @@ KEMIJA.lekcija({
         { tekst: "prezasićena", tocno: true, objasnjenje: "Točno. U njoj je bilo otopljeno više tvari nego što iznosi topljivost, a klik je pokrenuo naglo izdvajanje viška u obliku kristala." },
         { tekst: "zasićena", objasnjenje: "Iz zasićene otopine ne bi se naglo izdvojilo mnogo kristala: u njoj je otopljeno točno onoliko koliko iznosi topljivost." },
         { tekst: "nezasićena", objasnjenje: "Nezasićena otopina mogla bi otopiti još tvari, pa se iz nje kristali ne bi izdvojili." },
-        { tekst: "To nije otopina nego rastaljena tvar koja se smrzava.", objasnjenje: "U grijaču je otopina natrijeva acetata u vodi. Kristali nastaju zato što se iz otopine izdvaja višak otopljene tvari." }
+        { tekst: "To nije otopina nego rastaljena tvar koja se smrzava.", objasnjenje: "I kristalizacija tekućine (pa i smrzavanje vode) oslobađa toplinu, ali ovdje se ne skrućuje rastaljena tvar: u grijaču je otopina natrijeva acetata u vodi, a kristali nastaju jer se iz nje izdvaja višak otopljene tvari." }
       ]
     },
     {
@@ -451,7 +452,7 @@ KEMIJA.lekcija({
     { id: "2.6-k07", prednja: "Što je topljivost tvari?", straznja: "Maksimalna masa tvari topljiva u 100 g otapala (na određenoj temperaturi). Pazi: 100 g otapala, ne otopine." },
     { id: "2.6-k08", prednja: "Formula za w<sub>sat</sub>?", straznja: "w<sub>sat</sub> = m<sub>2</sub> / (m<sub>1</sub> + m<sub>2</sub>); m<sub>1</sub> – masa otapala, m<sub>2</sub> – masa otopljene tvari. U postocima: 100 · w<sub>sat</sub>." },
     { id: "2.6-k09", prednja: "Nezasićena, zasićena, prezasićena?", straznja: "Nezasićena: manje otopljene tvari od topljivosti. Zasićena: točno koliko iznosi topljivost (dodana tvar ostaje kao talog). Prezasićena: više od topljivosti." },
-    { id: "2.6-k10", prednja: "Kako se priprema prezasićena otopina?", straznja: "Zasićena otopina s talogom zagrije se i u njoj otopi još tvari. Vruća zasićena otopina zatim se postupno hladi – inače naglo izbaci suvišak kao talog ili kristale." },
+    { id: "2.6-k10", prednja: "Kako se priprema prezasićena otopina?", straznja: "Npr. ovako: zasićena otopina s talogom zagrije se i u njoj otopi još tvari. Vruća zasićena otopina zatim se postupno hladi – inače naglo izbaci suvišak kao talog ili kristale." },
     { id: "2.6-k11", prednja: "Kako topljivost ovisi o temperaturi?", straznja: "Za većinu čvrstih tvari raste s temperaturom (ali npr. litijevu sulfatu pada). Topljivost plinova u vodi na višoj temperaturi je manja." },
     { id: "2.6-k12", prednja: "Kako tlak utječe na topljivost plinova?", straznja: "Topljivost plinova u vodi veća je pri povišenom tlaku. Zato otvoren gazirani sok zašišti." }
   ]
