@@ -485,10 +485,10 @@ KEMIJA.lekcija({
       id: "2.6-q20", vrsta: "pojam",
       pitanje: "Od čega ovisi topljivost tvari u nekom otapalu?",
       opcije: [
-        { tekst: "samo o temperaturi, dok vrsta tvari i tlak nemaju nikakav utjecaj", objasnjenje: "Temperatura je važna, ali ne i jedina: topljivost ovisi i o vrsti otapala i otopljene tvari, količini otapala i tlaku." },
-        { tekst: "o jačini miješanja i veličini posude u kojoj se tvar otapa", objasnjenje: "Miješanje samo ubrzava otapanje, a posuda na topljivost ne utječe. Topljivost ovisi o temperaturi, vrsti tvari, otapalu i tlaku." },
+        { tekst: "o temperaturi i jačini miješanja, ali ne o vrsti tvari", objasnjenje: "Vrsta otapala i otopljene tvari jako utječe na topljivost, a miješanje samo ubrzava otapanje: ne mijenja koliko se najviše može otopiti." },
+        { tekst: "o temperaturi, vrsti otapala i otopljene tvari te o boji i obliku posude", objasnjenje: "Boja i oblik posude ne utječu na topljivost. Točno je da ovisi o temperaturi te o vrsti otapala i otopljene tvari, ali tu su još količina otapala i tlak." },
         { tekst: "o temperaturi, vrsti otapala i otopljene tvari, količini otapala i tlaku", tocno: true, objasnjenje: "Točno. Topljivost je bolja ako su tvari koje miješamo slične po svojim svojstvima." },
-        { tekst: "samo o vrsti otopljene tvari, jer otapalo nije važno", objasnjenje: "Otapalo je važno: jod se bolje otapa u alkoholu nego u vodi, a mast u benzinu nego u vodi." }
+        { tekst: "o vrsti otapala i otopljene tvari, ali ne o temperaturi ni tlaku", objasnjenje: "Temperatura i tlak utječu na topljivost: za većinu čvrstih tvari raste s temperaturom, a topljivost plinova veća je pri povišenom tlaku." }
       ]
     },
     {
@@ -515,10 +515,10 @@ KEMIJA.lekcija({
       id: "2.6-q23", vrsta: "pojam",
       pitanje: "Koja definicija opisuje nezasićenu otopinu?",
       opcije: [
-        { tekst: "sadrži točno onoliku masu otopljene tvari koliko iznosi topljivost te tvari na zadanoj temperaturi", objasnjenje: "To je zasićena otopina. Nezasićena otopina ima manje otopljene tvari od topljivosti." },
+        { tekst: "ima točno onoliku masu otopljene tvari koliko iznosi topljivost te tvari na zadanoj temperaturi", objasnjenje: "To je zasićena otopina. Nezasićena otopina ima manje otopljene tvari od topljivosti." },
         { tekst: "ima manju masu otopljene tvari od topljivosti te tvari na zadanoj temperaturi", tocno: true, objasnjenje: "Točno. Takva otopina može otopiti još tvari, a dodana tvar se otopi." },
-        { tekst: "sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi", objasnjenje: "To je prezasićena otopina. Nezasićena ima manje otopljene tvari od topljivosti." },
-        { tekst: "ima manju masu otopljene tvari od topljivosti te tvari, pa je na dnu uvijek talog", objasnjenje: "Talog ostaje samo kad se tvar više ne može otopiti. U nezasićenoj otopini se dodana tvar još otapa, pa taloga nema." }
+        { tekst: "ima veću masu otopljene tvari od topljivosti te tvari na zadanoj temperaturi", objasnjenje: "To je prezasićena otopina. Nezasićena ima manje otopljene tvari od topljivosti." },
+        { tekst: "ima manju masu otapala od mase otopljene tvari na zadanoj temperaturi", objasnjenje: "Otapala je u otopini najviše, a o zasićenosti odlučuje topljivost, ne omjer masa otapala i otopljene tvari." }
       ]
     },
     {
@@ -528,7 +528,7 @@ KEMIJA.lekcija({
         { tekst: "Sadrži manju masu otopljene tvari od topljivosti te tvari na zadanoj temperaturi, pa se dodana tvar još otapa.", objasnjenje: "To opisuje nezasićenu otopinu. Zasićena otopina ne može otopiti još tvari." },
         { tekst: "Ne može imati talog na dnu posude, jer je sva tvar u njoj već potpuno otopljena.", objasnjenje: "Može: ako dodamo još tvari, ona se ne otapa nego ostaje na dnu posude kao talog." },
         { tekst: "Sadrži točno onoliku masu otopljene tvari koliko iznosi topljivost, a dodana tvar ostaje kao talog.", tocno: true, objasnjenje: "Točno. Zasićena otopina je „puna“ za tu tvar na toj temperaturi." },
-        { tekst: "Sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi, pa se sve otapa.", objasnjenje: "To je prezasićena otopina. Zasićena sadrži točno onoliko koliko iznosi topljivost." }
+        { tekst: "Sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi, a ne sadrži talog.", objasnjenje: "To je prezasićena otopina. Zasićena sadrži točno onoliko koliko iznosi topljivost." }
       ]
     },
     {
@@ -595,16 +595,16 @@ KEMIJA.lekcija({
     { id: "2.6-k10", prednja: "Kako se priprema prezasićena otopina?", straznja: "Npr. ovako: zasićena otopina s talogom zagrije se i u njoj otopi još tvari. Vruća zasićena otopina zatim se postupno hladi – inače naglo izbaci suvišak kao talog ili kristale." },
     { id: "2.6-k11", prednja: "Kako topljivost ovisi o temperaturi?", straznja: "Za većinu čvrstih tvari raste s temperaturom (ali npr. litijevu sulfatu pada). Topljivost plinova u vodi na višoj temperaturi je manja." },
     { id: "2.6-k12", prednja: "Kako tlak utječe na topljivost plinova?", straznja: "Topljivost plinova u vodi veća je pri povišenom tlaku. Zato otvoren gazirani sok zašišti." },
-    { id: "2.6-k13", prednja: "Što je pijesak u vodi?", straznja: "Primjer heterogene smjese.<br><i>Zašto:</i> voda ne odvaja čestice pijeska, pa zrnca ostaju vidljiva i talože se na dnu." },
-    { id: "2.6-k14", prednja: "Što je šećer (glukoza) otopljen u vodi?", straznja: "Kažemo da se glukoza otopila u vodi. Dobivena tekućina je homogena smjesa i nazivamo ju vodenom otopinom glukoze.<br><i>Zašto:</i> čestice glukoze raspršene su među česticama vode, pa se sastojci ne mogu razlikovati." },
-    { id: "2.6-k15", prednja: "Što je otapalo?", straznja: "Ona tekućina koje ima najviše u otopini; u ledenom čaju voda, a u parfemu alkohol.<br><i>Zašto:</i> otapalo okružuje čestice otopljene tvari, pa ga u otopini mora biti najviše." },
+    { id: "2.6-k13", prednja: "Što je pijesak u vodi (vrsta smjese)?", straznja: "Primjer heterogene smjese.<br><i>Zašto:</i> voda ne odvaja čestice pijeska, pa zrnca ostaju vidljiva i talože se na dnu." },
+    { id: "2.6-k14", prednja: "Kako nazivamo glukozu otopljenu u vodi?", straznja: "Kažemo da se glukoza otopila u vodi. Dobivena tekućina je homogena smjesa i nazivamo ju vodenom otopinom glukoze.<br><i>Zašto:</i> čestice glukoze raspršene su među česticama vode, pa se sastojci ne mogu razlikovati." },
+    { id: "2.6-k15", prednja: "Što je otapalo?", straznja: "Ona tekućina koje ima najviše u otopini; u ledenom čaju voda, a u parfemu alkohol.<br><i>Zašto:</i> u ledenom čaju vode ima najviše pa je ona otapalo, a šećer i ostalo su otopljene tvari." },
     { id: "2.6-k16", prednja: "Što je otopljena tvar?", straznja: "Sastojak otopine prisutan u manjoj količini; može biti čvrsta, tekuća ili plinovita, a otopina može imati i više otopljenih tvari.<br><i>Zašto:</i> u parfemu su voda i mirisne tvari otopljene tvari, jer je alkohola najviše." },
-    { id: "2.6-k17", prednja: "Što je jodna tinktura?", straznja: "Smeđa otopina joda u alkoholu, koja se u medicini koristi kao dezinfekcijsko sredstvo.<br><i>Zašto:</i> jod je bolje topljiv u alkoholu, jer topljivost je bolja ako su tvari slične po svojstvima." },
-    { id: "2.6-k18", prednja: "Što zaključujemo iz pokusa s limunskom kiselinom?", straznja: "U 100 g vode pri 20 °C otapa se 73 g limunske kiseline; pri otapanju se otopina hladi, a povećanjem temperature topljivost raste.<br><i>Zašto:</i> na višoj temperaturi čestice vode gibaju se brže pa odnose više čestica kiseline." },
+    { id: "2.6-k17", prednja: "Što je jodna tinktura?", straznja: "Smeđa otopina joda u alkoholu, koja se u medicini koristi kao dezinfekcijsko sredstvo.<br><i>Zašto:</i> jod je bolje topljiv u alkoholu, jer je topljivost bolja ako su tvari slične po svojstvima." },
+    { id: "2.6-k18", prednja: "Što zaključujemo iz pokusa s limunskom kiselinom?", straznja: "U 100 g vode pri 20 °C otapa se 73 g limunske kiseline; pri otapanju se otopina hladi, a povećanjem temperature topljivost raste.<br><i>Zašto:</i> za većinu čvrstih tvari topla voda može otopiti veću masu tvari u 100 g nego hladna." },
     { id: "2.6-k19", prednja: "Što je krivulja topljivosti?", straznja: "Prikaz kako topljivost tvari ovisi o temperaturi: ispod krivulje je nezasićena, na krivulji zasićena, a iznad (otopljena masa) prezasićena otopina.<br><i>Zašto:</i> točka na krivulji pokazuje najveću masu koja se pri toj temperaturi može otopiti u 100 g vode." },
     { id: "2.6-k20", prednja: "Kolike su topljivosti nekih tvari u 100 g vode na 50 °C?", straznja: "Kalijev nitrat 80 g, natrijev klorid 39 g, bezvodni bakrov(II) sulfat 34 g, kalijev sulfat 15 g, litijev sulfat 24,8 g.<br><i>Zašto:</i> svaka tvar ima svoju topljivost, jer se njezine čestice drukčije slažu s česticama vode." },
     { id: "2.6-k21", prednja: "Što je topljivost kao maseni udio?", straznja: "Topljivost se iskazuje i masenim udjelom otopljene tvari u zasićenoj otopini na određenoj temperaturi, 100 · w<sub>sat</sub>.<br><i>Zašto:</i> u nazivniku je masa cijele otopine (m<sub>1</sub> + m<sub>2</sub>), a ne samo otapala." },
-    { id: "2.6-k22", prednja: "Zašto ljeti u plitkim toplim vodama ima manje kisika?", straznja: "Topljivost plinova u vodi manja je na povišenoj temperaturi, što otežava disanje živih bića u takvoj vodi.<br><i>Zašto:</i> na višoj temperaturi čestice plina lakše izlaze iz vode u zrak." },
+    { id: "2.6-k22", prednja: "Kako temperatura utječe na kisik otopljen u plitkim vodama ljeti?", straznja: "Topljivost plinova u vodi manja je na povišenoj temperaturi, što otežava disanje živih bića u takvoj vodi.<br><i>Zašto:</i> na višoj temperaturi čestice plina lakše izlaze iz vode u zrak." },
     { id: "2.6-k23", prednja: "Što je prezasićena otopina?", straznja: "Otopina koja sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi.<br><i>Zašto:</i> nastaje postupnim hlađenjem vruće zasićene otopine, a pri naglom hlađenju višak se izdvoji kao talog ili kristali." },
     { id: "2.6-k24", prednja: "Što je zasićena otopina?", straznja: "Otopina koja sadrži točno onoliku masu otopljene tvari koliko iznosi topljivost te tvari na zadanoj temperaturi; dodana tvar ostaje na dnu kao talog.<br><i>Zašto:</i> otapalo na toj temperaturi ne može zadržati više čestica te tvari." }
   ]
