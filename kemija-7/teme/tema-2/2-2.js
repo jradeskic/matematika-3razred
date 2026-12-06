@@ -397,10 +397,10 @@ KEMIJA.lekcija({
       id: "2.2-q16", vrsta: "pojam",
       pitanje: "Što su fizikalna svojstva?",
       opcije: [
-        { tekst: "Karakteristike koje tvar dobiva zagrijavanjem.", objasnjenje: "Tvar ima fizikalna svojstva i bez zagrijavanja (oblik, tvrdoća, gustoća). To su karakteristike kojima je opisujemo." },
+        { tekst: "Karakteristike kojima tvari mijenjamo zagrijavanjem.", objasnjenje: "Tvari imaju fizikalna svojstva i bez zagrijavanja (oblik, tvrdoća, gustoća). To su karakteristike kojima tvari opisujemo, a ne kojima ih mijenjamo." },
         { tekst: "Karakteristike kojima tvari opisujemo.", tocno: true, objasnjenje: "Točno. Fizikalna svojstva su karakteristike kojima tvari opisujemo, npr. oblik, tvrdoća, gustoća, talište." },
-        { tekst: "Karakteristike koje nastaju miješanjem tvari.", objasnjenje: "Miješanjem tvari ne nastaju fizikalna svojstva; svaka tvar ih već ima. Opažamo ih a da tvar ostane ista." },
-        { tekst: "Karakteristike koje vidimo samo mikroskopom.", objasnjenje: "Mnoga fizikalna svojstva (oblik, boja, tvrdoća) vidimo i golim okom. Služe za opisivanje tvari." }
+        { tekst: "Karakteristike kojima tvari dobivamo miješanjem.", objasnjenje: "Miješanjem se ne dobivaju fizikalna svojstva; svaka tvar ih već ima. Opažamo ih a da tvar ostane ista." },
+        { tekst: "Karakteristike kojima tvari vidimo samo mikroskopom.", objasnjenje: "Mnoga fizikalna svojstva (oblik, boja, tvrdoća) vidimo i golim okom. Služe za opisivanje tvari." }
       ]
     },
     {
@@ -408,7 +408,7 @@ KEMIJA.lekcija({
       pitanje: "Koja su od navedenih fizikalnih svojstava lako uočljiva (bez mjernih instrumenata)?",
       opcije: [
         { tekst: "tvrdoća, kovnost, toplinska vodljivost, topljivost", objasnjenje: "Kovnost i toplinska vodljivost nisu lako uočljive: njih mjerimo mjernim instrumentima i opisujemo." },
-        { tekst: "oblik, tvrdoća, agregacijsko stanje, magnetičnost", objasnjenje: "Magnetičnost nije lako uočljiva; mjerimo je mjernim instrumentima. Umjesto nje treba topljivost." },
+        { tekst: "toplinska vodljivost, električna vodljivost, kovnost, talište", objasnjenje: "Nijedno od ta četiri svojstva nije lako uočljivo: mjerimo ih mjernim instrumentima i opisujemo." },
         { tekst: "oblik, tvrdoća, agregacijsko stanje, topljivost", tocno: true, objasnjenje: "Točno. Ta fizikalna svojstva možemo lako uočiti." }
       ]
     },
@@ -455,8 +455,8 @@ KEMIJA.lekcija({
       id: "2.2-q22", vrsta: "pojam",
       pitanje: "Koje metale, uz željezo, privlači magnet?",
       opcije: [
-        { tekst: "aluminij i nikal", objasnjenje: "Nikal magnet privlači, ali aluminij ne: aluminij nije magnetičan." },
-        { tekst: "bakar i kobalt", objasnjenje: "Kobalt magnet privlači, ali bakar ne: bakar nije magnetičan." },
+        { tekst: "aluminij i bakar", objasnjenje: "Ni aluminij ni bakar nisu magnetični: magnet ih ne privlači." },
+        { tekst: "cink i olovo", objasnjenje: "Ni cink ni olovo magnet ne privlači. Uz željezo magnet privlači kobalt i nikal." },
         { tekst: "kobalt i nikal", tocno: true, objasnjenje: "Točno. Magnetičnost imaju željezo, kobalt i nikal." },
         { tekst: "zlato i srebro", objasnjenje: "Ni zlato ni srebro magnet ne privlači." }
       ]
@@ -494,9 +494,9 @@ KEMIJA.lekcija({
       id: "2.2-q26", vrsta: "pojam",
       pitanje: "Što je kemijsko svojstvo tvari?",
       opcije: [
-        { tekst: "Svojstvo tvari da se otapa u vodi ili alkoholu pri sobnoj temperaturi.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
-        { tekst: "Svojstvo tvari da reagira u dodiru s nekom drugom tvari.", tocno: true, objasnjenje: "Točno. Primjeri su zapaljivost alkohola i hrđanje željeza." },
-        { tekst: "Svojstvo tvari da ima određenu gustoću pri određenoj temperaturi i tlaku.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
+        { tekst: "Svojstvo tvari da se otapa u vodi ili u alkoholu pri sobnoj temperaturi i tlaku.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
+        { tekst: "Svojstvo tvari da reagira u dodiru s nekom drugom tvari, pri čemu nastaje nova tvar.", tocno: true, objasnjenje: "Točno. Primjeri su zapaljivost alkohola i hrđanje željeza." },
+        { tekst: "Svojstvo tvari da ima određenu gustoću, koju mjerimo pri određenoj temperaturi i tlaku.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
       ]
     },
     {

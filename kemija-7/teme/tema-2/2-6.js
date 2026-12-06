@@ -528,7 +528,7 @@ KEMIJA.lekcija({
         { tekst: "Sadrži manju masu otopljene tvari od topljivosti te tvari na zadanoj temperaturi, pa se dodana tvar još otapa.", objasnjenje: "To opisuje nezasićenu otopinu. Zasićena otopina ne može otopiti još tvari." },
         { tekst: "Ne može imati talog na dnu posude, jer je sva tvar u njoj već potpuno otopljena.", objasnjenje: "Može: ako dodamo još tvari, ona se ne otapa nego ostaje na dnu posude kao talog." },
         { tekst: "Sadrži točno onoliku masu otopljene tvari koliko iznosi topljivost, a dodana tvar ostaje kao talog.", tocno: true, objasnjenje: "Točno. Zasićena otopina je „puna“ za tu tvar na toj temperaturi." },
-        { tekst: "Sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi, a ne sadrži talog.", objasnjenje: "To je prezasićena otopina. Zasićena sadrži točno onoliko koliko iznosi topljivost." }
+        { tekst: "Sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi, a talog na dnu ne postoji.", objasnjenje: "To je prezasićena otopina. Zasićena sadrži točno onoliko koliko iznosi topljivost." }
       ]
     },
     {

@@ -541,7 +541,7 @@ KEMIJA.lekcija({
         { tekst: "kemijski spoj željezov(II) sulfid", tocno: true, objasnjenje: "Točno. Željezo i sumpor reagiraju i nastaje nova tvar, siva i nemagnetična." },
         { tekst: "smjesa željeza i sumpora, u kojoj je željezo i dalje magnetično", objasnjenje: "Smjesa nastaje već miješanjem. Užarena žica pokreće reakciju: željezo i sumpor povezuju se u novu tvar koja nije magnetična." },
         { tekst: "elementarna tvar željezov(II) sulfid", objasnjenje: "Željezov(II) sulfid je građen od atoma dviju vrsta, željeza i sumpora, pa je kemijski spoj, a ne elementarna tvar." },
-        { tekst: "smjesa željezova(II) sulfida i sumpora", objasnjenje: "Reakcijom sumpora i željeza nastaje samo jedna nova tvar, željezov(II) sulfid. Sumpor i željezo se pritom povežu, a ne ostanu zajedno kao smjesa." },
+        { tekst: "smjesa željezova(II) sulfida i sumpora", objasnjenje: "Reakcijom sumpora i željeza nastaje samo jedna nova tvar, željezov(II) sulfid. Sumpor i željezo se pritom povežu, a ne ostanu zajedno kao smjesa." }
       ]
     },
     {

@@ -461,9 +461,9 @@ KEMIJA.lekcija({
       pitanje: "Koji je opis smjese <b>kvalitativan</b>?",
       opcije: [
         { tekst: "Smoothie sadrži 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.", objasnjenje: "To je kvantitativan opis, jer kaže koliko čega ima u smjesi." },
-        { tekst: "Smoothie je smjesa povrća, voća, sjemenki, biljnog ulja i vode.", tocno: true, objasnjenje: "Točno. Kvalitativan opis navodi samo sastojke koji čine smjesu, bez količina." },
+        { tekst: "Smoothie sadrži povrće, voće, sjemenke, biljno ulje i vodu.", tocno: true, objasnjenje: "Točno. Kvalitativan opis navodi samo sastojke koji čine smjesu, bez količina." },
         { tekst: "Smoothie sadrži 150 g banane, 100 g jagoda i 50 g špinata.", objasnjenje: "Navedene su mase, dakle količine sastojaka. To je kvantitativan opis." },
-        { tekst: "Smoothie ima ugodan okus i miris, a hladan je kao led.", objasnjenje: "To je opis okusa, mirisa i temperature, a ne sastava smjese; kvalitativan opis navodi sastojke." }
+        { tekst: "Smoothie sadrži dvostruko više voća nego povrća.", objasnjenje: "To je kvantitativan opis, jer uspoređuje količine voća i povrća; kvalitativan opis navodi samo sastojke, bez količina." }
       ]
     },
     {
@@ -541,7 +541,7 @@ KEMIJA.lekcija({
       pitanje: "U vrećici mase 2,2 g ima 3,3 mg vitamina B<sub>1</sub>. Što treba napraviti prije računanja masenoga udjela?",
       opcije: [
         { tekst: "Masu vitamina iskazati u gramima: 3,3 mg = 0,0033 g.", tocno: true, objasnjenje: "Točno. Obje mase u omjeru moraju biti u istoj jedinici (1 g = 1000 mg)." },
-        { tekst: "Masu vrećice iskazati u miligramima, ali masu vitamina ostaviti u gramima.", objasnjenje: "Vitamin je zadan u miligramima, a vrećica u gramima, pa bi to dalo pomiješane jedinice; obje moraju biti iste." },
+        { tekst: "Masu vrećice iskazati u kilogramima, a masu vitamina ostaviti u miligramima.", objasnjenje: "Tako bi jedinice i dalje bile različite (kg i mg); obje mase moraju biti u istoj jedinici." },
         { tekst: "Masu vitamina pomnožiti sa 1000, jer su miligrami veći od grama.", objasnjenje: "Miligram je tisuću puta manji od grama: 1 g = 1000 mg, pa se mg dijele s 1000, a ne množe." },
         { tekst: "Zamijeniti brojnik i nazivnik, jer vitamin ima manju masu od vrećice.", objasnjenje: "Brojnik je uvijek masa sastojka, a nazivnik masa smjese. Mijenja se samo jedinica, ne redoslijed." }
       ]

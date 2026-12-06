@@ -443,8 +443,8 @@ KEMIJA.lekcija({
       pitanje: "Koja rečenica točno opisuje smjesu tvari?",
       opcije: [
         { tekst: "Sastoji se od dviju ili više čistih tvari koje međusobno kemijski reagiraju, a njihove su čestice pritom povezane u nove, jednake čestice.", objasnjenje: "To je opis nastanka kemijskog spoja. Sastojci smjese međusobno kemijski ne reagiraju." },
-        { tekst: "Sastoji se od dviju ili više čistih tvari koje međusobno kemijski ne reagiraju, a njihove su čestice pomiješane u istom prostoru.", tocno: true, objasnjenje: "Točno, doslovno kao u udžbeniku. Čestice sastojaka samo su pomiješane, a ne povezane u nove čestice." },
-        { tekst: "Sastoji se od samo jedne čiste tvari čije su čestice pomiješane s česticama zraka.", objasnjenje: "Smjesa ima najmanje dvije čiste tvari kao sastojke, a zrak nije dio svake smjese." }
+        { tekst: "Sastoji se od dviju ili više čistih tvari koje međusobno kemijski ne reagiraju, a njihove su čestice pomiješane u istom prostoru.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Čestice sastojaka samo su pomiješane, a ne povezane u nove čestice." },
+        { tekst: "Sastoji se od samo jedne vrste čestica koje su pomiješane u istom prostoru i imaju stalan sastav.", objasnjenje: "Smjesa ima najmanje dvije čiste tvari kao sastojke, pa nije građena od samo jedne vrste čestica. Jedna vrsta čestica i stalan sastav odlikuju čistu tvar." }
       ]
     },
     {
@@ -519,7 +519,8 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "otapa i s njom kemijski ne reagira.", objasnjenje: "Ako se tvar otapa, nastaje homogena smjesa, otopina (npr. šećer u vodi)." },
         { tekst: "ne otapa i s njom kemijski ne reagira.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Npr. pijesak se u vodi ne otapa, pa ga razlikujemo u njoj." },
-        { tekst: "ne otapa i s njom kemijski reagira.", objasnjenje: "Ako tvari kemijski reagiraju, nastaju nove tvari, pa to nije smjesa. Sastojci smjese međusobno ne reagiraju." }
+        { tekst: "ne otapa i s njom kemijski reagira.", objasnjenje: "Ako tvari kemijski reagiraju, nastaju nove tvari, pa to nije smjesa. Sastojci smjese međusobno ne reagiraju." },
+        { tekst: "otapa i s njom kemijski reagira.", objasnjenje: "Otapanjem nastaje homogena smjesa, a kemijskom reakcijom nastaju nove tvari, pa to nije heterogena smjesa. Sastojci smjese međusobno ne reagiraju." }
       ]
     },
     {
@@ -566,7 +567,7 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "kemijski spojevi dvaju ili više metala.", objasnjenje: "Legura je smjesa, a ne spoj: omjer metala u njoj može se mijenjati." },
         { tekst: "heterogene smjese dvaju ili više metala.", objasnjenje: "Sastojke legure ne razlikujemo ni mikroskopom, jer su izmiješani na razini čestica. Legura je homogena smjesa." },
-        { tekst: "čvrste otopine dvaju ili više metala.", tocno: true, objasnjenje: "Točno, doslovno kao u udžbeniku. Legura ima neka nova svojstva u odnosu na sastojke, a neke legure sadrže i nemetale." },
+        { tekst: "čvrste otopine dvaju ili više metala.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Legura ima neka nova svojstva u odnosu na sastojke, a neke legure sadrže i nemetale." },
         { tekst: "čiste tvari građene od dvaju ili više metala.", objasnjenje: "Čista tvar ima stalan sastav, a legura nema. Legura je smjesa, npr. bronca, mjed i čelik." }
       ]
     }
@@ -591,7 +592,7 @@ KEMIJA.lekcija({
     { id: "2.4-k16", prednja: "Što je heterogena smjesa?", straznja: "U <b>heterogenoj smjesi</b> pojedini se sastojci mogu razlikovati okom, povećalom ili mikroskopom. Heterogene smjese u svojim pojedinim dijelovima imaju različit sastav i zbog toga u tim dijelovima imaju različita svojstva.<br><i>Zašto:</i> sastojci su u nakupinama (zrnca, kapljice), pa nisu svugdje jednako raspoređeni." },
     { id: "2.4-k17", prednja: "Što su homogene smjese?", straznja: "U <b>homogenim smjesama</b> pojedine sastojke ne možemo razlikovati okom, povećalom ili mikroskopom. Sastav homogene smjese u svim je dijelovima isti i svaki dio takve smjese ima ista svojstva.<br><i>Zašto:</i> čestice sastojaka izmiješane su jedna po jedna, pa nema nakupina koje bismo vidjeli." },
     { id: "2.4-k18", prednja: "Kako možemo pripremiti heterogenu smjesu?", straznja: "Miješanjem:<br>• dviju ili više tekućina koje se međusobno ne otapaju i kemijski ne reagiraju (ulje i voda)<br>• tekućine i čvrste tvari koja se u njoj ne otapa i s njom kemijski ne reagira (pijesak u vodi)<br>• dviju ili više čvrstih tvari koje kemijski ne reagiraju i imaju čestice različitih svojstava (kuhinjska sol i pijesak).<br><i>Zašto:</i> kad se tvari ne otapaju, ostaju u nakupinama koje razlikujemo." },
-    { id: "2.4-k19", prednja: "Što određuje broj, vrstu i svojstva sastojaka smjese?", straznja: "Broj i vrsta sastojaka u smjesi nisu određeni, a svojstva smjese ovise o svojstvima sastojaka i odnosa njihovih masa.<br><i>Zašto:</i> u vodu možemo staviti više ili manje šećera, a svaki omjer daje drukčiju slatkoću." },
+    { id: "2.4-k19", prednja: "Što vrijedi za broj i vrstu sastojaka smjese te o čemu ovise njezina svojstva?", straznja: "Broj i vrsta sastojaka u smjesi nisu određeni, a svojstva smjese ovise o svojstvima sastojaka i odnosa njihovih masa.<br><i>Zašto:</i> u vodu možemo staviti više ili manje šećera, a svaki omjer daje drukčiju slatkoću." },
     { id: "2.4-k20", prednja: "Što zaključujemo iz pokusa sa smjesom kuhinjske soli i joda?", straznja: "U pokusu smo sublimacijom, tj. prevođenjem joda iz čvrstoga u plinovito agregacijsko stanje, izdvojili jod iz heterogene smjese s kuhinjskom soli.<br><i>Zašto:</i> jod sublimira već pri blagom zagrijavanju, a sol ne sublimira, pa ostaje u posudi." },
     { id: "2.4-k21", prednja: "Kako se zove prijelaz tvari izravno iz čvrstog u plinovito stanje?", straznja: "<b>Sublimiranje</b> (sublimacija). Tako se jod izdvaja iz smjese s kuhinjskom soli.<br><i>Zašto:</i> to je svojstvo samo nekih tvari, pa se njime može odvojiti baš ta tvar." },
     { id: "2.4-k22", prednja: "Na kojim se svojstvima temelji razdvajanje heterogenih smjesa filtriranjem, magnetom i sublimiranjem?", straznja: "• pri filtraciji razlika u veličini čestica<br>• pri odvajanju magnetom svojstvo magnetičnosti tvari<br>• pri sublimaciji svojstvo nekih tvari da mogu prijeći izravno iz čvrstog u plinovito stanje<br><i>Zašto:</i> postupak uvijek biramo prema svojstvu po kojem se sastojci razlikuju." },

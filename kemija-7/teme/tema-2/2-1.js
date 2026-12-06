@@ -448,10 +448,10 @@ KEMIJA.lekcija({
       id: "2.1-q17", vrsta: "pojam",
       pitanje: "Što nam pokazuje pokus 1. (Je li zrak tvar?)",
       opcije: [
-        { tekst: "Zrak je tvar jer zauzima prostor i ima masu.", tocno: true, objasnjenje: "Točno. Zrak ne vidimo, ali on zauzima prostor (napuhuje loptu) i ima masu (napumpana lopta je teža)." },
+        { tekst: "Zrak je tvar jer napuhuje loptu i čini je težom.", tocno: true, objasnjenje: "Točno. Zrak ne vidimo, ali on zauzima prostor (napuhuje loptu) i ima masu (napumpana lopta je teža), a to je ono što tvar čini tvari." },
         { tekst: "Zrak nije tvar jer ga ne možemo vidjeti ni dodirnuti.", objasnjenje: "Vidljivost nije mjerilo: zrak ne vidimo, a ipak je tvar. Tvar je ono što zauzima prostor i ima masu." },
         { tekst: "Zrak je tvar jer nas okružuje i neophodan nam je za život.", objasnjenje: "Zrak nas doista okružuje i neophodan je za život, ali to nije razlog zašto je tvar. Razlog je što zauzima prostor i ima masu." },
-        { tekst: "Zrak nije tvar jer ima masu, ali ne zauzima prostor.", objasnjenje: "Zrak zauzima prostor: napuhuje loptu i ne pušta vodu u naopako okrenutu čašu. Uz to ima masu, pa je tvar." }
+        { tekst: "Zrak nije tvar jer se stalno kreće i nema stalan oblik.", objasnjenje: "Nestalan oblik nije mjerilo: ni voda nema stalan oblik, a tvar je. Zrak je tvar jer zauzima prostor (napuhuje loptu) i ima masu." }
       ]
     },
     {
@@ -518,10 +518,10 @@ KEMIJA.lekcija({
       id: "2.1-q24", vrsta: "pojam",
       pitanje: "Koji su standardni uvjeti?",
       opcije: [
-        { tekst: "tlak 100 000 Pa i temperatura 273,15 K (0 °C)", tocno: true, objasnjenje: "Točno. 273,15 K isto je što i 0 °C." },
-        { tekst: "tlak 100 000 Pa i temperatura 373,15 K (100 °C)", objasnjenje: "373,15 K je 100 °C, što je vrelište vode, a ne standardna temperatura. Standardna je 273,15 K (0 °C)." },
-        { tekst: "tlak 10 000 Pa i temperatura 273,15 K (0 °C)", objasnjenje: "Temperatura je točna, ali tlak nije: standardni tlak je 100 000 Pa." },
-        { tekst: "tlak 101 325 Pa i temperatura 293,15 K (20 °C)", objasnjenje: "Ni tlak ni temperatura nisu kao u udžbeniku: standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." }
+        { tekst: "tlak 100 000 Pa i temperatura 273,15 K (0 °C)", tocno: true, objasnjenje: "Točno. Standardni tlak je 100 000 Pa, a 273,15 K isto je što i 0 °C." },
+        { tekst: "tlak 101 325 Pa i temperatura 373,15 K (100 °C)", objasnjenje: "373,15 K je 100 °C, što je vrelište vode, a ne standardna temperatura; ni tlak nije točan. Standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." },
+        { tekst: "tlak 1 000 Pa i temperatura 293,15 K (20 °C)", objasnjenje: "Ni tlak ni temperatura nisu kao u udžbeniku: standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." },
+        { tekst: "tlak 10 000 Pa i temperatura 298,15 K (25 °C)", objasnjenje: "298,15 K je 25 °C, a to nije standardna temperatura; ni tlak nije točan. Standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." }
       ]
     },
     {
@@ -529,7 +529,7 @@ KEMIJA.lekcija({
       pitanje: "Što je kristalizacija?",
       opcije: [
         { tekst: "Prijelaz tekuće ili plinovite tvari u čvrstu.", tocno: true, objasnjenje: "Točno. Čestice se hlađenjem uspore i slože u pravilan čvrst raspored." },
-        { tekst: "Prijelaz čvrste tvari u tekuću.", objasnjenje: "To je taljenje (čvrsto → tekuće) – obrnut prijelaz." },
+        { tekst: "Prijelaz tekuće tvari u plinovitu na temperaturi nižoj od vrelišta.", objasnjenje: "To je hlapljenje. Kristalizacija završava čvrstom tvari." },
         { tekst: "Prijelaz plinovite tvari u tekuću.", objasnjenje: "To je kondenzacija. Kristalizacija završava čvrstom tvari." },
         { tekst: "Prijelaz čvrste tvari u plinovitu.", objasnjenje: "To je sublimacija. Kristalizacija je prijelaz u čvrstu tvar." }
       ]
@@ -561,7 +561,7 @@ KEMIJA.lekcija({
         { tekst: "Prijelaz čvrste tvari u tekuću.", tocno: true, objasnjenje: "Točno. Led se tali na 0 °C i postaje tekuća voda." },
         { tekst: "Miješanje čvrste tvari s vodom tako da se više ne vidi.", objasnjenje: "To je otapanje (npr. šećer u vodi), a ne taljenje. Pri taljenju se ista tvar mijenja iz čvrste u tekuću." },
         { tekst: "Prijelaz tekuće tvari u plinovitu vrenjem.", objasnjenje: "To je isparavanje." },
-        { tekst: "Prijelaz tekuće ili plinovite tvari u čvrstu.", objasnjenje: "To je kristalizacija – obrnut prijelaz." }
+        { tekst: "Prijelaz čvrste tvari u plinovitu.", objasnjenje: "To je sublimacija. Pri taljenju čvrsta tvar prelazi u tekuću, a ne u plinovitu." }
       ]
     }
   ],
