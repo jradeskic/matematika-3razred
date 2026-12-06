@@ -285,6 +285,27 @@ provjera("nova tema ne dira napredak postojece", async ucitaj => {
   jednako(redovi(W).map(r => r.dataset.oznaka + ":" + r.dataset.stanje), ["8.1:nova", "9.1:u-tijeku"], "obje na pocetnoj");
 });
 
+provjera("gumbi spila: skriveni dok se kartica ne okrene (computed style)", async ucitaj => {
+  const W = await ucitaj(); probne(W, "9.1");
+  const K = W.KEMIJA, l = K.nadjiLekciju("9.1"), d = W.document, okvir = d.createElement("div");
+  d.body.appendChild(okvir);
+  K.spil(okvir, [K.stavkaKaoKartica("k:" + l.kartice[0].id)], () => {}, () => {});
+  const disp = sel => W.getComputedStyle(okvir.querySelector(sel)).display;
+  jednako([disp("#znam"), disp("#ne-znam")], ["none", "none"], "prije okretanja");
+  istina(disp("#okreni") !== "none", "okreni vidljiv");
+  okvir.querySelector("#okreni").click();
+  jednako(disp("#okreni"), "none", "okreni skriven nakon okretanja");
+  istina(disp("#znam") !== "none" && disp("#ne-znam") !== "none", "znam i ne-znam vidljivi");
+});
+provjera("stavkaKaoKartica pretvara pitanje kviza u karticu", async ucitaj => {
+  const W = await ucitaj(); probne(W, "9.1");
+  const K = W.KEMIJA, q = K.nadjiLekciju("9.1").kviz[0], t = q.opcije.find(o => o.tocno);
+  const k = K.stavkaKaoKartica("q:" + q.id);
+  istina(k.prednja.includes(q.pitanje), "prednja sadrzi pitanje");
+  istina(k.straznja.includes(t.tekst) && k.straznja.includes(t.objasnjenje), "straznja: tocna opcija i objasnjenje");
+  jednako(k.id, "q:" + q.id, "id");
+});
+
 /* ---------- pokretanje ---------- */
 
 (async () => {
