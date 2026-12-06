@@ -42,8 +42,10 @@
 
   KEMIJA.pogledi.ponovi = function () {
     const stavke = KEMIJA.napredak.rasporedZaDanas().map(KEMIJA.stavkaKaoKartica).filter(Boolean);
-    glavno().innerHTML = '<h2 class="ponovi-naslov">Danas ponovi</h2><div id="spil"></div>';
-    const kraj = () => { window.location.hash = ""; };
+    glavno().innerHTML = '<a class="natrag-lekcije" href="#">← Sve lekcije</a>' +
+      '<h2 class="ponovi-naslov">Danas ponovi</h2><div id="spil"></div>';
+    // zamijeni zapis #ponovi, da natrag u pregledniku ne vrti #ponovi -> # -> #ponovi
+    const kraj = () => { history.replaceState(null, "", "#"); KEMIJA.prikazi(); };
     if (stavke.length === 0) return kraj();
     KEMIJA.spil(document.getElementById("spil"), stavke, KEMIJA.napredak.ocijeniStavku, kraj);
   };

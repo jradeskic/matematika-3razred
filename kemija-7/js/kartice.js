@@ -14,9 +14,12 @@
     const p = n.stavka;
     const tocna = (p.opcije || []).find(o => o.tocno) || {};
     const crtez = p.crtez && typeof KEMIJA.crtez === "function" ? KEMIJA.crtez(p.crtez) : "";
+    // ponudjeni odgovori redom kao u podacima; bez njih pitanje tipa "Koja je tvrdnja tocna?" nema smisla
+    const opcije = (p.opcije || []).length
+      ? '<ul class="opcije-kartice">' + p.opcije.map(o => '<li>' + o.tekst + '</li>').join("") + '</ul>' : "";
     return {
       id: stavkaId,
-      prednja: p.pitanje + crtez,
+      prednja: p.pitanje + crtez + opcije,
       straznja: (tocna.tekst || "") + (tocna.objasnjenje ? "<br>" + tocna.objasnjenje : "")
     };
   };

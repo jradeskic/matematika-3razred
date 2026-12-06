@@ -38,7 +38,7 @@
           ? '<div class="za-ponoviti-okvir"><div class="oznaka">Za ponoviti</div><ul class="za-ponoviti">' + lista + '</ul></div>'
           : '<p>Sve točno. Bravo!</p>') +
         '<div class="lekcija-gumbi"><button type="button" class="gumb velik" id="ponovi-kviz">Ponovi kviz</button></div>';
-      glavno().querySelector("#ponovi-kviz").addEventListener("click", () => KEMIJA.pogledi.kviz(l));
+      glavno().querySelector("#ponovi-kviz").addEventListener("click", () => { KEMIJA.pogledi.kviz(l); window.scrollTo(0, 0); });
     }
 
     function crtaj() {
@@ -74,7 +74,7 @@
       const ob = glavno().querySelector(".objasnjenje");
       ob.className = "objasnjenje " + (dobro ? "dobro" : "lose");
       ob.innerHTML = '<div class="oznaka">' + (dobro ? "Točno" : "Nije točno") + '</div><p>' + (o.objasnjenje || "") + '</p>' +
-        (dobro ? "" : '<div class="oznaka">Zašto je točan odgovor točan</div><p><b>' + tocna.tekst + '</b></p><p>' + (tocna.objasnjenje || "") + '</p>');
+        (dobro ? "" : '<div class="oznaka">Točan odgovor</div><p><b>' + tocna.tekst + '</b></p><p>' + (tocna.objasnjenje || "") + '</p>');
       ob.hidden = false;
       glavno().querySelector("#kviz-dalje").hidden = false;
     }

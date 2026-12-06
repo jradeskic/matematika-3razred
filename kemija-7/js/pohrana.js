@@ -44,7 +44,9 @@
     ocijeni(r, stavkaId, zna, danas) {
       const novi = Object.assign({}, r);
       const staro = novi[stavkaId] || { kutija: 0 };
-      const kutija = zna ? Math.min((staro.kutija || 0) + 1, 3) : 0;
+      // spremljena kutija koja nije cijeli broj (smece u pohrani) vrijedi kao 0
+      const stara = Number.isInteger(staro.kutija) ? staro.kutija : 0;
+      const kutija = zna ? Math.min(stara + 1, 3) : 0;
       novi[stavkaId] = {
         kutija,
         sljedeci: datum.dodajDane(danas, zna ? raspored.RAZMACI[kutija] : 1)

@@ -346,6 +346,40 @@ provjera("stavkaKaoKartica pretvara pitanje kviza u karticu", async ucitaj => {
   istina(k.prednja.includes(q.pitanje), "prednja sadrzi pitanje");
   istina(k.straznja.includes(t.tekst) && k.straznja.includes(t.objasnjenje), "straznja: tocna opcija i objasnjenje");
   jednako(k.id, "q:" + q.id, "id");
+  // bez ponudjenih odgovora pitanje tipa "Koja je tvrdnja tocna?" nema smisla
+  const div = W.document.createElement("div"); div.innerHTML = k.prednja;
+  jednako([...div.querySelectorAll("ul.opcije-kartice li")].map(li => li.innerHTML), q.opcije.map(o => o.tekst),
+    "prednja: sve opcije redom kao u podacima");
+});
+// natrag u pregledniku ne smije vrtjeti #ponovi -> # -> #ponovi (kraj spila zamjenjuje zapis u povijesti)
+provjera("natrag nakon Danas ponovi i kartica lekcije ne vrti petlju", async ucitaj => {
+  const W = await ucitaj(), P = W.KEMIJA.pohrana, d = W.document; probne(W, "9.1");
+  // 1) nista nije dospjelo: #ponovi odmah vraca na pocetnu
+  W.location.hash = "#start"; await cekaj(50);
+  W.location.hash = "#ponovi"; await cekaj(100);
+  istina(d.getElementById("danas-ponovi"), "bez stavki: pocetna");
+  W.history.back(); await cekaj(100);
+  jednako(W.location.hash, "#start", "bez stavki: natrag vodi na zapis prije #ponovi");
+  // 2) dospjele kartice: prodji spil pa Natrag
+  gotova(W, "9.1");
+  const r = P.citaj("raspored", {}), jucer = W.KEMIJA.datum.dodajDane(W.KEMIJA.datum.danas(), -1);
+  Object.keys(r).forEach(id => r[id].sljedeci = jucer); P.spremi("raspored", r);
+  W.location.hash = "#start2"; await cekaj(50);
+  W.location.hash = "#ponovi"; await cekaj(100);
+  while (d.getElementById("okreni")) { d.getElementById("okreni").click(); d.getElementById("znam").click(); }
+  d.getElementById("natrag-spil").click(); await cekaj(100);
+  istina(d.getElementById("danas-ponovi"), "sa stavkama: pocetna");
+  W.history.back(); await cekaj(100);
+  jednako(W.location.hash, "#start2", "sa stavkama: natrag vodi na zapis prije #ponovi");
+  // 3) kartice lekcije: kraj spila vraca na kraj lekcije bez novog zapisa
+  W.location.hash = "#start3"; await cekaj(50);
+  W.location.hash = "#lekcija/9.1/kartice"; await cekaj(100);
+  while (d.getElementById("okreni")) { d.getElementById("okreni").click(); d.getElementById("znam").click(); }
+  d.getElementById("natrag-spil").click(); await cekaj(100);
+  jednako(W.location.hash, "#lekcija/9.1/kraj", "kartice: hash kraja lekcije");
+  istina(d.getElementById("na-kviz"), "kartice: kraj lekcije iscrtan");
+  W.history.back(); await cekaj(100);
+  jednako(W.location.hash, "#start3", "kartice: natrag vodi na zapis prije kartica");
 });
 
 /* ---------- pogled lekcije sa zagonetkama ---------- */

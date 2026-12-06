@@ -58,6 +58,7 @@
     const stavke = (l.kartice || []).map(k => KEMIJA.stavkaKaoKartica("k:" + k.id)).filter(Boolean);
     KEMIJA.spil(glavno().querySelector("#spil"), stavke,
       (id, zna) => { if (!zna) KEMIJA.napredak.ocijeniStavku(id, false); },
-      () => { window.location.hash = povratak; });
+      // zamijeni zapis kartica (ne dodaj novi), da natrag u pregledniku ne vrti petlju
+      () => { history.replaceState(null, "", povratak); KEMIJA.prikazi(); });
   };
 })();

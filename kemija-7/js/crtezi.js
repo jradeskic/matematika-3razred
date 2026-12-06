@@ -1,4 +1,4 @@
-/* Cesticni crteza kao SVG. Isti opis uvijek daje isti crtez (generator sa sjemenom).
+/* Cesticni crtezi kao SVG. Isti opis uvijek daje isti crtez (generator sa sjemenom).
    Model: cvrsto = gusto slozene cestice u pravilnom bloku; tekuce = cestice se skoro
    dodiruju, ali nepravilno; plinovito = cestice jako udaljene; dno = talog (hrpa). */
 (function () {
