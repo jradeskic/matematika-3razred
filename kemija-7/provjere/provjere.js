@@ -128,6 +128,33 @@ provjera("stari zapis s jednim kvizom postaje kviz zasto", async ucitaj => {
   istina(!("kvizNajbolje" in spremljeno) && !("kvizUkupno" in spremljeno), "stara polja obrisana");
   jednako(spremljeno.kvizovi.zasto.najbolje, 7, "zasto ostaje");
 });
+provjera("rasporedZaDanas dopunjuje raspored kartica vec gotovih lekcija", async ucitaj => {
+  const W = await ucitaj(); const K = W.KEMIJA;
+  K.tema({ broj: 9, naslov: "Probna", stranice: "1" });
+  K.lekcija({ tema: 9, oznaka: "9.1", naslov: "P", zagonetke: [{ id: "9.1-z01" }],
+    kartice: [{ id: "9.1-k01" }, { id: "9.1-k02" }, { id: "9.1-k03" }, { id: "9.1-k04" }], kviz: [] });
+  K.pohrana.spremi("lekcija:9.1", { prijedjene: ["9.1-z01"], gotova: true, kvizNajbolje: 5, kvizUkupno: 6 });
+  const staro = { "k:9.1-k01": { kutija: 2, sljedeci: "2099-01-01" }, "k:9.1-k02": { kutija: 1, sljedeci: "2099-02-02" } };
+  K.pohrana.spremi("raspored", staro);
+  K.napredak.rasporedZaDanas();
+  const r = K.pohrana.citaj("raspored", {});
+  jednako(Object.keys(r).sort(), ["k:9.1-k01", "k:9.1-k02", "k:9.1-k03", "k:9.1-k04"], "svi id-ovi");
+  jednako(r["k:9.1-k01"], staro["k:9.1-k01"], "k01 nepromijenjen");
+  jednako(r["k:9.1-k02"], staro["k:9.1-k02"], "k02 nepromijenjen");
+});
+provjera("najbolji rezultat nakon selidbe ne premasuje ukupno", async ucitaj => {
+  const W = await ucitaj(); minimalna(W); const N = W.KEMIJA.napredak, l = W.KEMIJA.nadjiLekciju("9.1");
+  W.KEMIJA.pohrana.spremi("lekcija:9.1", { prijedjene: [], kvizNajbolje: 12, kvizUkupno: 12 });
+  N.kvizZavrsen(l, "zasto", 9, 10, []);
+  jednako(N.ucitaj("9.1").kvizovi.zasto, { najbolje: 9, ukupno: 10 }, "novi ukupno");
+  N.kvizZavrsen(l, "zasto", 7, 10, []);
+  jednako(N.ucitaj("9.1").kvizovi.zasto, { najbolje: 9, ukupno: 10 }, "isti ukupno: max");
+});
+provjera("neispravan zapis kviza u pohrani postaje null", async ucitaj => {
+  const W = await ucitaj(); minimalna(W);
+  W.KEMIJA.pohrana.spremi("lekcija:9.1", { prijedjene: [], kvizovi: { pojmovi: 5, zasto: { najbolje: "a", ukupno: 3 } } });
+  jednako(W.KEMIJA.napredak.ucitaj("9.1").kvizovi, { pojmovi: null, zasto: null }, "kvizovi");
+});
 provjera("pohrana radi i kad localStorage baca", async ucitaj => {
   const W = await ucitaj();
   W.Storage.prototype.getItem = () => { throw new Error("x"); };

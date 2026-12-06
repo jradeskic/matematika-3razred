@@ -84,7 +84,8 @@
         zapis.kvizovi = { pojmovi: null, zasto: { najbolje: stari, ukupno: z.kvizUkupno } };
       }
       const kv = zapis.kvizovi && typeof zapis.kvizovi === "object" ? zapis.kvizovi : {};
-      zapis.kvizovi = { pojmovi: kv.pojmovi || null, zasto: kv.zasto || null };
+      const ispravan = k => k && typeof k === "object" && Number.isFinite(k.najbolje) && Number.isFinite(k.ukupno) ? k : null;
+      zapis.kvizovi = { pojmovi: ispravan(kv.pojmovi), zasto: ispravan(kv.zasto) };
       delete zapis.kvizNajbolje; delete zapis.kvizUkupno;
       return zapis;
     },
@@ -118,7 +119,7 @@
     kvizZavrsen(lekcija, vrstaKviza, tocnih, ukupno, krivoIds) {
       const z = napredak.ucitaj(lekcija.oznaka);
       const staro = z.kvizovi[vrstaKviza];
-      z.kvizovi[vrstaKviza] = { najbolje: staro ? Math.max(staro.najbolje, tocnih) : tocnih, ukupno };
+      z.kvizovi[vrstaKviza] = { najbolje: staro && staro.ukupno === ukupno ? Math.max(staro.najbolje, tocnih) : tocnih, ukupno };
       const danas = datum.danas();
       let r = ucitajRaspored();
       for (const id of (krivoIds || [])) r = raspored.ocijeni(r, "q:" + id, false, danas);
@@ -133,7 +134,13 @@
       return out;
     },
     rasporedZaDanas(max = 10) {
-      return raspored.zaDanas(ucitajRaspored(), datum.danas(), id => {
+      // dopuni kartice lekcija zavrsenih prije nego sto su dodane (zakaziLekciju dodaje samo nedostajuce)
+      let r = ucitajRaspored(); const n0 = Object.keys(r).length;
+      for (const t of KEMIJA.teme) {
+        for (const l of t.lekcije) if (napredak.ucitaj(l.oznaka).gotova) r = raspored.zakaziLekciju(r, l, datum.danas());
+      }
+      if (Object.keys(r).length !== n0) pohrana.spremi("raspored", r);
+      return raspored.zaDanas(r, datum.danas(), id => {
         const s = KEMIJA.nadjiStavku(id);
         return !!s && napredak.ucitaj(s.lekcija.oznaka).gotova;
       }, max);
