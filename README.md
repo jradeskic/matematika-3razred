@@ -40,6 +40,46 @@ objašnjenja riječi, a stranica ih tako i označava. Napredak se pamti u `local
 ključevima `zemljopis7:put`,
 `zemljopis7:najbolje` i `zemljopis7:nepoznate`, odvojeno od profila početne stranice.
 
+## Kemija 7. razred (zasebna stranica)
+
+`kemija-7/index.html` je samostalna stranica za učenje kemije u 7. razredu, tema 2 „Tvari“
+(lekcije 2.1–2.6, udžbenik str. 26–52), s poveznicom iz zaglavlja početne stranice. Radi i
+otvorena preko `file://`. Dijete ne uči napamet nego razumije: svaka lekcija kreće od
+pitanja iz svakodnevice, a odgovor se objašnjava česticama.
+
+- **Zagonetke.** Lekcija je niz od 5 do 8 zagonetki, svaka s pet dijelova: **Zagonetka**,
+  **Moje nagađanje** (ne boduje se), **Zašto** (čestični model, gdje treba s crtežom
+  čestica), **Sad to ima ime** (definicija doslovno iz udžbenika) i **Provjeri se**.
+  Okviri **Pazi, zamka!** razjašnjavaju česte zabune. Traka napretka pokazuje gdje je dijete,
+  a lekcija se nastavlja tamo gdje je dijete stalo.
+- **Kraj lekcije.** **Sad znaš objasniti** (reci naglas, pa otkrij), **Moraš znati**,
+  **Razmislite i odgovorite** iz udžbenika sa skrivenim rješenjima (računi su zapisani kao
+  Zadano / Traži se / Izradak / Odgovor), pokus iz kuhinje, kviz i kartice lekcije.
+- **Kviz.** 12–15 pitanja, barem pola ih provjerava razumijevanje, a nakon svakog odgovora
+  slijedi objašnjenje odabrane opcije.
+- **Početna.** Popis tema i lekcija sa stanjem (nije započeta / u tijeku / gotova, uz najbolji
+  rezultat kviza) i kutija **Danas ponovi**. Kad se lekcija završi, sve njezine kartice ulaze u
+  razmaknuto ponavljanje (razmaci 1, 3, 7 i 14 dana). U jednom ponavljanju je najviše 5
+  stavki. Netočno odgovorena pitanja iz kviza i kartice s „Ne znam“ vraćaju se već sutra.
+- **Građa.** Sadržaj teme je čisti podatak (`kemija-7/teme/tema-N/*.js` poziva
+  `KEMIJA.tema` i `KEMIJA.lekcija`), a zajednički kod je u `kemija-7/js/`. Lekcije provjerava
+  `KEMIJA.provjeriLekciju`, i to u provjerama (harness), ne pri svakom učitavanju stranice.
+  Čestični crteži nastaju iz opisa (`crtezi.js`). Sadržaj lekcije je pouzdani HTML podskup
+  (`<b> <i> <sub> <sup> <br>`), osim `natpis` crteža: on je običan tekst i escape-a se, pa se
+  u njemu HTML oznake ne smiju koristiti. Samo obične oznake `<script src>`, bez buildanja.
+- **Pohrana.** `localStorage` ključevi počinju s `kemija7:` (`kemija7:lekcija:<oznaka>`,
+  `kemija7:raspored`), odvojeno od profila početne stranice.
+- **Provjere.** `kemija-7/provjere/pokreni.html`: naslov stranice postaje `PASS (n)` ili
+  `FAIL (n)`. Harness treba HTTP poslužitelj, jer provjere čitaju stranicu u iframeu, a to
+  preko `file://` ne radi.
+- **Fotografije udžbenika** stoje u `kemija-7/izvori/` i nikad se ne šalju u git
+  (u `.gitignore`).
+- **Sadržaj.** Izvor je udžbenik, tema 2 „Tvari“, str. 26–52. Definicije su doslovne, a
+  zagonetke, zamke i pokusi su vlastiti dodaci.
+- **Dolazi kasnije.** Faza 2: interaktivni alati (čestični laboratorij, detektiv za tvari,
+  razdvajanje smjesa, računanje s novim brojevima, krivulja topljivosti). Faza 3: skill za
+  nove teme iz fotografija.
+
 ## Objava na GitHub Pages
 
 1. Napravi novi javni repozitorij na GitHubu, npr. `matematika-3razred`.
