@@ -160,7 +160,7 @@ provjera("crtez je deterministican i postuje broj cestica", async ucitaj => {
 function atomiCrteza(W, K, opis) {
   const div = W.document.createElement("div"); div.innerHTML = K.crtez(opis);
   const cestice = [...div.querySelectorAll("g.cestica")].map(g => ({
-    x: +g.getAttribute("data-x"), y: +g.getAttribute("data-y"),
+    x: +g.getAttribute("data-x"), y: +g.getAttribute("data-y"), raspored: g.getAttribute("data-raspored"),
     atomi: [...g.querySelectorAll("circle")].map(c => ({ x: +c.getAttribute("cx"), y: +c.getAttribute("cy"), r: +c.getAttribute("r") }))
   }));
   const crta = [...div.querySelectorAll("path")].find(p => p.getAttribute("stroke-dasharray"));
@@ -181,7 +181,12 @@ const SLUCAJEVI = [
   ["casa", [{ atomi: ["X"], broj: 12, raspored: "tekuce" }, { atomi: ["Y", "Cl"], broj: 12, raspored: "dno" }]],
   ["casa", [{ atomi: ["O", "H", "H"], broj: 20, raspored: "resetka" }]],
   ["kutija", [{ atomi: ["X"], broj: 20, raspored: "plin" }, { atomi: ["Y", "Cl"], broj: 20, raspored: "plin" }]],
-  ["kutija", [{ atomi: ["X"], broj: 20, raspored: "dno" }, { atomi: ["Y", "Cl"], broj: 20, raspored: "tekuce" }]]
+  ["kutija", [{ atomi: ["X"], broj: 20, raspored: "dno" }, { atomi: ["Y", "Cl"], broj: 20, raspored: "tekuce" }]],
+  // plin uz druge skupine: ne smije dirati okvir ni uci u tekucinu
+  ["kutija", [{ atomi: ["O", "H", "H"], broj: 12, raspored: "resetka" }, { atomi: ["O", "H", "H"], broj: 3, raspored: "plin" }]],
+  ["kutija", [{ atomi: ["X"], broj: 16, raspored: "resetka" }, { atomi: ["Y"], broj: 6, raspored: "plin" }]],
+  ["casa", [{ atomi: ["O", "H", "H"], broj: 12, raspored: "tekuce" }, { atomi: ["O", "H", "H"], broj: 3, raspored: "plin" }]],
+  ["casa", [{ atomi: ["X"], broj: 14, raspored: "tekuce" }, { atomi: ["N", "N"], broj: 5, raspored: "plin" }]]
 ];
 provjera("crtez: atomi se ne preklapaju i svi su unutar okvira", async ucitaj => {
   const W = await ucitaj(), K = W.KEMIJA;
@@ -193,7 +198,12 @@ provjera("crtez: atomi se ne preklapaju i svi su unutar okvira", async ucitaj =>
     c.forEach((p, i) => {
       p.atomi.forEach(a => {
         istina(a.x - a.r >= gr.x0 && a.x + a.r <= gr.x1 && a.y - a.r >= gr.y0 && a.y + a.r <= gr.y1, ime + ": atom izvan okvira");
-        if (povrsinaY !== null) istina(a.y - a.r >= povrsinaY, ime + ": atom iznad povrsine tekucine");
+        if (p.raspored === "plin") {
+          // plin drzi vidljiv razmak (3.5) od unutarnjeg ruba crte okvira i ostaje iznad povrsine tekucine
+          const u = okvir === "casa" ? { x0: 45.25, x1: 154.75, y0: 14, y1: 138.75 } : { x0: 5.25, x1: 194.75, y0: 5.25, y1: 144.75 };
+          istina(a.x - a.r >= u.x0 + 3.5 && a.x + a.r <= u.x1 - 3.5 && a.y - a.r >= u.y0 + 3.5 && a.y + a.r <= u.y1 - 3.5, ime + ": plin dira okvir");
+          if (povrsinaY !== null) istina(a.y + a.r <= povrsinaY, ime + ": plin je ispod povrsine tekucine");
+        } else if (povrsinaY !== null) istina(a.y - a.r >= povrsinaY, ime + ": atom iznad povrsine tekucine");
       });
       c.slice(i + 1).forEach(q => p.atomi.forEach(a => q.atomi.forEach(b =>
         istina(Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r - 0.1, ime + ": atomi razlicitih cestica se preklapaju"))));

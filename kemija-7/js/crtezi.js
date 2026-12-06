@@ -67,11 +67,15 @@
     });
     const unutra = (x, y, o) => x - o.l >= B.x0 && x + o.d <= B.x1 && y - o.g >= B.y0 && y + o.b <= B.y1;
     const slobodno = (x, y, o, m) => postavljene.every(q => Math.hypot(q.x - x, q.y - y) >= q.o.rp + o.rp + m);
+    // kao slobodno, ali po atomima: cestice se smiju uglaviti jedna uz drugu (H2O nije krug)
+    const sudar = (x1, y1, o1, x2, y2, o2, m) => Math.hypot(x2 - x1, y2 - y1) < o1.rp + o2.rp + m &&
+      o1.at.some(a => o2.at.some(b => Math.hypot(x2 + b.dx - x1 - a.dx, y2 + b.dy - y1 - a.dy) < a.r + b.r + m));
+    const prazno = (x, y, o, m) => postavljene.every(q => !sudar(q.x, q.y, q.o, x, y, o, m));
     // pokusaj s nasumicnim pomakom, pa bez njega; false ako ne stane
     function stavi(c, x, y, jit) {
       const kandidati = jit ? [[x + (rnd() * 2 - 1) * jit, y + (rnd() * 2 - 1) * jit], [x, y]] : [[x, y]];
       for (const [px, py] of kandidati) {
-        if (unutra(px, py, c.o) && slobodno(px, py, c.o, 0.2)) {
+        if (unutra(px, py, c.o) && prazno(px, py, c.o, 0.2)) {
           postavljene.push({ gi: c.gi, o: c.o, x: px, y: py });
           return true;
         }
@@ -131,39 +135,57 @@
       }
     }
 
-    // tekucina: sesterokutni raspored odozdo, susjedi se skoro dodiruju, nepravilno; ravna povrsina
+    // tekucina: sesterokutni raspored odozdo, susjedi gusto jedan uz drugi (po atomima, ne po
+    // obuhvatnoj kruznici), s pomakom da redovi nisu pravilni; ravna povrsina
     const tk = bazeni.tekuce;
     if (tk.length) {
       izmijesaj(tk);
-      const rp = maxRp(tk), d = 2 * rp + 3.8, n = tk.length;
-      const stupaca = Math.max(1, Math.floor((sirina - 2 * rp - d / 2) / d) + 1);
+      const n = tk.length;
+      const oblici = tk.map(c => c.o).filter((o, i, a) => a.findIndex(p => p.at.length === o.at.length &&
+        p.at.every((x, k) => x.n === o.at[k].n)) === i);
+      const tipican = tk.reduce((m, c) => c.o.rp > m.rp ? c.o : m, tk[0].o);
+      // najmanji razmak resetke pri kojem se nijedan par oblika ne dodiruje (razmak atoma >= 1.2)
+      const dodir = d => oblici.some(a => oblici.some(b =>
+        sudar(0, 0, a, d, 0, b, 1.2) || sudar(0, 0, a, d / 2, 0.866 * d, b, 1.2) || sudar(0, 0, a, -d / 2, 0.866 * d, b, 1.2)));
+      let d = 2 * tipican.rp + 3.8;
+      for (let k = 0; k < 2 * tipican.rp + 3.8; k += 0.25) { if (!dodir(k)) { d = k; break; } }
+      const rub = Math.max(tipican.l, tipican.d);
+      const stupaca = Math.max(1, Math.floor((sirina - 2 * rub - d / 2) / d) + 1);
       const x0 = cx - ((stupaca - 1) * d + d / 2) / 2;
       let ostalo = n;
       for (let r = 0; ostalo > 0; r++) {
-        const y = B.y1 - rp - r * 0.866 * d;
-        if (y - rp < B.y0) { uspjeh = false; break; }
+        const y = B.y1 - tipican.b - r * 0.866 * d;
+        if (y - tipican.g < B.y0) { uspjeh = false; break; }
         const slobodni = [];
         for (let i = 0; i < stupaca; i++) {
           const x = x0 + (r % 2) * d / 2 + i * d;
-          if (slobodno(x, y, { rp }, 0.2)) slobodni.push(x);
+          if (prazno(x, y, tipican, 0.2)) slobodni.push(x);
         }
         let uzmi = slobodni;
         if (slobodni.length > ostalo) { const od = Math.floor((slobodni.length - ostalo) / 2); uzmi = slobodni.slice(od, od + ostalo); }
-        uzmi.forEach(x => { if (stavi(tk[n - ostalo], x, y, 1.3)) ostalo--; });
+        uzmi.forEach(x => { if (stavi(tk[n - ostalo], x, y, 2)) ostalo--; });
       }
       if (ostalo > 0) uspjeh = false;
     }
 
-    // plin: svaka cestica na mjesto najudaljenije od ostalih (najbolji od 40 kandidata)
+    // plin: svaka cestica na mjesto najudaljenije od ostalih i od stijenki (najbolji od 40 kandidata).
+    // Drzi se ZAZOR od okvira, a uz tekucinu ostaje iznad njezine povrsine.
     const pl = bazeni.plin;
+    const ZAZOR = 3;
+    let dnoPlina = B.y1 - ZAZOR;
+    if (tk.length) {
+      const vrh = Math.min(...postavljene.filter(q => ["tekuce", "dno"].includes(opis.cestice[q.gi].raspored)).map(q => q.y - q.o.g));
+      if (Number.isFinite(vrh)) dnoPlina = Math.min(dnoPlina, vrh - 2.5 - 2);
+    }
     izmijesaj(pl);
     pl.forEach(c => {
       let naj = null, najOcjena = -Infinity;
-      for (let t = 0; t < 40; t++) {
-        const x = B.x0 + c.o.l + rnd() * (B.x1 - B.x0 - c.o.l - c.o.d);
-        const y = B.y0 + c.o.g + rnd() * (B.y1 - B.y0 - c.o.g - c.o.b);
+      const xa = B.x0 + ZAZOR + c.o.l, xb = B.x1 - ZAZOR - c.o.d, ya = B.y0 + ZAZOR + c.o.g, yb = dnoPlina - c.o.b;
+      if (xb >= xa && yb >= ya) for (let t = 0; t < 40; t++) {
+        const x = xa + rnd() * (xb - xa), y = ya + rnd() * (yb - ya);
         if (!slobodno(x, y, c.o, 2)) continue;
-        const ocjena = postavljene.reduce((m, q) => Math.min(m, Math.hypot(q.x - x, q.y - y) - q.o.rp - c.o.rp), 1e9);
+        const zid = Math.min(x - c.o.l - B.x0, B.x1 - x - c.o.d, y - c.o.g - B.y0, dnoPlina + ZAZOR - y - c.o.b);
+        const ocjena = postavljene.reduce((m, q) => Math.min(m, Math.hypot(q.x - x, q.y - y) - q.o.rp - c.o.rp), 2 * zid);
         if (ocjena > najOcjena) { najOcjena = ocjena; naj = { x, y }; }
       }
       if (!naj || !stavi(c, naj.x, naj.y, 0)) uspjeh = false;
@@ -176,8 +198,8 @@
     return { cestice: postavljene, uspjeh, vrhTekuceg };
   }
 
-  function cestica(o, x, y) {
-    let s = '<g class="cestica" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '">';
+  function cestica(o, x, y, raspored) {
+    let s = '<g class="cestica" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" data-raspored="' + KEMIJA.esc(raspored) + '">';
     o.at.forEach(a => {
       s += '<circle cx="' + (x + a.dx).toFixed(1) + '" cy="' + (y + a.dy).toFixed(1) + '" r="' + a.r.toFixed(2) +
         '" fill="' + BOJE[a.n] + '" stroke="#333" stroke-width="0.8"/>';
@@ -194,7 +216,7 @@
       r = rasporedi(opis, mjerilo, generator(sjeme));
       if (r.uspjeh) break;
     }
-    const tijelo = r.cestice.map(q => cestica(q.o, q.x, q.y)).join("");
+    const tijelo = r.cestice.map(q => cestica(q.o, q.x, q.y, opis.cestice[q.gi].raspored)).join("");
     let okvir;
     if (opis.okvir === "casa") {
       okvir = '<path d="M40 14 L44 132 Q44 140 52 140 L148 140 Q156 140 156 132 L160 14" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round"/>';

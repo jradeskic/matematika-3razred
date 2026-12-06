@@ -59,6 +59,7 @@ KEMIJA.lekcija({
       zasto: "Nekad se mislilo da organske tvari mogu nastati samo u živom biću. Onda je 1828. godine kemičar Friedrich Wöhler u laboratoriju napravio ureu (mokraćevinu) – tvar koju inače stvara tijelo. Danas kemičari tvari dijele prema tome <b>od čega su građene</b>: u česticama svih organskih tvari ima ugljika. Plastika je građena od dugih čestica u kojima su atomi ugljika povezani u lance, pa je organska – iako je umjetna. (Obrnuto ne vrijedi uvijek: ugljikov dioksid ima ugljik, a ubraja se u anorganske tvari.)",
       ime: [
         { pojam: "organske tvari", definicija: "U prošlosti se smatralo da organske tvari mogu nastati isključivo u živom biću. No, danas postoji niz organskih tvari koje su umjetno proizvedene. Ono što je zajedničko svim organskim tvarima je ugljik." },
+        { pojam: "organske tvari u živim bićima", definicija: "<b>Masti i ulja, bjelančevine</b> te <b>ugljikohidrati</b> organske su tvari koje izgrađuju živa bića i sudjeluju u različitim procesima u živim bićima." },
         { pojam: "organske i anorganske tvari", definicija: "Organske tvari su i nafta, alkohol, plastika, deterdženti itd. Anorganske tvari su voda, zrak, kuhinjska sol, sumpor, željezo i druge." }
       ],
       provjeri: {
@@ -68,7 +69,7 @@ KEMIJA.lekcija({
       zamka: {
         id: "organsko-prirodno",
         naslov: "Organsko ne znači prirodno",
-        razlika: "To su dvije različite podjele. <b>Prirodno – umjetno</b> govori odakle tvar dolazi: nalazimo li je u prirodi ili ju je napravio čovjek. <b>Organsko – anorgansko</b> govori od čega je tvar građena: svim organskim tvarima zajednički je ugljik. A riječ „organski“ na hrani u trgovini (uzgojeno bez umjetnih gnojiva i umjetnih sredstava protiv štetnika) treće je, svakodnevno značenje – nema veze s kemijskom podjelom.",
+        razlika: "To su dvije različite podjele. <b>Prirodno – umjetno</b> govori odakle tvar dolazi: nalazimo li je u prirodi ili ju je napravio čovjek. <b>Organsko – anorgansko</b> govori od čega je tvar građena: svim organskim tvarima zajednički je ugljik. A riječ „organski“ (ekološki) na hrani u trgovini (uzgojeno bez umjetnih gnojiva i umjetnih sredstava protiv štetnika) treće je, svakodnevno značenje – nema veze s kemijskom podjelom.",
         pitanje: "Razvrstaj u obje podjele: plastična vrećica i kuhinjska sol.",
         odgovor: "Plastična vrećica je umjetna i organska. Kuhinjska sol je prirodna i anorganska."
       }
@@ -96,7 +97,7 @@ KEMIJA.lekcija({
       ],
       provjeri: {
         pitanje: "U ronilačku bocu od 12 litara stane dovoljno zraka za dugo ronjenje. Kako toliko zraka stane u tako malu bocu?",
-        odgovor: "Zrak je u boci jako stisnut (pod velikim tlakom): čestice su zbijene mnogo bliže nego u zraku oko nas. To se može samo s plinom, jer među njegovim česticama ima puno praznog prostora. Na takvim bocama je piktogram „plin pod tlakom“."
+        odgovor: "Zrak je u boci jako stisnut (pod velikim tlakom): čestice su zbijene mnogo bliže nego u zraku oko nas. To se može samo s plinom, jer među njegovim česticama ima puno praznog prostora. Zato boce sa stlačenim plinom, npr. plinska boca za roštilj, nose piktogram „plin pod tlakom“."
       }
     },
     {
@@ -133,7 +134,7 @@ KEMIJA.lekcija({
         "Neke čestice vode s površine odlete u zrak i na nižoj temperaturi.",
         "Voda samo iscuri na pod."
       ],
-      zasto: "Čestice vode u tekućini ne gibaju se sve jednako brzo: neke su sporije, a neke mnogo brže od prosjeka. Kad se brza čestica nađe na površini, može se otrgnuti od privlačenja susjeda i odletjeti u zrak. To se događa i daleko ispod vrelišta, samo polako i samo s površine – to je <b>hlapljenje</b>. Na 100 °C voda vrije: para nastaje u cijeloj tekućini i diže se u mjehurićima – to je <b>isparavanje</b>. Vjetar i sunce ubrzavaju sušenje jer odnose vlažan zrak i dovode toplinu.",
+      zasto: "Čestice vode u tekućini ne gibaju se sve jednako brzo: neke su sporije, a neke mnogo brže od prosjeka. Kad se brza čestica nađe na površini, može se otrgnuti od privlačenja susjeda i odletjeti u zrak. To se događa i daleko ispod vrelišta, samo polako i samo s površine – to je <b>hlapljenje</b>. Na 100 °C voda vrije: para nastaje u cijeloj tekućini i diže se u mjehurićima – to je <b>isparavanje</b>. Vjetar i sunce ubrzavaju sušenje: vjetar odnosi vlažan zrak, a sunce dovodi toplinu.",
       crtez: {
         okvir: "casa",
         cestice: [
@@ -322,13 +323,13 @@ KEMIJA.lekcija({
       pitanje: "Koje agregacijsko stanje vode prikazuje crtež?",
       crtez: {
         okvir: "casa",
-        cestice: [{ atomi: ["O", "H", "H"], broj: 10, raspored: "tekuce" }],
+        cestice: [{ atomi: ["O", "H", "H"], broj: 12, raspored: "tekuce" }],
         natpis: "Čestice vode u čaši"
       },
       opcije: [
-        { tekst: "tekuće – čestice su blizu, ali nisu složene u redove", tocno: true, objasnjenje: "Točno. Čestice tekućine su blizu jedna drugoj, ali nisu gusto složene, pa mogu klizati – zato voda poprima oblik čaše." },
-        { tekst: "čvrsto – čestice se dodiruju", objasnjenje: "U čvrstoj tvari čestice su gusto složene u pravilne redove. Ovdje su blizu, ali nepravilno – to je tekućina." },
-        { tekst: "plinovito – čestice se gibaju", objasnjenje: "Čestice se gibaju u svim stanjima. U plinu su čestice jako udaljene i ispunjavaju cijelu posudu, a ovdje su gotovo jedna uz drugu i drže se na dnu čaše." }
+        { tekst: "tekuće – čestice su zbijene jedna uz drugu, ali nepravilno", tocno: true, objasnjenje: "Točno. Čestice tekućine gotovo se dodiruju, ali nisu složene u pravilan raspored, pa mogu klizati jedna pored druge – zato voda poprima oblik čaše." },
+        { tekst: "čvrsto – čestice se gotovo dodiruju", objasnjenje: "Čestice se gotovo dodiruju i u tekućini. U čvrstoj tvari one su uz to složene u pravilan raspored, red do reda. Ovdje su zbijene, ali nepravilno, i drže se dna čaše – to je tekućina." },
+        { tekst: "plinovito – čestice se gibaju", objasnjenje: "Čestice se gibaju u svim stanjima. U plinu su čestice jako udaljene i ispunjavaju cijelu posudu, a ovdje su zbijene jedna uz drugu u donjem dijelu čaše, a iznad njih je prazno." }
       ]
     },
     {
@@ -361,7 +362,7 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "Stalno oko 0 °C.", tocno: true, objasnjenje: "Točno. Dok ima leda, toplina se troši na to da čestice svladaju privlačenje i izađu iz reda, a ne na brže gibanje." },
         { tekst: "Temperatura cijelo vrijeme jednoliko raste.", objasnjenje: "Raste tek kad se sav led rastali. Do tada sva toplina odlazi na taljenje." },
-        { tekst: "Temperatura pada jer led hladi vodu.", objasnjenje: "Kad smjesu leda i vode zagrijavaš, ona se ne hladi. Toplina se troši na taljenje, a temperatura stoji." },
+        { tekst: "Temperatura pada jer led hladi vodu.", objasnjenje: "Voda iz slavine se uz led na početku može kratko ohladiti do 0 °C, ali dok ima leda, smjesa ne pada ispod toga. Toplina koju dovodiš troši se na taljenje, a temperatura stoji." },
         { tekst: "Odmah 100 °C, jer zagrijavamo.", objasnjenje: "100 °C je vrelište vode. Do njega voda dođe tek nakon što se sav led rastali i voda se zagrije." }
       ]
     },
