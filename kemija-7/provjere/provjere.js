@@ -349,6 +349,45 @@ provjera("zamka i crtez se prikazuju", async ucitaj => {
   istina(kl(W, ".zamka") && kl(W, "figure.crtez"), "zamka i figure.crtez");
 });
 
+/* ---------- kraj lekcije, kviz, kartice lekcije ---------- */
+async function otvori(W, hash) {
+  probne(W, "9.1");
+  W.location.hash = hash; await cekaj(80);
+  return W.KEMIJA.nadjiLekciju("9.1");
+}
+provjera("kraj lekcije ima sve dijelove", async ucitaj => {
+  const W = await ucitaj(); await otvori(W, "#lekcija/9.1/kraj");
+  for (const sel of ["#objasni", "#moras-znati", "#udzbenik", "#pokus", "#na-kviz", "#na-kartice"]) istina(kl(W, sel), sel);
+  istina(kl(W, "#udzbenik").textContent.includes("Traži se"), "racun: Traži se");
+  istina(kl(W, "#objasni button.pokazi"), "objasni ima gumb");
+});
+provjera("kviz objasnjava odabranu krivu opciju", async ucitaj => {
+  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz");
+  const q = l.kviz.find(x => x.id === kl(W, ".kviz-pitanje").dataset.id);
+  kl(W, 'button.opcija[data-tocno="0"]').click();
+  const tekst = kl(W, ".objasnjenje").textContent;
+  istina(tekst.includes(q.opcije.find(o => !o.tocno).objasnjenje), "objasnjenje odabrane");
+  istina(tekst.includes(q.opcije.find(o => o.tocno).objasnjenje), "objasnjenje tocne");
+  istina([...W.document.querySelectorAll("button.opcija")].every(b => b.disabled), "sve disabled");
+});
+provjera("kviz na kraju sprema rezultat i krive", async ucitaj => {
+  const W = await ucitaj(); const l = await otvori(W, "#lekcija/9.1/kviz");
+  const prviId = kl(W, ".kviz-pitanje").dataset.id;
+  for (let i = 0; i < l.kviz.length; i++) {
+    kl(W, i === 0 ? 'button.opcija[data-tocno="0"]' : 'button.opcija[data-tocno="1"]').click();
+    kl(W, "#kviz-dalje").click();
+  }
+  istina(kl(W, ".kviz-rezultat").textContent.includes("11 / 12"), "11 / 12");
+  jednako(W.KEMIJA.napredak.ucitaj("9.1").kvizNajbolje, 11, "najbolje");
+  istina("q:" + prviId in JSON.parse(W.localStorage.getItem("kemija7:raspored")), "kriva u rasporedu");
+  jednako(W.document.querySelectorAll(".za-ponoviti li").length, 1, "jedno za ponoviti");
+});
+provjera("kartice lekcije ne znam zakazuje karticu", async ucitaj => {
+  const W = await ucitaj(); await otvori(W, "#lekcija/9.1/kartice");
+  kl(W, "#okreni").click(); kl(W, "#ne-znam").click();
+  jednako(JSON.parse(W.localStorage.getItem("kemija7:raspored"))["k:9.1-k01"].kutija, 0, "kutija");
+});
+
 /* ---------- pokretanje ---------- */
 
 (async () => {

@@ -116,6 +116,41 @@
   .gumb.neznam{background:#fde9d2;border-color:var(--plamen)}
   .kartice-kraj{text-align:center;padding:24px 0}
   .kraj-naslov{font:800 28px "Baloo 2",cursive;margin:0 0 6px}
+  /* kraj lekcije i kviz */
+  .blok{border:2px solid var(--line);border-radius:20px;padding:4px 18px 14px;margin:0 0 16px;background:#fff}
+  .objasni-blok{background:#e3f2fd;border-color:#1e88e5}
+  .moras-blok{background:#fff4d6;border-color:#e0a800}
+  .udz-blok{background:#f3e5f5;border-color:#8e24aa}
+  .pokus-blok{background:#eef7ee;border-color:#43a047}
+  .blok h2{margin:12px 0 6px}
+  .blok ul,.blok ol{margin:4px 0;padding-left:24px}
+  .uputa{margin:0 0 6px;color:var(--muted);font-weight:700}
+  .stavka{margin:0 0 12px}
+  .stavka p{margin:4px 0}
+  .odgovor{margin-top:6px;padding:8px 14px;background:#fff;border-radius:14px;border:2px dashed var(--line)}
+  .odgovor p{margin:4px 0}
+  .racun{margin:0}
+  .racun dt{font:800 13px/1.2 "Nunito",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6a1b82;margin-top:8px}
+  .racun dd{margin:2px 0 0}
+  .odrasla{display:inline-block;margin:0 0 6px;padding:2px 12px;border-radius:999px;background:#fde9d2;color:#9a5410;font-weight:700;font-size:16px}
+  .kraj-poveznice{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+  .kraj-poveznice .gumb{flex:1 1 140px}
+  #na-kviz{background:var(--reakcija);border-color:var(--reakcija);color:#fff}
+  .kviz-tekst{font-weight:700;margin:6px 0}
+  .opcije{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .gumb.opcija{justify-content:flex-start;text-align:left;padding:8px 18px;font-weight:600;height:auto}
+  .gumb.opcija:disabled{opacity:1;cursor:default}
+  .gumb.opcija.tocno{background:#dcf2e5;border-color:var(--tocno)}
+  .gumb.opcija.krivo{background:#fde0de;border-color:var(--krivo)}
+  .objasnjenje{border:2px solid;border-radius:20px;padding:4px 18px 12px;margin:14px 0}
+  .objasnjenje.dobro{background:#eef7ee;border-color:var(--tocno)}
+  .objasnjenje.lose{background:#fff0ea;border-color:var(--krivo)}
+  .objasnjenje p{margin:4px 0}
+  .kviz-rezultat{font:800 40px "Baloo 2",cursive;margin:8px 0}
+  .za-ponoviti-okvir{border:2px solid var(--plamen);border-radius:20px;padding:4px 18px 12px;background:#fff0ea;margin-bottom:14px}
+  .za-ponoviti{margin:4px 0;padding-left:20px}
+  .za-ponoviti li{margin-bottom:10px}
+  .tocan-odgovor{color:#1f7544}
 </style>
 </head>
 <body>
@@ -135,6 +170,8 @@
 <script src="js/provjera.js"></script>
 <script src="js/crtezi.js"></script>
 <script src="js/kartice.js"></script>
+<script src="js/kviz.js"></script>
+<script src="js/kraj.js"></script>
 <script src="js/lekcija.js"></script>
 <script src="js/pocetna.js"></script>
 <script>KEMIJA.pokreni();</script>
