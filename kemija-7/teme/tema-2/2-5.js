@@ -463,7 +463,7 @@ KEMIJA.lekcija({
         { tekst: "Smoothie sadrži 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.", objasnjenje: "To je kvantitativan opis, jer kaže koliko čega ima u smjesi." },
         { tekst: "Smoothie sadrži povrće, voće, sjemenke, biljno ulje i vodu.", tocno: true, objasnjenje: "Točno. Kvalitativan opis navodi samo sastojke koji čine smjesu, bez količina." },
         { tekst: "Smoothie sadrži 150 g banane, 100 g jagoda i 50 g špinata.", objasnjenje: "Navedene su mase, dakle količine sastojaka. To je kvantitativan opis." },
-        { tekst: "Smoothie sadrži dvostruko više voća nego povrća.", objasnjenje: "To je kvantitativan opis, jer uspoređuje količine voća i povrća; kvalitativan opis navodi samo sastojke, bez količina." }
+        { tekst: "Smoothie sadrži dvostruko više voća nego povrća.", objasnjenje: "Ovaj opis uspoređuje količine, a kvalitativan opis navodi samo sastojke, bez ikakvih količina." }
       ]
     },
     {
@@ -528,7 +528,7 @@ KEMIJA.lekcija({
     },
     {
       id: "2.5-q24", vrsta: "pojam",
-      pitanje: "Što se u formuli <i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa) označava slovom <i>V</i>?",
+      pitanje: "U formuli za volumni udio, što označava slovo <i>V</i>?",
       opcije: [
         { tekst: "masa", objasnjenje: "Masa se označava slovom <i>m</i>. Slovo <i>V</i> označava volumen." },
         { tekst: "gustoća", objasnjenje: "Gustoća nije u ovoj formuli. Slovo <i>V</i> označava volumen." },
@@ -574,7 +574,7 @@ KEMIJA.lekcija({
     { id: "2.5-k13", prednja: "Što je kvantitativan opis smjese?", straznja: "Detaljniji opis smjese u kojem je navedeno koliko čega ima u smjesi, npr. 40 % lisnatoga povrća, 50 % voća i 10 % ostalih sastojaka.<br><i>Zašto:</i> tek s količinama smjesu možemo ponoviti i usporediti s drugom." },
     { id: "2.5-k14", prednja: "Što je maseni udio sastojka?", straznja: "Maseni udio sastojka u smjesi izražava se omjerom mase tog sastojka i mase smjese. Oznaka je <i>w</i>, a iza nje se u zagradi navodi naziv ili simbol sastojka.<br><i>Zašto:</i> omjer prema cijeloj smjesi omogućuje usporedbu smjesa različite veličine." },
     { id: "2.5-k15", prednja: "Formula za <i>w</i>: što znače simboli i koja je jedinica?", straznja: "<i>w</i>(sastojak; smjesa) = <i>m</i>(sastojak) / <i>m</i>(smjesa)<br><i>w</i> je maseni udio, <i>m</i> je masa. Obje mase moraju biti u istoj jedinici (npr. g), pa se jedinica pokrati: <i>w</i> je broj bez jedinice, između 0 i 1 (0 – 100 %)." },
-    { id: "2.5-k16", prednja: "Kako se zove omjer mase sastojka i mase smjese?", straznja: "Maseni udio (oznaka <i>w</i>).<br><i>Zašto:</i> u nazivniku je masa smjese; kad bi bio volumen, to bi bio volumni udio (<i>φ</i>)." },
+    { id: "2.5-k16", prednja: "Kako se zove omjer mase sastojka i mase smjese?", straznja: "Maseni udio (oznaka <i>w</i>).<br><i>Zašto:</i> dijele se mase; kad se dijele volumeni sastojka i smjese, to je volumni udio (<i>φ</i>)." },
     { id: "2.5-k17", prednja: "Što je volumni udio sastojka?", straznja: "Volumni udio sastojka u smjesi jednak je količniku volumena sastojka i volumena smjese. Oznaka je malo grčko slovo „fi“: <i>φ</i>.<br><i>Zašto:</i> tekućine i plinove lakše je izmjeriti po volumenu nego vagati." },
     { id: "2.5-k18", prednja: "Formula za <i>φ</i>: što znače simboli i koji je raspon?", straznja: "<i>φ</i>(sastojak; smjesa) = <i>V</i>(sastojak) / <i>V</i>(smjesa)<br><i>φ</i> je volumni udio, <i>V</i> je volumen. Volumeni su u istoj jedinici (npr. mL), pa je <i>φ</i> broj bez jedinice, između 0 i 1 (0 – 100 %). Ako se volumeni zbrajaju, zbroj udjela svih sastojaka je 1 (100 %)." },
     { id: "2.5-k19", prednja: "Koliki je maseni udio svakoga sastojka u odnosu na broj 1?", straznja: "S obzirom na to da je masa svakoga sastojka manja od mase smjese, vrijednost masenoga udjela pojedinoga sastojka uvijek je manja od jedan.<br><i>Zašto:</i> dio ne može biti veći od cjeline." },

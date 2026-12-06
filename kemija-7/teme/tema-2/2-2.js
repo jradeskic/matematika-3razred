@@ -414,7 +414,7 @@ KEMIJA.lekcija({
     },
     {
       id: "2.2-q18", vrsta: "pojam",
-      pitanje: "Koje se od navedenih fizikalnih svojstava može izmjeriti mjernim instrumentom?",
+      pitanje: "Koje od navedenih fizikalnih svojstava udžbenik ubraja u ona koja mjerimo mjernim instrumentima?",
       opcije: [
         { tekst: "oblik", objasnjenje: "Oblik lako uočimo okom, ne treba nam mjerni instrument." },
         { tekst: "tvrdoća", objasnjenje: "Tvrdoću lako uočimo (npr. ogrebemo li tvar), pa je ubrajamo među lako uočljiva svojstva." },
@@ -494,9 +494,9 @@ KEMIJA.lekcija({
       id: "2.2-q26", vrsta: "pojam",
       pitanje: "Što je kemijsko svojstvo tvari?",
       opcije: [
-        { tekst: "Svojstvo tvari da se otapa u vodi ili u alkoholu pri sobnoj temperaturi i tlaku.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
-        { tekst: "Svojstvo tvari da reagira u dodiru s nekom drugom tvari, pri čemu nastaje nova tvar.", tocno: true, objasnjenje: "Točno. Primjeri su zapaljivost alkohola i hrđanje željeza." },
-        { tekst: "Svojstvo tvari da ima određenu gustoću, koju mjerimo pri određenoj temperaturi i tlaku.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
+        { tekst: "Svojstvo tvari da se otapa u vodi ili u alkoholu.", objasnjenje: "To je topljivost, fizikalno svojstvo: otopljena tvar ostaje ista tvar." },
+        { tekst: "Svojstvo tvari da reagira u dodiru s nekom drugom tvari.", tocno: true, objasnjenje: "Točno. Primjeri su zapaljivost alkohola i hrđanje željeza." },
+        { tekst: "Svojstvo tvari da ima određenu gustoću.", objasnjenje: "Gustoća je fizikalno svojstvo: mjerimo je a tvar ostaje ista." }
       ]
     },
     {
@@ -539,7 +539,7 @@ KEMIJA.lekcija({
     { id: "2.2-k17", prednja: "Što je gustoća i kako se računa?", straznja: "Gustoća tvari iskazuje se omjerom mase i volumena tijela: gustoća = masa / volumen, <i>ρ</i> = <i>m</i> / <i>V</i> (<i>ρ</i> – gustoća, <i>m</i> – masa, <i>V</i> – volumen). Osnovna jedinica je kg/m<sup>3</sup>, a u kemiji često g/cm<sup>3</sup> ili g/mL.<br><i>Zašto:</i> gustoća kaže koliko mase stane u jedinicu volumena, pa jednako veliki komadi različitih tvari imaju različitu masu." },
     { id: "2.2-k18", prednja: "Koja su fizikalna svojstva karakteristična za pojedinu tvar?", straznja: "Gustoća, talište i vrelište. Svaka čista tvar ima svoje talište i vrelište: talište vode pri 101 325 Pa je 0 °C, a vrelište 100 °C.<br><i>Zašto:</i> po njima prepoznajemo nepoznatu tvar i određujemo je li čista." },
     { id: "2.2-k19", prednja: "Što zaključujemo iz pokusa s kuhinjskom soli i šećerom?", straznja: "Sol se otapa u vodi, ali ne u alkoholu, a šećer se otapa i u vodi i u alkoholu. Čvrsta sol i čvrsti šećer ne vode struju, ali je vodena otopina soli električni vodič, a otopina šećera nije.<br><i>Zašto:</i> u otopini soli gibaju se nabijene čestice, a čestice šećera nisu nabijene." },
-    { id: "2.2-k20", prednja: "Što zaključujemo iz pokusa sa željezom, plastikom i staklom?", straznja: "Željezo je metal sive boje, magnetično je i vodi električnu struju. Plastika i staklo ne vode električnu struju i nisu magnetični.<br><i>Zašto:</i> među njima se razlikuju po fizikalnim svojstvima, pa ih po njima možemo prepoznati." },
+    { id: "2.2-k20", prednja: "Što zaključujemo iz pokusa sa željezom, plastikom i staklom?", straznja: "Željezo je metal sive boje, magnetično je i vodi električnu struju. Plastika i staklo ne vode električnu struju i nisu magnetični.<br><i>Zašto:</i> međusobno se razlikuju po fizikalnim svojstvima, pa ih po njima možemo prepoznati." },
     { id: "2.2-k21", prednja: "Što zaključujemo iz pokusa s hrđanjem željeza i plastike?", straznja: "Željezni predmet u doticaju s vodom i zrakom počinje hrđati, a plastika se stajanjem u vodi nije promijenila. Plastika je inertna i jako se sporo razgrađuje, pa se plastični otpad nagomilava u okolišu.<br><i>Zašto:</i> željezo reagira s kisikom i vodom (hrđa), a plastika gotovo ni s čim." },
     { id: "2.2-k22", prednja: "Što je zapaljivost? Je li fizikalno ili kemijsko svojstvo?", straznja: "Zapaljivost je kemijsko svojstvo (npr. alkohola). Zato u laboratoriju koristimo grijalice s alkoholom.<br><i>Zašto:</i> pri gorenju alkohol reagira s kisikom i nastaju nove tvari." },
     { id: "2.2-k23", prednja: "Kako se zovu tvari koje lako i brzo reagiraju, a kako one koje ne reagiraju ili reagiraju vrlo teško?", straznja: "Tvari koje lako i brzo reagiraju u dodiru s drugom tvari su reaktivne tvari. Tvari koje ne reagiraju ili reagiraju vrlo teško su inertne tvari (npr. plastika).<br><i>Zašto:</i> reaktivne tvari se brzo mijenjaju, a inertne ostaju iste." }

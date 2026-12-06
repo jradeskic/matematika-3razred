@@ -453,7 +453,7 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "Čiste tvari u smjesi zadržavaju svoja svojstva.", tocno: true, objasnjenje: "Točno. Zato se sastojci smjese mogu razdvojiti fizikalnim postupcima, npr. željezo magnetom." },
         { tekst: "Čiste tvari u smjesi gube svoja svojstva i dobivaju nova.", objasnjenje: "Nova svojstva dobivaju se kemijskom reakcijom, u spoju. U smjesi sastojci ostaju ono što jesu." },
-        { tekst: "Čiste tvari u smjesi zadržavaju samo neka svoja svojstva.", objasnjenje: "Sastojci smjese zadržavaju svoja svojstva, jer među njima nema kemijske reakcije." }
+        { tekst: "Čiste tvari u smjesi međusobno reagiraju i postaju jedna nova tvar.", objasnjenje: "Tada bi nastao kemijski spoj. Sastojci smjese ne reagiraju i zadržavaju svoja svojstva." }
       ]
     },
     {

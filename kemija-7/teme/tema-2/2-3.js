@@ -541,7 +541,7 @@ KEMIJA.lekcija({
         { tekst: "kemijski spoj željezov(II) sulfid", tocno: true, objasnjenje: "Točno. Željezo i sumpor reagiraju i nastaje nova tvar, siva i nemagnetična." },
         { tekst: "smjesa željeza i sumpora, u kojoj je željezo i dalje magnetično", objasnjenje: "Smjesa nastaje već miješanjem. Užarena žica pokreće reakciju: željezo i sumpor povezuju se u novu tvar koja nije magnetična." },
         { tekst: "elementarna tvar željezov(II) sulfid", objasnjenje: "Željezov(II) sulfid je građen od atoma dviju vrsta, željeza i sumpora, pa je kemijski spoj, a ne elementarna tvar." },
-        { tekst: "smjesa željezova(II) sulfida i sumpora", objasnjenje: "Reakcijom sumpora i željeza nastaje samo jedna nova tvar, željezov(II) sulfid. Sumpor i željezo se pritom povežu, a ne ostanu zajedno kao smjesa." }
+        { tekst: "smjesa željezova(II) sulfida i sumpora", objasnjenje: "Reakcijom nastaje jedna nova tvar, željezov(II) sulfid; sumpor se ne zadržava kao zaseban sastojak." }
       ]
     },
     {
@@ -576,7 +576,7 @@ KEMIJA.lekcija({
     { id: "2.3-k17", prednja: "Kako se zove postupak kojim se voda istosmjernom električnom strujom razlaže na vodik i kisik?", straznja: "Elektroliza – kemijski postupak.<br><i>Zašto:</i> struja kida veze među atomima u čestici vode, a filtar ili isparavanje to ne mogu." },
     { id: "2.3-k18", prednja: "Što zaključujemo iz pokusa sa željezom i sumporom?", straznja: "Pomiješani željezo i sumpor čine smjesu u kojoj sastojci zadržavaju svoja svojstva. Kad u smjesu stavimo užarenu željeznu žicu, nastaje kemijski spoj željezov(II) sulfid: siv je i nije magnetičan.<br><i>Zašto:</i> atomi željeza i sumpora povezali su se u novu tvar." },
     { id: "2.3-k19", prednja: "Koje su dvije iznimke u agregacijskom stanju elementarnih tvari?", straznja: "Živa je jedini metal koji je tekući, a brom jedini nemetal koji je tekući. Ostali metali su čvrsti, a ostali nemetali čvrsti ili plinoviti.<br><i>Zašto:</i> stanje samo ne odlučuje je li tvar metal ili nemetal." },
-    { id: "2.3-k20", prednja: "Koji je nemetal iznimka jer vodi struju i toplinu?", straznja: "Ugljik u obliku grafita.<br><i>Zašto:</i> grafit je iznimka među nemetalima jer, za razliku od ostalih, provodi toplinu i struju, slično kao metali." },
+    { id: "2.3-k20", prednja: "Koji je nemetal iznimka jer vodi struju i toplinu?", straznja: "Ugljik u obliku grafita.<br><i>Zašto:</i> grafit je nemetal, a ipak vodi struju – zato iz vodljivosti ne smijemo zaključiti da je tvar metal." },
     { id: "2.3-k21", prednja: "Koje su vrste tvari na čestičnim crtežima A–F (crteži na str. 36)?", straznja: "Elementarna tvar, kemijski spoj, smjesa elementarnih tvari, smjesa kemijskih spojeva te smjesa elementarne tvari i kemijskoga spoja.<br><i>Zašto:</i> različite čestice znače smjesu, a u čistoj tvari su sve čestice jednake." },
     { id: "2.3-k22", prednja: "Kako se zovu spojevi koji sadrže ugljik i koja je njihova iznimka?", straznja: "Organski spojevi, npr. glukoza, alkohol etanol, octena kiselina. Iznimka je ugljikov dioksid: ima ugljik, a ubraja se u anorganske spojeve.<br><i>Zašto:</i> anorganski su spojevi npr. modra galica, natrijev klorid i voda." }
   ]

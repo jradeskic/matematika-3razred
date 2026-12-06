@@ -448,10 +448,10 @@ KEMIJA.lekcija({
       id: "2.1-q17", vrsta: "pojam",
       pitanje: "Što nam pokazuje pokus 1. (Je li zrak tvar?)",
       opcije: [
-        { tekst: "Zrak je tvar jer napuhuje loptu i čini je težom.", tocno: true, objasnjenje: "Točno. Zrak ne vidimo, ali on zauzima prostor (napuhuje loptu) i ima masu (napumpana lopta je teža), a to je ono što tvar čini tvari." },
+        { tekst: "Zrak je tvar jer zauzima prostor i ima masu.", tocno: true, objasnjenje: "Točno. Zrak ne vidimo, ali on zauzima prostor (napuhuje loptu) i ima masu (napumpana lopta je teža od ispuhane), a to je ono što tvar čini tvari." },
         { tekst: "Zrak nije tvar jer ga ne možemo vidjeti ni dodirnuti.", objasnjenje: "Vidljivost nije mjerilo: zrak ne vidimo, a ipak je tvar. Tvar je ono što zauzima prostor i ima masu." },
         { tekst: "Zrak je tvar jer nas okružuje i neophodan nam je za život.", objasnjenje: "Zrak nas doista okružuje i neophodan je za život, ali to nije razlog zašto je tvar. Razlog je što zauzima prostor i ima masu." },
-        { tekst: "Zrak nije tvar jer se stalno kreće i nema stalan oblik.", objasnjenje: "Nestalan oblik nije mjerilo: ni voda nema stalan oblik, a tvar je. Zrak je tvar jer zauzima prostor (napuhuje loptu) i ima masu." }
+        { tekst: "Zrak je tvar jer zauzima prostor, iako nema masu.", objasnjenje: "Zrak ima masu – napumpana lopta teža je od ispuhane." }
       ]
     },
     {
@@ -521,7 +521,7 @@ KEMIJA.lekcija({
         { tekst: "tlak 100 000 Pa i temperatura 273,15 K (0 °C)", tocno: true, objasnjenje: "Točno. Standardni tlak je 100 000 Pa, a 273,15 K isto je što i 0 °C." },
         { tekst: "tlak 101 325 Pa i temperatura 373,15 K (100 °C)", objasnjenje: "373,15 K je 100 °C, što je vrelište vode, a ne standardna temperatura; ni tlak nije točan. Standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." },
         { tekst: "tlak 1 000 Pa i temperatura 293,15 K (20 °C)", objasnjenje: "Ni tlak ni temperatura nisu kao u udžbeniku: standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." },
-        { tekst: "tlak 10 000 Pa i temperatura 298,15 K (25 °C)", objasnjenje: "298,15 K je 25 °C, a to nije standardna temperatura; ni tlak nije točan. Standardni uvjeti su 100 000 Pa i 273,15 K (0 °C)." }
+        { tekst: "tlak 10 000 Pa i temperatura 298,15 K (25 °C)", objasnjenje: "Prema udžbeniku standardni uvjeti su 100 000 Pa i 273,15 K (0 °C), a ne 25 °C; ni tlak nije točan." }
       ]
     },
     {
@@ -587,7 +587,7 @@ KEMIJA.lekcija({
     { id: "2.1-k18", prednja: "Koje organske tvari izgrađuju živa bića?", straznja: "Masti i ulja, bjelančevine te ugljikohidrati organske su tvari koje izgrađuju živa bića i sudjeluju u različitim procesima u živim bićima.<br><i>Zašto:</i> zato ih unosimo hranom (ulje, meso, jaja, kruh)." },
     { id: "2.1-k19", prednja: "Što su agregacijska stanja?", straznja: "Različite tvari pri sobnoj temperaturi mogu postojati u tri osnovna agregacijska stanja: čvrstom (krutom), tekućem i plinovitom. Agregacijsko stanje neke tvari ovisi o vrsti tvari, temperaturi i tlaku.<br><i>Zašto:</i> stanja se razlikuju po tome kako su čestice raspoređene i kako se gibaju." },
     { id: "2.1-k20", prednja: "Što je čestični crtež?", straznja: "To je model koji prikazuje broj, vrstu, odnos veličina i međusobno djelovanje čestica.<br><i>Zašto:</i> čestice ne vidimo, pa pomoću crteža uočavamo razliku u građi čvrste, tekuće i plinovite tvari." },
-    { id: "2.1-k21", prednja: "Što je isparavanje, a što hlapljenje?", straznja: "Isparavanje je prijelaz tekuće tvari u plinovitu vrenjem, a hlapljenje je prijelaz tekuće tvari u plinovitu na temperaturi nižoj od vrelišta.<br><i>Zašto:</i> mokro se rublje suši hlapljenjem jer najbrže čestice s površine odlaze u zrak i ispod 100 °C." },
+    { id: "2.1-k21", prednja: "Što je isparavanje, a što hlapljenje?", straznja: "Isparavanje je prijelaz tekuće tvari u plinovitu vrenjem, a hlapljenje je prijelaz tekuće tvari u plinovitu na temperaturi nižoj od vrelišta.<br><i>Zašto:</i> mokro se rublje suši hlapljenjem: i ispod 100 °C najbrže čestice vode s površine odlaze u zrak." },
     { id: "2.1-k22", prednja: "Što je kristalizacija?", straznja: "Kristalizacija je prijelaz tekuće ili plinovite tvari u čvrstu.<br><i>Zašto:</i> čestice se hlađenjem uspore i slože u čvrst, pravilan raspored." },
     { id: "2.1-k23", prednja: "Što je sublimacija?", straznja: "Sublimacija je prijelaz čvrste tvari u plinovitu.<br><i>Zašto:</i> čestice s površine leda otrgnu se i odu ravno u zrak, pa se led u zamrzivaču smanjuje, a ne rastali." },
     { id: "2.1-k24", prednja: "Što zaključujemo iz pokusa 2. (led – tekuća voda – vodena para)?", straznja: "Taljenje se odvija na 0 °C, a isparavanje na 100 °C, pri atmosferskom tlaku. Dok se sav led ne rastali, temperatura se ne mijenja.<br><i>Zašto:</i> dovedena toplina troši se na svladavanje privlačenja među česticama, a ne na brže gibanje." }

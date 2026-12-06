@@ -448,7 +448,7 @@ KEMIJA.lekcija({
         { tekst: "kemijski proces u kojem čestice šećera i vode stvaraju novu tvar", objasnjenje: "Otapanje je fizikalan proces: ne nastaje nova tvar. Čestice šećera i vode samo se pomiješaju, a kad voda ishlapi, šećer ostaje isti." },
         { tekst: "fizikalan proces miješanja čestica dviju ili više različitih tvari na razini čestica", tocno: true, objasnjenje: "Točno. Kristal se usitni do pojedinačnih čestica koje se pomiješaju s česticama otapala, a nastala homogena smjesa je otopina." },
         { tekst: "fizikalan proces prijelaza čvrste tvari u tekuću pri zagrijavanju", objasnjenje: "To je taljenje. Pri taljenju sudjeluje samo jedna tvar, a pri otapanju se miješaju čestice dviju različitih tvari." },
-        { tekst: "fizikalan proces odjeljivanja tekućine od čvrste tvari isparavanjem", objasnjenje: "To je destilacija, a ne otapanje: ona razdvaja otopinu, a otapanje tvari miješa." }
+        { tekst: "fizikalan proces odjeljivanja tekućine od čvrste tvari isparavanjem", objasnjenje: "To opisuje razdvajanje otopine (isparavanje ili destilaciju), a ne otapanje." }
       ]
     },
     {
@@ -477,7 +477,7 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "otopina joda u vodi koja se koristi kao dezinfekcijsko sredstvo", objasnjenje: "Jod se u vodi otapa jako slabo. Bolje je topljiv u alkoholu, zato je jodna tinktura otopina u alkoholu." },
         { tekst: "heterogena smjesa kristala joda i alkohola koja se protrese prije uporabe", objasnjenje: "Jod se u alkoholu otopi, pa nastaje homogena smjesa – otopina, a ne heterogena smjesa s kristalima." },
-        { tekst: "smeđa otopina u kojoj je jod otapalo, a alkohol otopljena tvar", objasnjenje: "Alkohola ima najviše pa je on otapalo, a jod je otopljena tvar. Tvari u otopini ne smiju se zamijeniti." },
+        { tekst: "smeđa otopina u kojoj je jod otapalo, a alkohol otopljena tvar", objasnjenje: "Alkohola ima najviše pa je on otapalo, a jod je otopljena tvar." },
         { tekst: "smeđa otopina joda u alkoholu koja se koristi kao dezinfekcijsko sredstvo", tocno: true, objasnjenje: "Točno. Jod je bolje topljiv u alkoholu, a nastala smeđa otopina koristi se u medicini kao dezinfekcijsko sredstvo." }
       ]
     },
@@ -605,7 +605,7 @@ KEMIJA.lekcija({
     { id: "2.6-k20", prednja: "Kolike su topljivosti nekih tvari u 100 g vode na 50 °C?", straznja: "Kalijev nitrat 80 g, natrijev klorid 39 g, bezvodni bakrov(II) sulfat 34 g, kalijev sulfat 15 g, litijev sulfat 24,8 g.<br><i>Zašto:</i> svaka tvar ima svoju topljivost, jer se njezine čestice drukčije slažu s česticama vode." },
     { id: "2.6-k21", prednja: "Što je topljivost kao maseni udio?", straznja: "Topljivost se iskazuje i masenim udjelom otopljene tvari u zasićenoj otopini na određenoj temperaturi, 100 · w<sub>sat</sub>.<br><i>Zašto:</i> u nazivniku je masa cijele otopine (m<sub>1</sub> + m<sub>2</sub>), a ne samo otapala." },
     { id: "2.6-k22", prednja: "Kako temperatura utječe na kisik otopljen u plitkim vodama ljeti?", straznja: "Topljivost plinova u vodi manja je na povišenoj temperaturi, što otežava disanje živih bića u takvoj vodi.<br><i>Zašto:</i> na višoj temperaturi čestice plina lakše izlaze iz vode u zrak." },
-    { id: "2.6-k23", prednja: "Što je prezasićena otopina?", straznja: "Otopina koja sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi.<br><i>Zašto:</i> nastaje postupnim hlađenjem vruće zasićene otopine, a pri naglom hlađenju višak se izdvoji kao talog ili kristali." },
+    { id: "2.6-k23", prednja: "Što je prezasićena otopina?", straznja: "Otopina koja sadrži više otopljene tvari od topljivosti te tvari na zadanoj temperaturi.<br><i>Zašto:</i> pri postupnom hlađenju višak otopljene tvari ostaje otopljen, ali je otopina nestabilna i na poticaj ga izbaci kao kristale." },
     { id: "2.6-k24", prednja: "Što je zasićena otopina?", straznja: "Otopina koja sadrži točno onoliku masu otopljene tvari koliko iznosi topljivost te tvari na zadanoj temperaturi; dodana tvar ostaje na dnu kao talog.<br><i>Zašto:</i> otapalo na toj temperaturi ne može zadržati više čestica te tvari." }
   ]
 });
