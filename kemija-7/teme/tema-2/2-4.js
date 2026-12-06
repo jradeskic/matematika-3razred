@@ -442,9 +442,9 @@ KEMIJA.lekcija({
       id: "2.4-q16", vrsta: "pojam",
       pitanje: "Koja rečenica točno opisuje smjesu tvari?",
       opcije: [
-        { tekst: "Sastoji se od dviju ili više čistih tvari koje međusobno kemijski reagiraju i tako stvaraju jednu novu tvar.", objasnjenje: "To je opis nastanka kemijskog spoja. Sastojci smjese međusobno kemijski ne reagiraju." },
+        { tekst: "Sastoji se od dviju ili više čistih tvari koje međusobno kemijski reagiraju, a njihove su čestice pritom povezane u nove, jednake čestice.", objasnjenje: "To je opis nastanka kemijskog spoja. Sastojci smjese međusobno kemijski ne reagiraju." },
         { tekst: "Sastoji se od dviju ili više čistih tvari koje međusobno kemijski ne reagiraju, a njihove su čestice pomiješane u istom prostoru.", tocno: true, objasnjenje: "Točno, doslovno kao u udžbeniku. Čestice sastojaka samo su pomiješane, a ne povezane u nove čestice." },
-        { tekst: "Sastoji se od samo jedne vrste čestica koje su pomiješane u istom prostoru i imaju stalan sastav.", objasnjenje: "Jedna vrsta čestica znači čistu tvar. Smjesa ima najmanje dvije čiste tvari, dakle barem dvije vrste čestica." }
+        { tekst: "Sastoji se od samo jedne čiste tvari čije su čestice pomiješane s česticama zraka.", objasnjenje: "Smjesa ima najmanje dvije čiste tvari kao sastojke, a zrak nije dio svake smjese." }
       ]
     },
     {
@@ -470,17 +470,17 @@ KEMIJA.lekcija({
       id: "2.4-q19", vrsta: "pojam",
       pitanje: "Dovrši definiciju: U heterogenoj smjesi pojedini se sastojci …",
       opcije: [
-        { tekst: "mogu razlikovati mikroskopom, ali ih ne razlikujemo okom ni povećalom.", objasnjenje: "Sastojke heterogene smjese možemo razlikovati okom, povećalom ili mikroskopom. Mikroskop je samo jedna od mogućnosti." },
+        { tekst: "mogu razlikovati samo mikroskopom, nikada okom ni povećalom.", objasnjenje: "Sastojke heterogene smjese možemo razlikovati okom, povećalom ili mikroskopom. Mikroskop nije jedina mogućnost, npr. u granitu zrnca vidimo okom." },
         { tekst: "ne mogu razlikovati okom, povećalom ni mikroskopom, jer su izmiješani na razini čestica.", objasnjenje: "To je definicija homogene smjese, ne heterogene." },
-        { tekst: "mogu razlikovati okom, povećalom ili mikroskopom.", tocno: true, objasnjenje: "Točno, doslovno kao u udžbeniku. Uočavaju se razlike u boji, veličini i obliku čestica, prozirnosti i sjaju." }
+        { tekst: "mogu razlikovati okom, povećalom ili mikroskopom.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Uočavaju se razlike u boji, veličini i obliku čestica, prozirnosti i sjaju." }
       ]
     },
     {
       id: "2.4-q20", vrsta: "pojam",
       pitanje: "Što vrijedi za dijelove heterogene smjese?",
       opcije: [
-        { tekst: "Imaju isti sastav, ali zbog različitih čestica imaju različita svojstva.", objasnjenje: "Ako je sastav isti, isto su i svojstva. Dijelovi heterogene smjese imaju različit sastav." },
-        { tekst: "Imaju različit sastav, ali zbog miješanja na razini čestica imaju ista svojstva.", objasnjenje: "Miješanje na razini čestica obilježje je homogenih smjesa. Različit sastav u heterogenoj smjesi znači i različita svojstva." },
+        { tekst: "Imaju isti sastav i zbog toga u svim dijelovima imaju ista svojstva.", objasnjenje: "To vrijedi za homogenu smjesu. Dijelovi heterogene smjese imaju različit sastav, pa i različita svojstva." },
+        { tekst: "Imaju različit sastav, ali se ta razlika može uočiti samo mikroskopom.", objasnjenje: "Sastojke heterogene smjese razlikujemo okom, povećalom ili mikroskopom, a ne samo mikroskopom." },
         { tekst: "Imaju različit sastav i zbog toga u tim dijelovima imaju različita svojstva.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Npr. jedna žlica Vegete može imati više soli, a druga više povrća." }
       ]
     },
@@ -488,7 +488,7 @@ KEMIJA.lekcija({
       id: "2.4-q21", vrsta: "pojam",
       pitanje: "Dovrši definiciju: U homogenim smjesama pojedine sastojke …",
       opcije: [
-        { tekst: "ne možemo razlikovati okom, povećalom ni mikroskopom.", tocno: true, objasnjenje: "Točno, doslovno kao u udžbeniku. Sastojci su izmiješani na razini čestica." },
+        { tekst: "ne možemo razlikovati okom, povećalom ni mikroskopom.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Sastojci su izmiješani na razini čestica." },
         { tekst: "ne možemo razlikovati okom ni povećalom, ali ih vidimo mikroskopom.", objasnjenje: "Ako se sastojci vide mikroskopom, smjesa je heterogena (npr. magla i dim). U homogenoj ih ne razlikujemo ni mikroskopom." },
         { tekst: "ne možemo razlikovati okom, ali ih povećalom razlikujemo.", objasnjenje: "Ako se sastojci vide povećalom, smjesa je heterogena. U homogenoj ih ne vidimo ni povećalom." },
         { tekst: "razlikujemo po boji, veličini i obliku čestica.", objasnjenje: "Razlike u boji, veličini i obliku čestica uočavaju se u heterogenoj smjesi." }
@@ -498,10 +498,9 @@ KEMIJA.lekcija({
       id: "2.4-q22", vrsta: "pojam",
       pitanje: "Što vrijedi za sastav homogene smjese?",
       opcije: [
-        { tekst: "Sastav je u svim dijelovima isti, ali pojedini dijelovi imaju različita svojstva.", objasnjenje: "Isti sastav znači i ista svojstva. Zato je npr. zaslađeni čaj jednako sladak na vrhu i na dnu." },
-        { tekst: "Sastav se razlikuje po dijelovima, ali svaki dio ima ista svojstva.", objasnjenje: "Različit sastav po dijelovima obilježje je heterogene smjese. U homogenoj je sastav posvuda isti." },
-        { tekst: "Sastav je u svim dijelovima isti i svaki dio takve smjese ima ista svojstva.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Sastav pritom ipak nije stalan kao u čiste tvari: otopina može biti slađa ili manje slatka." },
-        { tekst: "Sastav je stalan kao u čiste tvari, pa ne ovisi o omjeru sastojaka.", objasnjenje: "Sastav homogene smjese može se mijenjati, npr. više ili manje šećera u vodi. Stalan sastav ima čista tvar." }
+        { tekst: "Sastav je različit po dijelovima i zato dijelovi imaju različita svojstva.", objasnjenje: "To vrijedi za heterogenu smjesu. U homogenoj je sastav posvuda isti, pa su isti i dijelovi." },
+        { tekst: "Sastav je stalan i točno određen, kao u čiste tvari.", objasnjenje: "Stalan sastav ima čista tvar. Sastav homogene smjese može se mijenjati, npr. više ili manje šećera u vodi." },
+        { tekst: "Sastav je u svim dijelovima isti i svaki dio takve smjese ima ista svojstva.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Sastav pritom ipak nije stalan kao u čiste tvari: otopina može biti slađa ili manje slatka." }
       ]
     },
     {
@@ -510,7 +509,7 @@ KEMIJA.lekcija({
       opcije: [
         { tekst: "Homogena smjesa je čista tvar, jer joj se sastojci ne vide.", objasnjenje: "Bistro ne znači čisto. Homogena smjesa ima više vrsta čestica, a čista tvar samo jednu." },
         { tekst: "Dim je homogena smjesa, jer izgleda jednolično.", objasnjenje: "Dim je heterogena smjesa: zrnca čađe i pepela mogu se razlikovati mikroskopom." },
-        { tekst: "Ocat, zrak i morska voda homogene su smjese, a ne čiste tvari.", tocno: true, objasnjenje: "Točno. Izgledaju jednolično, ali sadrže više vrsta čestica izmiješanih na razini čestica." },
+        { tekst: "Ocat, zrak i morska voda homogene su smjese, jer su im sastojci izmiješani na razini čestica.", tocno: true, objasnjenje: "Točno. Izgledaju jednolično, ali sadrže više vrsta čestica pa nisu čiste tvari." },
         { tekst: "Granit je homogena smjesa, jer je čvrst i tvrd.", objasnjenje: "Granit je heterogena smjesa: okom vidimo zrnca sive, bijele i crne boje." }
       ]
     },
@@ -518,9 +517,9 @@ KEMIJA.lekcija({
       id: "2.4-q24", vrsta: "pojam",
       pitanje: "Heterogenu smjesu možemo pripremiti miješanjem tekućine i čvrste tvari koja se u toj tekućini …",
       opcije: [
-        { tekst: "otapa i s njom kemijski ne reagira (npr. šećer u vodi).", objasnjenje: "Ako se tvar otapa, nastaje homogena smjesa, otopina." },
-        { tekst: "ne otapa i s njom kemijski ne reagira (npr. pijesak u vodi).", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Pijesak se ne otapa, pa ga razlikujemo u vodi." },
-        { tekst: "ne otapa i s njom kemijski reagira (npr. natrij u vodi).", objasnjenje: "Ako tvari kemijski reagiraju, nastaju nove tvari, pa to nije smjesa. Sastojci smjese međusobno ne reagiraju." }
+        { tekst: "otapa i s njom kemijski ne reagira.", objasnjenje: "Ako se tvar otapa, nastaje homogena smjesa, otopina (npr. šećer u vodi)." },
+        { tekst: "ne otapa i s njom kemijski ne reagira.", tocno: true, objasnjenje: "Točno, kao u udžbeniku. Npr. pijesak se u vodi ne otapa, pa ga razlikujemo u njoj." },
+        { tekst: "ne otapa i s njom kemijski reagira.", objasnjenje: "Ako tvari kemijski reagiraju, nastaju nove tvari, pa to nije smjesa. Sastojci smjese međusobno ne reagiraju." }
       ]
     },
     {
@@ -534,12 +533,12 @@ KEMIJA.lekcija({
     },
     {
       id: "2.4-q26", vrsta: "pojam",
-      pitanje: "Koji je par postupka i svojstva na kojem se temelji točan?",
+      pitanje: "Na kojem se svojstvu temelji filtriranje?",
       opcije: [
-        { tekst: "odvajanje magnetom – razlika u veličini čestica", objasnjenje: "Magnet odvaja magnetične od nemagnetičnih tvari, a veličina čestica nije važna." },
-        { tekst: "sublimiranje – razlika vrelišta tvari", objasnjenje: "Sublimiranje se temelji na svojstvu nekih tvari da prelaze izravno iz čvrstog u plinovito stanje." },
-        { tekst: "filtriranje – razlika u veličini čestica", tocno: true, objasnjenje: "Točno. Veće čestice ostaju na filtru, a manje prolaze kroz njegove pore." },
-        { tekst: "filtriranje – svojstvo magnetičnosti tvari", objasnjenje: "Magnetičnost je svojstvo na kojem se temelji odvajanje magnetom." }
+        { tekst: "na razlici u veličini čestica", tocno: true, objasnjenje: "Točno. Veće čestice ostaju na filtru, a manje prolaze kroz njegove pore." },
+        { tekst: "na svojstvu magnetičnosti tvari", objasnjenje: "To je svojstvo na kojem se temelji odvajanje magnetom." },
+        { tekst: "na razlici vrelišta tvari", objasnjenje: "Razlika vrelišta koristi se pri isparavanju i destilaciji." },
+        { tekst: "na razlici u gustoći tvari", objasnjenje: "Gustoća je važna pri sedimentiranju i dekantiranju, a ne pri filtriranju." }
       ]
     },
     {
@@ -592,8 +591,8 @@ KEMIJA.lekcija({
     { id: "2.4-k16", prednja: "Što je heterogena smjesa?", straznja: "U <b>heterogenoj smjesi</b> pojedini se sastojci mogu razlikovati okom, povećalom ili mikroskopom. Heterogene smjese u svojim pojedinim dijelovima imaju različit sastav i zbog toga u tim dijelovima imaju različita svojstva.<br><i>Zašto:</i> sastojci su u nakupinama (zrnca, kapljice), pa nisu svugdje jednako raspoređeni." },
     { id: "2.4-k17", prednja: "Što su homogene smjese?", straznja: "U <b>homogenim smjesama</b> pojedine sastojke ne možemo razlikovati okom, povećalom ili mikroskopom. Sastav homogene smjese u svim je dijelovima isti i svaki dio takve smjese ima ista svojstva.<br><i>Zašto:</i> čestice sastojaka izmiješane su jedna po jedna, pa nema nakupina koje bismo vidjeli." },
     { id: "2.4-k18", prednja: "Kako možemo pripremiti heterogenu smjesu?", straznja: "Miješanjem:<br>• dviju ili više tekućina koje se međusobno ne otapaju i kemijski ne reagiraju (ulje i voda)<br>• tekućine i čvrste tvari koja se u njoj ne otapa i s njom kemijski ne reagira (pijesak u vodi)<br>• dviju ili više čvrstih tvari koje kemijski ne reagiraju i imaju čestice različitih svojstava (kuhinjska sol i pijesak).<br><i>Zašto:</i> kad se tvari ne otapaju, ostaju u nakupinama koje razlikujemo." },
-    { id: "2.4-k19", prednja: "Što u udžbeniku piše o broju sastojaka i svojstvima smjese?", straznja: "Broj i vrsta sastojaka u smjesi nisu određeni, a svojstva smjese ovise o svojstvima sastojaka i odnosa njihovih masa.<br><i>Zašto:</i> u vodu možemo staviti više ili manje šećera, a svaki omjer daje drukčiju slatkoću." },
-    { id: "2.4-k20", prednja: "Što zaključujemo iz pokusa sa smjesom kuhinjske soli i joda?", straznja: "U pokusu smo sublimacijom, tj. prevođenjem joda iz čvrstoga u plinovito agregacijsko stanje, izdvojili jod iz heterogene smjese s kuhinjskom soli.<br><i>Zašto:</i> jod sublimira, a sol se tali tek na 801 °C, pa ostaje u posudi." },
+    { id: "2.4-k19", prednja: "Što određuje broj, vrstu i svojstva sastojaka smjese?", straznja: "Broj i vrsta sastojaka u smjesi nisu određeni, a svojstva smjese ovise o svojstvima sastojaka i odnosa njihovih masa.<br><i>Zašto:</i> u vodu možemo staviti više ili manje šećera, a svaki omjer daje drukčiju slatkoću." },
+    { id: "2.4-k20", prednja: "Što zaključujemo iz pokusa sa smjesom kuhinjske soli i joda?", straznja: "U pokusu smo sublimacijom, tj. prevođenjem joda iz čvrstoga u plinovito agregacijsko stanje, izdvojili jod iz heterogene smjese s kuhinjskom soli.<br><i>Zašto:</i> jod sublimira već pri blagom zagrijavanju, a sol ne sublimira, pa ostaje u posudi." },
     { id: "2.4-k21", prednja: "Kako se zove prijelaz tvari izravno iz čvrstog u plinovito stanje?", straznja: "<b>Sublimiranje</b> (sublimacija). Tako se jod izdvaja iz smjese s kuhinjskom soli.<br><i>Zašto:</i> to je svojstvo samo nekih tvari, pa se njime može odvojiti baš ta tvar." },
     { id: "2.4-k22", prednja: "Na kojim se svojstvima temelji razdvajanje heterogenih smjesa filtriranjem, magnetom i sublimiranjem?", straznja: "• pri filtraciji razlika u veličini čestica<br>• pri odvajanju magnetom svojstvo magnetičnosti tvari<br>• pri sublimaciji svojstvo nekih tvari da mogu prijeći izravno iz čvrstog u plinovito stanje<br><i>Zašto:</i> postupak uvijek biramo prema svojstvu po kojem se sastojci razlikuju." },
     { id: "2.4-k23", prednja: "Na čemu se temelje isparavanje i destilacija pri razdvajanju homogenih smjesa?", straznja: "Pri isparavanju i destilaciji za odvajanje sastojaka iz homogene smjese koristi se razlika njihovih vrelišta.<br><i>Zašto:</i> sastojak nižeg vrelišta prvi prelazi u paru, a ostali ostaju u posudi." },
