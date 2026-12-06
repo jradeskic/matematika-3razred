@@ -33,7 +33,7 @@ KEMIJA.lekcija({
         "Nema – u oba je smoothieja voće polovica mase.",
         "Ne može se znati bez kušanja."
       ],
-      zasto: "Jan uspoređuje samo mase voća, a njegov je i lonac pet puta veći. Da bi se smjese različite veličine mogle usporediti, pitamo koliki je <b>dio cijele smjese</b> neki sastojak: masu sastojka podijelimo masom <b>cijele smjese</b>. Kod Mie: 200 g / 400 g = 0,5. Kod Jana: 1 kg / 2 kg = 0,5. U oba je smoothieja voće točno polovica mase – jednako su „voćni“. Taj se broj zove <b>maseni udio</b> (<i>w</i>), a pomnožen sa 100 % daje postotak: 0,5 · 100 % = 50 %.",
+      zasto: "Jan uspoređuje samo mase voća, a njegov je i lonac pet puta veći. Da bi se smjese različite veličine mogle usporediti, pitamo koliki je <b>dio cijele smjese</b> neki sastojak: masu sastojka podijelimo masom <b>cijele smjese</b>. Kod Mie je 200 g / 400 g = 0,5, a kod Jana 1 kg / 2 kg = 0,5. U oba je smoothieja voće točno polovica mase – jednako su „voćni“. Taj se broj zove <b>maseni udio</b> (<i>w</i>), a pomnožen sa 100 % daje postotak: 0,5 · 100 % = 50 %.",
       alat: { ime: "racunanje" },
       ime: [
         { pojam: "maseni udio sastojka", definicija: "<b>Maseni udio sastojka</b> u smjesi izražava se omjerom mase tog sastojka i mase smjese. Oznaka za maseni udio je <i>w</i>, a iza te oznake u zagradi se navodi naziv ili simbol sastojka." },
@@ -76,7 +76,7 @@ KEMIJA.lekcija({
         "Dijelio je miligrame gramima – jedinice nisu iste.",
         "Na vrećici je greška."
       ],
-      zasto: "Marko je dijelio miligrame gramima, kao da dijeli centimetre metrima. Prije dijeljenja obje mase moraju biti u <b>istoj jedinici</b>. Budući da je 1 g = 1000 mg, 3,3 mg je tisuću puta manje od 3,3 g, tj. 0,0033 g. Tek tada: <i>w</i>(vitamin B<sub>1</sub>) = 0,0033 g / 2,2 g = 0,0015 = 0,15 %. Vitamina je u vrećici sasvim malo, a ostatak praška čine druge tvari. Kad su jedinice iste, one se pokrate, pa je maseni udio broj bez jedinice.",
+      zasto: "Marko je dijelio miligrame gramima, kao da dijeli centimetre metrima. Prije dijeljenja obje mase moraju biti u <b>istoj jedinici</b>. Budući da je 1 g = 1000 mg, 3,3 mg je tisuću puta manje od 3,3 g, tj. 0,0033 g. Tek tada: <i>w</i>(vitamin B<sub>1</sub>) = 0,0033 g / 2,2 g = 0,0015 = 0,15 %. Kad su jedinice iste, one se pokrate, pa je maseni udio broj bez jedinice.",
       ime: [
         { pojam: "riješeni primjer: vitamin B<sub>1</sub> (str. 43)", definicija: "Zadana masa vitamina B<sub>1</sub> je 3,3 mg, a ta je masa iskazana u gramima 0,0033 g.<br><i>w</i>(vitamin B<sub>1</sub>) = <i>m</i>(vitamin B<sub>1</sub>) / <i>m</i>(ambalažna vrećica)<br><i>w</i>(vitamin B<sub>1</sub>) = 0,0033 g / 2,2 g = 0,0015 = 0,15 %" }
       ],
