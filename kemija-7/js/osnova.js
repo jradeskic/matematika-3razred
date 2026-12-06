@@ -59,11 +59,16 @@
   function razrijesi(hash) {
     const dijelovi = String(hash || "").replace(/^#/, "").split("/");
     if (dijelovi[0] === "ponovi" && dijelovi.length === 1) return { pogled: "ponovi" };
-    if (dijelovi[0] === "lekcija" && dijelovi.length >= 2 && dijelovi.length <= 3) {
+    if (dijelovi[0] === "lekcija" && dijelovi.length >= 2 && dijelovi.length <= 4) {
       const l = KEMIJA.nadjiLekciju(dijelovi[1]);
-      const nastavak = dijelovi[2];
-      if (l && (nastavak === undefined || ["kraj", "kviz", "kartice"].includes(nastavak))) {
+      const nastavak = dijelovi[2], vrsta = dijelovi[3];
+      if (l && dijelovi.length <= 3 && (nastavak === undefined || ["kraj", "kartice"].includes(nastavak))) {
         return { pogled: nastavak || "lekcija", lekcija: l };
+      }
+      // kviz postoji samo s vrstom (pojmovi / zasto); #lekcija/<o>/kviz vodi na kraj lekcije
+      if (l && nastavak === "kviz" && dijelovi.length === 3) return { pogled: "kraj", lekcija: l };
+      if (l && nastavak === "kviz" && ["pojmovi", "zasto"].includes(vrsta)) {
+        return { pogled: "kviz", lekcija: l, vrsta };
       }
     }
     return { pogled: "pocetna" };
@@ -79,7 +84,7 @@
       if (glavno) glavno.innerHTML = "";
       return;
     }
-    pogled(r.lekcija);
+    pogled(r.lekcija, r.vrsta);
     window.scrollTo(0, 0);
   };
 

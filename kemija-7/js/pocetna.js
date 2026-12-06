@@ -9,8 +9,9 @@
   function redLekcije(l) {
     const stanje = KEMIJA.napredak.stanje(l);
     const z = KEMIJA.napredak.ucitaj(l.oznaka);
-    const kviz = stanje === "gotova" && z.kvizNajbolje !== null
-      ? '<span class="red-kviz">kviz: najbolje ' + esc(z.kvizNajbolje) + '/' + esc(z.kvizUkupno) + '</span>' : "";
+    const dio = (naziv, r) => r ? naziv + " " + esc(r.najbolje) + "/" + esc(r.ukupno) : "";
+    const kviz = stanje === "gotova"
+      ? '<span class="red-kviz">najbolje: ' + [dio("pojmovi", z.kvizovi.pojmovi), dio("zašto", z.kvizovi.zasto)].filter(Boolean).join(", ") + '</span>' : "";
     return '<a class="lekcija-red" href="#lekcija/' + esc(l.oznaka) + '" data-oznaka="' + esc(l.oznaka) +
       '" data-stanje="' + esc(stanje) + '">' +
       '<span class="red-glavno"><span class="red-oznaka">' + esc(l.oznaka) + '</span> ' +

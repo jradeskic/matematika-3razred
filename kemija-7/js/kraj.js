@@ -29,6 +29,8 @@
 
   KEMIJA.pogledi.kraj = function (l) {
     const o = esc(l.oznaka);
+    const z = KEMIJA.napredak.ucitaj(l.oznaka);
+    const rez = r => r ? ' <span class="kviz-najbolje">(najbolje ' + esc(r.najbolje) + '/' + esc(r.ukupno) + ')</span>' : "";
     const objasni = (l.objasni || []).map(q =>
       '<div class="stavka"><p><b>' + q.pitanje + '</b></p>' + pokaziOdgovor('<p>' + q.odgovor + '</p>', "Pokaži odgovor") + '</div>').join("");
     const udz = (l.udzbenik || []).map(u =>
@@ -42,7 +44,8 @@
       '<section id="udzbenik" class="blok udz-blok"><h2>Pitanja iz udžbenika</h2>' + udz + '</section>' +
       (l.pokus ? pokus(l.pokus) : "") +
       '<div class="kraj-poveznice">' +
-      '<a class="gumb velik" id="na-kviz" href="#lekcija/' + o + '/kviz">Kviz</a>' +
+      '<a class="gumb velik na-kviz" id="na-kviz-pojmovi" href="#lekcija/' + o + '/kviz/pojmovi">Kviz: pojmovi' + rez(z.kvizovi.pojmovi) + '</a>' +
+      '<a class="gumb velik na-kviz" id="na-kviz-zasto" href="#lekcija/' + o + '/kviz/zasto">Kviz: zašto' + rez(z.kvizovi.zasto) + '</a>' +
       '<a class="gumb velik" id="na-kartice" href="#lekcija/' + o + '/kartice">Kartice</a></div>' +
       '<p><a class="natrag-lekcije" href="#">Sve lekcije</a></p>';
     glavno().querySelectorAll("button.pokazi").forEach(b => b.addEventListener("click", () => {
