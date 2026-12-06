@@ -14,9 +14,12 @@
     const p = n.stavka;
     const tocna = (p.opcije || []).find(o => o.tocno) || {};
     const crtez = p.crtez && typeof KEMIJA.crtez === "function" ? KEMIJA.crtez(p.crtez) : "";
-    // ponudjeni odgovori redom kao u podacima; bez njih pitanje tipa "Koja je tvrdnja tocna?" nema smisla
-    const opcije = (p.opcije || []).length
-      ? '<ul class="opcije-kartice">' + p.opcije.map(o => '<li>' + o.tekst + '</li>').join("") + '</ul>' : "";
+    // ponudjeni odgovori; bez njih pitanje tipa "Koja je tvrdnja tocna?" nema smisla.
+    // Po abecedi (tekst bez oznaka), ne redom iz podataka, jer je ondje tocna cesto prva.
+    const cisto = s => String(s || "").replace(/<[^>]*>/g, "");
+    const poAbecedi = (p.opcije || []).slice().sort((a, b) => cisto(a.tekst).localeCompare(cisto(b.tekst), "hr"));
+    const opcije = poAbecedi.length
+      ? '<ul class="opcije-kartice">' + poAbecedi.map(o => '<li>' + o.tekst + '</li>').join("") + '</ul>' : "";
     return {
       id: stavkaId,
       prednja: p.pitanje + crtez + opcije,

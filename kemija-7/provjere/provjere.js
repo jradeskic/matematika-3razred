@@ -348,8 +348,15 @@ provjera("stavkaKaoKartica pretvara pitanje kviza u karticu", async ucitaj => {
   jednako(k.id, "q:" + q.id, "id");
   // bez ponudjenih odgovora pitanje tipa "Koja je tvrdnja tocna?" nema smisla
   const div = W.document.createElement("div"); div.innerHTML = k.prednja;
-  jednako([...div.querySelectorAll("ul.opcije-kartice li")].map(li => li.innerHTML), q.opcije.map(o => o.tekst),
-    "prednja: sve opcije redom kao u podacima");
+  jednako([...div.querySelectorAll("ul.opcije-kartice li")].map(li => li.innerHTML).sort(), q.opcije.map(o => o.tekst).sort(),
+    "prednja: sve opcije");
+  // kartica ne smije odati odgovor redoslijedom iz podataka (tamo je tocna cesto prva)
+  const tekst = s => { const d = W.document.createElement("div"); d.innerHTML = s; return d.textContent; };
+  const p = K.nadjiLekciju("9.1").kviz.find(x => x.opcije[0].tocno &&
+    x.opcije.some(o => tekst(o.tekst).localeCompare(tekst(x.opcije[0].tekst), "hr") < 0));
+  istina(p, "probna lekcija ima pitanje s tocnom prvom, ali ne prvom po abecedi");
+  const d2 = W.document.createElement("div"); d2.innerHTML = K.stavkaKaoKartica("q:" + p.id).prednja;
+  istina(d2.querySelector("ul.opcije-kartice li").innerHTML !== p.opcije[0].tekst, "prva opcija na kartici nije tocna iz podataka");
 });
 // natrag u pregledniku ne smije vrtjeti #ponovi -> # -> #ponovi (kraj spila zamjenjuje zapis u povijesti)
 provjera("natrag nakon Danas ponovi i kartica lekcije ne vrti petlju", async ucitaj => {
