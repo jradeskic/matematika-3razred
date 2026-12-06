@@ -306,6 +306,49 @@ provjera("stavkaKaoKartica pretvara pitanje kviza u karticu", async ucitaj => {
   jednako(k.id, "q:" + q.id, "id");
 });
 
+/* ---------- pogled lekcije sa zagonetkama ---------- */
+async function otvoriLekciju(W, indeks) {
+  probne(W, "9.1");
+  const l = W.KEMIJA.nadjiLekciju("9.1");
+  if (indeks === undefined) { W.location.hash = "#lekcija/9.1"; await cekaj(80); }
+  else { W.KEMIJA.pogledi.lekcija(l, indeks); }
+  return l;
+}
+const kl = (W, sel) => W.document.querySelector(sel);
+provjera("zagonetka otkriva objasnjenje tek nakon nagadanja", async ucitaj => {
+  const W = await ucitaj(); await otvoriLekciju(W);
+  istina(kl(W, ".otkriveno").hidden, ".otkriveno skriveno");
+  jednako(kl(W, "#dalje").disabled, true, "dalje onemoguceno");
+  kl(W, "button.nagadanje[data-samo]").click();
+  istina(!kl(W, ".otkriveno").hidden, ".otkriveno vidljivo");
+  jednako(kl(W, "#dalje").disabled, false, "dalje omoguceno");
+  istina(W.KEMIJA.napredak.ucitaj("9.1").prijedjene.includes("9.1-z01"), "prijedjena");
+});
+provjera("traka pokazuje polozaj", async ucitaj => {
+  const W = await ucitaj(); await otvoriLekciju(W);
+  istina(kl(W, ".traka").textContent.includes("Zagonetka 1 od 5"), "1 od 5");
+  kl(W, "button.nagadanje[data-samo]").click(); kl(W, "#dalje").click();
+  istina(kl(W, ".traka").textContent.includes("Zagonetka 2 od 5"), "2 od 5");
+});
+provjera("lekcija nastavlja na zadnjoj zagonetki", async ucitaj => {
+  let W = await ucitaj(); await otvoriLekciju(W);
+  for (let i = 0; i < 2; i++) { kl(W, "button.nagadanje[data-samo]").click(); kl(W, "#dalje").click(); }
+  W = await ucitaj(); await otvoriLekciju(W);
+  jednako(kl(W, ".zagonetka").dataset.id, "9.1-z03", "nastavlja na trecoj");
+});
+provjera("zadnja zagonetka vodi na kraj", async ucitaj => {
+  const W = await ucitaj(); await otvoriLekciju(W, 4);
+  kl(W, "button.nagadanje[data-samo]").click();
+  jednako(kl(W, "#dalje").textContent.trim(), "Kraj lekcije", "tekst");
+  kl(W, "#dalje").click(); await cekaj(50);
+  jednako(W.location.hash, "#lekcija/9.1/kraj", "hash");
+});
+provjera("zamka i crtez se prikazuju", async ucitaj => {
+  const W = await ucitaj(); await otvoriLekciju(W, 1);
+  kl(W, "button.nagadanje[data-samo]").click();
+  istina(kl(W, ".zamka") && kl(W, "figure.crtez"), "zamka i figure.crtez");
+});
+
 /* ---------- pokretanje ---------- */
 
 (async () => {

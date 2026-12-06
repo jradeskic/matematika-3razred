@@ -73,6 +73,36 @@
   .lekcija-red[data-stanje="u-tijeku"] .red-stanje{background:#fde9d2;color:#9a5410}
   .lekcija-red[data-stanje="gotova"] .red-stanje{background:#dcf2e5;color:#1f7544}
   .lekcija-red[data-stanje="gotova"]{border-color:var(--tocno)}
+  /* lekcija: zagonetke */
+  .natrag-lekcije{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+  .lekcija-naslov{margin-top:6px}
+  .traka{margin:0 0 14px}
+  .traka-tekst{font-size:16px;color:var(--muted);font-weight:700}
+  .traka-crta{height:10px;border-radius:999px;background:var(--sand);overflow:hidden;margin-top:4px}
+  .traka-puna{height:100%;background:var(--reakcija);border-radius:999px}
+  .zagonetka,.zasto,.ime,.provjeri,.zamka{border:2px solid;border-radius:20px;padding:6px 18px 14px;margin:0 0 14px}
+  .zagonetka p,.zasto p,.ime p,.provjeri p,.zamka p{margin:6px 0}
+  .oznaka{font:800 13px/1.2 "Nunito",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 2px}
+  .zagonetka{background:#fff4d6;border-color:#e0a800}
+  .zagonetka .oznaka{color:#8a6500}
+  .zasto{background:#e3f2fd;border-color:#1e88e5}
+  .zasto .oznaka{color:#14609f}
+  .ime{background:#eef7ee;border-color:#43a047}
+  .ime .oznaka{color:#2c7a30}
+  .provjeri{background:#f3e5f5;border-color:#8e24aa}
+  .provjeri .oznaka{color:#6a1b82}
+  .zamka{background:#fff0ea;border-color:#d9480f;border-left-width:10px}
+  .zamka .oznaka{color:#b53a0a;font-size:15px}
+  .nagadanja{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .gumb.nagadanje{justify-content:flex-start;text-align:left;padding:8px 18px;font-weight:600;border-color:#e0a800}
+  .gumb.nagadanje.odabrano{background:#ffe08a;border-color:var(--ink)}
+  .gumb:disabled{opacity:.45;cursor:default}
+  .otkriveno .gumb{margin-top:6px}
+  .lekcija-gumbi{display:flex;gap:12px;margin:18px 0}
+  .lekcija-gumbi .gumb{flex:1 1 0}
+  #dalje:not(:disabled){background:var(--reakcija);border-color:var(--reakcija);color:#fff}
+  .crtez{margin:10px 0 0}
+  .crtez svg{max-width:100%;height:auto}
   /* spil kartica */
   .spil-brojac{color:var(--muted);font-size:16px;margin:4px 0 8px}
   .kartica{
@@ -105,6 +135,7 @@
 <script src="js/provjera.js"></script>
 <script src="js/crtezi.js"></script>
 <script src="js/kartice.js"></script>
+<script src="js/lekcija.js"></script>
 <script src="js/pocetna.js"></script>
 <script>KEMIJA.pokreni();</script>
 </body>
