@@ -90,7 +90,7 @@ KEMIJA.lekcija({
         "Magnet privlači samo neke metale, a ne sve.",
         "Limenka je obojena, a boja smeta magnetu."
       ],
-      zasto: "Magnetičnost je svojstvo samo nekih tvari. Od metala magnet privlači samo željezo, kobalt i nikal – i tvari u kojima ih ima jako puno, npr. čelik, koji je uglavnom željezo. Konzerva za hranu najčešće je od čelika, a limenka soka najčešće od aluminija. Aluminij je pravi metal: sjajan je i dobro vodi struju i toplinu, ali ga magnet ne privlači. Isto vrijedi za bakar, zlato i srebro. Hoće li magnet privući tvar, ovisi o građi njezinih atoma, a takvu građu ima samo malo tvari. To se koristi u industriji: na otpadu velika dizalica s magnetom podiže željezni otpad, a aluminij, bakar i drvo ostaju na hrpi.",
+      zasto: "Magnetičnost je svojstvo samo nekih tvari. Od metala magnet privlači samo željezo, kobalt i nikal – i tvari u kojima ih ima, npr. većinu vrsta čelika (čelik je uglavnom željezo, ali neke vrste nehrđajućeg čelika magnet ne privlači). Konzerva za hranu najčešće je od čelika, a limenka soka najčešće od aluminija. Aluminij je pravi metal: sjajan je i dobro vodi struju i toplinu, ali ga magnet ne privlači. Isto vrijedi za bakar, zlato i srebro. Hoće li magnet privući tvar, ovisi o građi njezinih atoma, a takvu građu ima samo malo tvari. To se koristi u industriji: na otpadu velika dizalica s magnetom podiže željezni otpad, a aluminij, bakar i drvo ostaju na hrpi.",
       ime: [
         { pojam: "magnetičnost", definicija: "Fizikalno svojstvo koje ima veliku primjenu u industriji je <b>magnetičnost.</b> Uz željezo, magnet privlači predmete izrađene od metala kobalta i nikla." },
         { pojam: "željezo, plastika i staklo (pokus 1.)", definicija: "Željezo je metal sive boje. U čvrstom je agregacijskom stanju pri standardnim uvjetima (tlak 100 000 Pa i temperatura 273,15 K ili 0 °C). Magnetično je te vodi električnu struju. Plastika i staklo ne vode električnu struju i nisu magnetični." }
@@ -108,7 +108,7 @@ KEMIJA.lekcija({
         "Po težini: kocka od zlata bit će najteža.",
         "Po toplini: zlatna je najtoplija."
       ],
-      zasto: "Gustoća govori koliko mase stane u jedan kubni centimetar tvari. Atomi zlata mnogo su teži od atoma aluminija, pa u isti volumen stane mnogo više mase. Iz tablice u udžbeniku: aluminij 2,70 g/cm³, željezo 7,87 g/cm³, zlato 19,30 g/cm³ (pri 20 °C). Kad su volumeni jednaki, najteža je zlatna kocka, a najlakša aluminijska. Željeznu potvrdi magnetom.<br><b>Riješeni primjer (detektiv):</b> nepoznata kocka ima brid 3 cm, dakle volumen V = 3 cm · 3 cm · 3 cm = 27 cm³. Vaga pokazuje m = 72,9 g.<br>ρ = m / V = 72,9 g : 27 cm³ = 2,70 g/cm³.<br>Tu gustoću u tablici ima aluminij – kocka je od aluminija.",
+      zasto: "Gustoća govori koliko mase stane u jedan kubni centimetar tvari. Atomi zlata mnogo su teži od atoma aluminija, pa u isti volumen stane mnogo više mase. Iz tablice u udžbeniku: aluminij 2,70 g/cm³, željezo 7,87 g/cm³, zlato 19,30 g/cm³ (pri 20 °C). Kad su volumeni jednaki, najteža je zlatna kocka, a najlakša aluminijska. Željeznu potvrdi magnetom.<br><b>Riješeni primjer (detektiv):</b> nepoznata kocka ima brid 3 cm, dakle volumen V = 3 cm · 3 cm · 3 cm = 27 cm³. Vaga pokazuje m = 72,9 g.<br>ρ = m / V = 72,9 g : 27 cm³ = 2,70 g/cm³.<br>Tu gustoću u tablici ima aluminij – kocka je od aluminija.",
       alat: { ime: "detektiv" },
       ime: [
         { pojam: "svojstva karakteristična za tvar", definicija: "Fizikalna svojstva karakteristična za pojedinu tvar su <b>gustoća</b>, <b>talište</b> i <b>vrelište</b>." },
@@ -177,24 +177,24 @@ KEMIJA.lekcija({
     { pitanje: "Zašto se bakreni kabel oblaže plastikom?", odgovor: "U bakru se slobodno gibaju sitne nabijene čestice, pa je bakar dobar električni vodič. U plastici takvih čestica nema – ona je električni izolator i ne pušta struju iz žice u ruku ili u drugu žicu." },
     { pitanje: "Zašto metalna žlica u vrućoj juhi opeče ruku, a drvena kuhača ne?", odgovor: "Metal je dobar toplinski vodič: energija se od čestice do čestice (i preko slobodnih elektrona) brzo prenosi do drške. Drvo je toplinski izolator, a u njemu ima i šupljina sa zrakom, pa toplina sporo putuje." },
     { pitanje: "Zašto otopina soli vodi struju, a otopina šećera ne?", odgovor: "Sol je građena od nabijenih čestica. U vodi se one odvoje i slobodno gibaju, pa nose struju. Šećer se otapa na pojedinačne čestice koje nisu nabijene, pa otopina šećera ne vodi struju." },
-    { pitanje: "Zašto magnet ne privlači aluminijsku limenku iako je aluminij metal?", odgovor: "Magnetičnost nemaju svi metali. Od metala magnet privlači samo željezo, kobalt i nikal (i čelik, jer je uglavnom željezo). Aluminij, bakar i zlato nisu magnetični." },
+    { pitanje: "Zašto magnet ne privlači aluminijsku limenku iako je aluminij metal?", odgovor: "Magnetičnost nemaju svi metali. Od metala magnet privlači samo željezo, kobalt i nikal (i većinu vrsta čelika – čelik je uglavnom željezo, ali neke vrste nehrđajućeg čelika magnet ne privlači). Aluminij, bakar i zlato nisu magnetični." },
     { pitanje: "Kako bi zatvorenih očiju razlikovao/la kocke od aluminija, željeza i zlata jednakog volumena?", odgovor: "Po masi: tvari imaju različitu gustoću (Al 2,70, Fe 7,87, Au 19,30 g/cm³), pa je pri jednakom volumenu najteža zlatna, a najlakša aluminijska kocka. Željeznu još potvrdi magnet." },
     { pitanje: "Zašto se uz gustoću navodi temperatura (i tlak)?", odgovor: "Kad se tvar zagrije, njezine se čestice gibaju brže i malo razmaknu, pa većina tvari zauzme veći volumen, a masa ostane ista – gustoća se smanji. Plinu se volumen jako mijenja i s tlakom. Zato gustoća vrijedi samo za određenu temperaturu i tlak." },
-    { pitanje: "Zašto je talište fizikalno, a hrđanje kemijsko svojstvo željeza?", odgovor: "Pri taljenju atomi željeza ostaju isti, samo se drukčije razmjeste – tvar je i dalje željezo. Pri hrđanju atomi željeza reagiraju s kisikom i vodom iz zraka i nastaje nova tvar, hrđa." },
-    { pitanje: "Zašto se plastika nagomilava u okolišu?", odgovor: "Plastika je inertna tvar: gotovo ne reagira s vodom, zrakom ni drugim tvarima, a ne razgrađuju je ni mikroorganizmi. Zato se jako sporo razgrađuje i u prirodi ostaje stotinama godina." }
+    { pitanje: "Zašto je talište fizikalno svojstvo željeza, a to što željezo hrđa kemijsko?", odgovor: "Pri taljenju atomi željeza ostaju isti, samo se drukčije razmjeste – tvar je i dalje željezo. Pri hrđanju atomi željeza reagiraju s kisikom i vodom iz zraka i nastaje nova tvar, hrđa." },
+    { pitanje: "Zašto se plastika nagomilava u okolišu?", odgovor: "Plastika je inertna tvar: gotovo ne reagira s vodom, zrakom ni drugim tvarima, a gotovo je ne razgrađuju ni mikroorganizmi. Zato se jako sporo razgrađuje i u prirodi ostaje stotinama godina." }
   ],
 
   morasZnati: [
     "<b>Fizikalna svojstva</b> su karakteristike kojima opisujemo tvari. Lako uočljiva: <b>oblik, tvrdoća, agregacijsko stanje, topljivost</b>. Mjerljiva: <b>električna i toplinska vodljivost, magnetičnost, kovnost</b>.",
-    "Magnet privlači samo <b>željezo, kobalt i nikal</b> (i čelik, jer je uglavnom željezo). Ne privlači sve metale: aluminij, bakar, zlato i srebro nisu magnetični.",
+    "Magnet privlači samo <b>željezo, kobalt i nikal</b> (i većinu vrsta čelika – čelik je uglavnom željezo, ali neke vrste nehrđajućeg čelika magnet ne privlači). Ne privlači sve metale: aluminij, bakar, zlato i srebro nisu magnetični.",
     "<b>Toplinski vodiči:</b> metali. <b>Toplinski izolatori:</b> npr. guma, staklo, plastika.",
     "<b>Električni vodiči:</b> metali, grafit, vodene otopine soli, kiselina i lužina. <b>Električni izolatori:</b> plastika, guma, papir, staklo. Najbolji vodiči su srebro, bakar i zlato.",
     "Čvrsta sol i čvrsti šećer ne vode struju. <b>Vodena otopina soli vodi struju</b> (nabijene čestice se gibaju), a otopina šećera ne.",
     "<b>Gustoća</b> = masa / volumen, <b><i>ρ</i> = <i>m</i> / <i>V</i></b> (<i>ρ</i> – grčko slovo „ro“). Jedinice: <b>kg/m<sup>3</sup></b>, a u kemiji i <b>g/cm<sup>3</sup></b> ili <b>g/mL</b> (1 mL = 1 cm<sup>3</sup>). Gustoća ovisi o temperaturi i tlaku.",
     "Gustoća, talište i vrelište karakteristični su za tvar – služe za prepoznavanje nepoznate tvari i provjeru čistoće. Voda: talište 0 °C, vrelište 100 °C pri 101 325 Pa.",
     "Tablica 1 (<i>ρ</i> pri 20 °C): <b>aluminij</b> 2,70 g/cm<sup>3</sup>, 660,32 °C, 2519 °C; <b>željezo</b> 7,87 g/cm<sup>3</sup>, 1538 °C, 2861 °C; <b>zlato</b> 19,30 g/cm<sup>3</sup>, 1064,18 °C, 2856 °C (redom gustoća, talište, vrelište).",
-    "<b>Kemijsko svojstvo</b> je svojstvo tvari da reagira s nekom drugom tvari. <b>Reaktivne tvari</b> reagiraju lako i brzo (željezo hrđa), <b>inertne</b> ne reagiraju ili vrlo teško (plastika – zato se nagomilava u okolišu). Zapaljivost alkohola je kemijsko svojstvo. <b>Korozija</b> je nagrizanje konstrukcijskih metala na zraku.",
-    "<b>Fizikalno ≠ kemijsko:</b> pri taljenju tvar ostaje ista (talište je fizikalno svojstvo), a pri hrđanju i gorenju nastaje nova tvar (kemijsko svojstvo)."
+    "<b>Kemijsko svojstvo</b> je svojstvo tvari da reagira s nekom drugom tvari. <b>Reaktivne tvari</b> reagiraju lako i brzo, <b>inertne</b> ne reagiraju ili vrlo teško (plastika – zato se nagomilava u okolišu). Željezo je reaktivnije od plastike: lako reagira s vodom i zrakom, iako je hrđanje sporo. Zapaljivost alkohola je kemijsko svojstvo. <b>Korozija</b> je nagrizanje konstrukcijskih metala na zraku.",
+    "<b>Fizikalno ≠ kemijsko:</b> pri taljenju tvar ostaje ista (talište je fizikalno svojstvo), a pri hrđanju i gorenju nastaje nova tvar (to što željezo hrđa i alkohol gori kemijska su svojstva)."
   ],
 
   udzbenik: [
@@ -229,8 +229,8 @@ KEMIJA.lekcija({
       "Isprobaj magnet i na nekoliko žlica i vilica iz ladice. Zapiši koje privlači, a koje ne.",
       "Usporedi rezultate sa svojim predviđanjima. Gdje si se prevario/la?"
     ],
-    opazanje: "Magnet privlači spajalicu i čavao, a obično i konzervu i metalni poklopac staklenke – oni su najčešće od čelika. Aluminijsku foliju i limenku soka (najčešće je od aluminija) ne privlači, kao ni drvo, plastiku i staklo. Kod žlica i vilica rezultat ovisi o vrsti metala: neke magnet privlači, a neke ne.",
-    zasto: "Magnet privlači samo tvari u kojima ima željeza, kobalta ili nikla – među predmetima u kuhinji to je gotovo uvijek željezo, odnosno čelik (čelik je uglavnom željezo s malo ugljika). Aluminij je metal, ali nije magnetičan. Nisu ni svi metali u kuhinji isti: ima više vrsta čelika, a magnet ih ne privlači sve jednako. Zato na otpadu magnet odvaja čelične limenke od aluminijskih.",
+    opazanje: "Magnet privlači spajalicu i čavao, a obično i konzervu i metalni poklopac staklenke – oni su najčešće od čelika. Aluminijsku foliju i limenku soka (najčešće je od aluminija) ne privlači, kao ni drvo, plastiku i staklo. Kod žlica i vilica rezultat ovisi o vrsti čelika: neke magnet privlači, a neke slabo ili nikako – iako su sve od čelika.",
+    zasto: "Magnet privlači samo tvari u kojima ima željeza, kobalta ili nikla – među predmetima u kuhinji to je gotovo uvijek željezo, odnosno čelik (čelik je uglavnom željezo s malo ugljika). Aluminij je metal, ali nije magnetičan. Žlice i vilice najčešće su od nehrđajućeg čelika: to je željezo pomiješano s kromom, a često i s niklom. U nekim vrstama nehrđajućeg čelika atomi su složeni tako da ga magnet privlači. U drugima (to je često pribor s oznakom 18/10) atomi su složeni drukčije, pa ga magnet gotovo ne privlači – iako u njemu ima i željeza i nikla. Je li tvar magnetična ne ovisi dakle samo o tome koji su atomi u njoj, nego i o tome kako su složeni. Zato na otpadu magnet odvaja čelične limenke od aluminijskih.",
     odrasla: false
   },
 
@@ -270,7 +270,7 @@ KEMIJA.lekcija({
       pitanje: "Zašto vodena otopina kuhinjske soli vodi električnu struju?",
       opcije: [
         { tekst: "U njoj se slobodno gibaju nabijene čestice iz soli.", tocno: true, objasnjenje: "Točno. Sol je građena od nabijenih čestica, a u vodi se one odvoje i gibaju, pa mogu nositi struju." },
-        { tekst: "Zato što sol sadrži metal natrij, a metali vode struju.", objasnjenje: "Sol nije metal: čvrsta sol uopće ne vodi struju. Struju vodi tek otopina, kad se nabijene čestice mogu gibati." },
+        { tekst: "Zato što sol sadrži metal natrij, a metali vode struju.", objasnjenje: "Sol nije metal: čvrsta sol uopće ne vodi struju. Struju vodi tek kad se nabijene čestice mogu gibati – npr. u otopini." },
         { tekst: "Zato što svaka voda vodi struju.", objasnjenje: "Potpuno čista voda gotovo ne vodi struju. Otopina šećera je također voda, a ne vodi – razliku čine nabijene čestice soli." },
         { tekst: "Zato što se sol u vodi rastali.", objasnjenje: "Sol se u vodi otapa, a ne tali. Taljenje je prijelaz čvrste tvari u tekuću zagrijavanjem, a sol se tali tek na vrlo visokoj temperaturi." }
       ]
@@ -316,12 +316,12 @@ KEMIJA.lekcija({
     },
     {
       id: "2.2-q08", vrsta: "razumijevanje",
-      pitanje: "Zašto je hrđanje željeza kemijsko svojstvo?",
+      pitanje: "Zašto je to što željezo hrđa njegovo kemijsko svojstvo?",
       opcije: [
         { tekst: "Jer željezo reagira s vodom i kisikom iz zraka i nastaje nova tvar – hrđa.", tocno: true, objasnjenje: "Točno. Kemijsko svojstvo je svojstvo tvari da reagira s drugom tvari. Hrđa je nova tvar, drugačijih svojstava." },
         { tekst: "Jer se mijenja boja željeza.", objasnjenje: "Promjena izgleda nije dovoljna: i užareno željezo promijeni boju pa ostane željezo. Bitno je nastaje li nova tvar." },
         { tekst: "Jer hrđanje traje dugo.", objasnjenje: "Brzina ne odlučuje. Neke kemijske promjene su vrlo brze (gorenje alkohola), a neke spore (hrđanje)." },
-        { tekst: "Jer se događa u vodi.", objasnjenje: "I otapanje šećera događa se u vodi, a šećer ostaje šećer. Kod hrđanja nastaje nova tvar – to ga čini kemijskim." }
+        { tekst: "Jer se događa u vodi.", objasnjenje: "I otapanje šećera događa se u vodi, a šećer ostaje šećer. Kod hrđanja nastaje nova tvar – zato je sklonost hrđanju kemijsko svojstvo." }
       ]
     },
     {
@@ -329,7 +329,7 @@ KEMIJA.lekcija({
       pitanje: "Koje je od navedenih svojstava željeza fizikalno?",
       opcije: [
         { tekst: "Tali se na 1538 °C.", tocno: true, objasnjenje: "Točno. Talište je fizikalno svojstvo: rastaljeno željezo i dalje je željezo." },
-        { tekst: "U dodiru s vodom i zrakom hrđa.", objasnjenje: "Hrđanje je kemijsko svojstvo – nastaje nova tvar, hrđa." },
+        { tekst: "U dodiru s vodom i zrakom hrđa.", objasnjenje: "To što željezo hrđa kemijsko je svojstvo – nastaje nova tvar, hrđa." },
         { tekst: "Na vlažnom zraku korodira.", objasnjenje: "Korozija je nagrizanje metala na zraku – i tu nastaju nove tvari, pa je to kemijsko svojstvo." },
         { tekst: "Lako reagira s kisikom.", objasnjenje: "Reagiranje s drugom tvari je upravo definicija kemijskog svojstva." }
       ]
@@ -397,7 +397,7 @@ KEMIJA.lekcija({
 
   kartice: [
     { id: "2.2-k01", prednja: "Što su fizikalna svojstva? Navedi lako uočljiva i mjerljiva.", straznja: "Karakteristike kojima opisujemo tvari. Lako uočljiva: oblik, tvrdoća, agregacijsko stanje, topljivost. Mjerljiva: električna i toplinska vodljivost, magnetičnost, kovnost." },
-    { id: "2.2-k02", prednja: "Koje metale privlači magnet?", straznja: "Željezo, kobalt i nikal (i čelik). Ne privlači sve metale – npr. aluminij, bakar i zlato ne." },
+    { id: "2.2-k02", prednja: "Koje metale privlači magnet?", straznja: "Željezo, kobalt i nikal (i većinu vrsta čelika, ali ne svaki nehrđajući čelik). Ne privlači sve metale – npr. aluminij, bakar i zlato ne." },
     { id: "2.2-k03", prednja: "Toplinski vodiči i izolatori – primjeri?", straznja: "Vodiči: metali. Izolatori: guma, staklo, plastika (i drvo)." },
     { id: "2.2-k04", prednja: "Električni vodiči i izolatori – primjeri?", straznja: "Vodiči: metali, grafit, vodene otopine soli, kiselina i lužina. Izolatori: plastika, guma, papir, staklo." },
     { id: "2.2-k05", prednja: "Zašto otopina soli vodi struju, a otopina šećera ne?", straznja: "U otopini soli slobodno se gibaju nabijene čestice. Čestice šećera nisu nabijene." },
@@ -405,8 +405,8 @@ KEMIJA.lekcija({
     { id: "2.2-k07", prednja: "Zašto se uz gustoću navodi temperatura?", straznja: "Zagrijavanjem se većini tvari poveća volumen, a masa ostane ista – gustoća se smanji. Gustoća je točno određena samo na nekoj temperaturi i tlaku." },
     { id: "2.2-k08", prednja: "Gustoće iz tablice: aluminij, željezo, zlato?", straznja: "Al 2,70 g/cm³, Fe 7,87 g/cm³, Au 19,30 g/cm³ (pri 20 °C)." },
     { id: "2.2-k09", prednja: "Čemu služe gustoća, talište i vrelište?", straznja: "Prepoznavanju nepoznate tvari i određivanju čistoće tvari. Npr. voda: talište 0 °C, vrelište 100 °C pri 101 325 Pa." },
-    { id: "2.2-k10", prednja: "Što je kemijsko svojstvo? Reaktivne i inertne tvari?", straznja: "Svojstvo tvari da reagira u dodiru s drugom tvari. Reaktivne reagiraju lako i brzo (željezo), inertne ne reagiraju ili vrlo teško (plastika)." },
-    { id: "2.2-k11", prednja: "Taljenje i hrđanje željeza – fizikalno ili kemijsko?", straznja: "Talište je fizikalno svojstvo – rastaljeno željezo i dalje je željezo. Hrđanje je kemijsko svojstvo – nastaje nova tvar, hrđa." },
+    { id: "2.2-k10", prednja: "Što je kemijsko svojstvo? Reaktivne i inertne tvari?", straznja: "Svojstvo tvari da reagira u dodiru s drugom tvari. Reaktivne reagiraju lako i brzo, inertne ne reagiraju ili vrlo teško (plastika). Željezo je reaktivnije od plastike: lako reagira s vodom i zrakom, iako je hrđanje sporo." },
+    { id: "2.2-k11", prednja: "Taljenje i hrđanje željeza – fizikalno ili kemijsko?", straznja: "Talište je fizikalno svojstvo – rastaljeno željezo i dalje je željezo. To što željezo hrđa kemijsko je svojstvo – nastaje nova tvar, hrđa." },
     { id: "2.2-k12", prednja: "Što je korozija?", straznja: "Nagrizanje konstrukcijskih metala na zraku. Skraćuje vijek trajanja konstrukcija i poskupljuje njihovo održavanje." }
   ]
 });
