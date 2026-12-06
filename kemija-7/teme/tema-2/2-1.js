@@ -433,6 +433,126 @@ KEMIJA.lekcija({
         { tekst: "Zapaljiva tekućina.", objasnjenje: "Zapaljivost se označava piktogramom s plamenom. Boca u rombu znači plin pod tlakom." },
         { tekst: "Otrovna tvar.", objasnjenje: "Otrovnost se označava piktogramom s lubanjom. Boca u rombu znači plin pod tlakom." }
       ]
+    },
+    {
+      id: "2.1-q16", vrsta: "pojam",
+      pitanje: "Koja je definicija tvari prema udžbeniku?",
+      opcije: [
+        { tekst: "Tvari izgrađuju predmete i tijela koja nas okružuju. Tvari zauzimaju prostor i imaju masu.", tocno: true, objasnjenje: "Točno. Dvije su ključne stvari: tvari izgrađuju predmete i tijela, a svaka tvar zauzima prostor i ima masu." },
+        { tekst: "Tvari izgrađuju predmete i tijela koja nas okružuju. Tvari zauzimaju prostor, ali nemaju masu.", objasnjenje: "Tvari imaju masu – zato napumpana lopta na vagi pokazuje više od ispuhane. Masa i zauzimanje prostora vrijede za sve tvari." },
+        { tekst: "Tvari izgrađuju samo čvrste predmete koji nas okružuju. Tvari imaju masu i stalan oblik.", objasnjenje: "Tvari nisu samo čvrste: i tekućine (voda) i plinovi (zrak) su tvari. Oblik nije obilježje svih tvari, a zauzimanje prostora jest." },
+        { tekst: "Tvari izgrađuju samo živa bića koja nas okružuju. Tvari zauzimaju prostor i imaju masu.", objasnjenje: "Tvari ne grade samo živa bića nego i sve predmete i tijela oko nas: prozore, računala, lopte, zrak…" }
+      ]
+    },
+    {
+      id: "2.1-q17", vrsta: "pojam",
+      pitanje: "Zašto je prema udžbeniku zrak tvar?",
+      opcije: [
+        { tekst: "Zrak je tvar jer zauzima prostor i ima masu.", tocno: true, objasnjenje: "Točno. Zauzimanje prostora i masa obilježja su svake tvari, a zrak ih ima." },
+        { tekst: "Zrak je tvar jer zauzima prostor, iako nema masu.", objasnjenje: "Zrak ima masu – napumpana lopta teža je od ispuhane. Tvar mora imati i masu i zauzimati prostor." },
+        { tekst: "Zrak je tvar jer ga osjećamo i neophodan je za život.", objasnjenje: "Osjećamo ga i neophodan nam je, ali to nije razlog zašto je tvar. Tvar je zato što zauzima prostor i ima masu." },
+        { tekst: "Zrak je tvar jer ga možemo vidjeti i dodirnuti.", objasnjenje: "Zrak ne možemo vidjeti, a ipak je tvar. Tvar se prepoznaje po tome što zauzima prostor i ima masu, a ne po tome što je vidljiva." }
+      ]
+    },
+    {
+      id: "2.1-q18", vrsta: "pojam",
+      pitanje: "Koji je niz sastavljen samo od prirodnih tvari (prema udžbeniku)?",
+      opcije: [
+        { tekst: "drvo, voda, nafta, vapnenac", tocno: true, objasnjenje: "Točno. Sve četiri nalazimo u prirodi: prirodne tvari su, primjerice, drvo, metal, voda, nafta, vapnenac, bjelančevine, masti, ugljikohidrati." },
+        { tekst: "drvo, voda, staklo, vapnenac", objasnjenje: "Staklo je umjetna tvar, čovjek ga dobiva taljenjem pijeska s drugim tvarima." },
+        { tekst: "drvo, guma, nafta, vapnenac", objasnjenje: "Guma je umjetna (sintetička) tvar prema udžbeniku." },
+        { tekst: "sapun, voda, nafta, vapnenac", objasnjenje: "Sapun je umjetna tvar: nastaje miješanjem masnoća i lužine, a u prirodi ga nema." }
+      ]
+    },
+    {
+      id: "2.1-q19", vrsta: "pojam",
+      pitanje: "Dovrši rečenicu: Umjetne ili sintetičke tvari su …",
+      opcije: [
+        { tekst: "staklo, plastika, guma, sapuni, deterdženti i slično.", tocno: true, objasnjenje: "Točno. To su tvari koje je napravio čovjek; u prirodi ih ne nalazimo u takvom obliku." },
+        { tekst: "drvo, plastika, guma, sapuni, deterdženti i slično.", objasnjenje: "Drvo je prirodna tvar – raste u prirodi. Ostalo na popisu je umjetno." },
+        { tekst: "staklo, plastika, nafta, sapuni, deterdženti i slično.", objasnjenje: "Nafta je prirodna tvar – crpi se iz Zemlje. Od nje se tek proizvode umjetne tvari poput plastike i deterdženata." },
+        { tekst: "staklo, plastika, guma, voda, deterdženti i slično.", objasnjenje: "Voda je prirodna (i anorganska) tvar. Umjetna je ona koju proizvodi čovjek." }
+      ]
+    },
+    {
+      id: "2.1-q20", vrsta: "pojam",
+      pitanje: "Koji je niz sastavljen samo od organskih tvari?",
+      opcije: [
+        { tekst: "nafta, alkohol, plastika, deterdženti", tocno: true, objasnjenje: "Točno. Organske tvari su i nafta, alkohol, plastika, deterdženti; svima je zajednički ugljik." },
+        { tekst: "nafta, alkohol, plastika, kuhinjska sol", objasnjenje: "Kuhinjska sol je anorganska tvar." },
+        { tekst: "voda, alkohol, plastika, deterdženti", objasnjenje: "Voda je anorganska tvar." },
+        { tekst: "nafta, zrak, plastika, deterdženti", objasnjenje: "Zrak je anorganska tvar." }
+      ]
+    },
+    {
+      id: "2.1-q21", vrsta: "pojam",
+      pitanje: "Dovrši rečenicu: Agregacijsko stanje neke tvari ovisi o …",
+      opcije: [
+        { tekst: "vrsti tvari, temperaturi i tlaku.", tocno: true, objasnjenje: "Točno. Sve tvari nemaju isto stanje pri sobnoj temperaturi, a i ista tvar mijenja stanje s temperaturom i tlakom." },
+        { tekst: "vrsti tvari, masi i obliku posude.", objasnjenje: "Masa i oblik posude ne određuju agregacijsko stanje. Ono ovisi o vrsti tvari, temperaturi i tlaku." },
+        { tekst: "samo o temperaturi na kojoj se tvar nalazi.", objasnjenje: "Temperatura je važna, ali nije jedina: ovisi i o vrsti tvari te o tlaku." },
+        { tekst: "količini tvari, volumenu i boji.", objasnjenje: "Količina, volumen i boja ne određuju agregacijsko stanje. Ono ovisi o vrsti tvari, temperaturi i tlaku." }
+      ]
+    },
+    {
+      id: "2.1-q22", vrsta: "pojam",
+      pitanje: "Što je čestični crtež?",
+      opcije: [
+        { tekst: "To je model koji prikazuje broj, vrstu, odnos veličina i međusobno djelovanje čestica.", tocno: true, objasnjenje: "Točno. Čestičnim crtežom prikazujemo građu tvari, npr. u tri agregacijska stanja." },
+        { tekst: "To je model koji prikazuje boju, okus, miris i masu svake pojedine čestice.", objasnjenje: "Čestični crtež ne prikazuje boju, okus ni miris, nego broj, vrstu, odnos veličina i međusobno djelovanje čestica." },
+        { tekst: "To je slika koja prikazuje oblik, boju i veličinu predmeta koji se sastoji od čestica.", objasnjenje: "Čestični crtež prikazuje same čestice, a ne izgled predmeta." },
+        { tekst: "To je model koji prikazuje samo broj čestica i temperaturu tvari koju grade.", objasnjenje: "Broj čestica se prikazuje, ali temperatura ne – prikazuje se i vrsta, odnos veličina i međusobno djelovanje čestica." }
+      ]
+    },
+    {
+      id: "2.1-q23", vrsta: "pojam",
+      pitanje: "Koji opis čestica prema slici 5. odgovara čvrstom agregacijskom stanju?",
+      opcije: [
+        { tekst: "Čestice su gusto složene te ne mijenjajući položaj titraju oko položaja ravnoteže.", tocno: true, objasnjenje: "Točno. Zato čvrsta tvar ima stalan oblik i volumen." },
+        { tekst: "Čestice nisu gusto složene te se mogu slobodnije kretati.", objasnjenje: "To opisuje tekuće stanje." },
+        { tekst: "Čestice su jako udaljene te mogu mijenjati položaj u svim smjerovima.", objasnjenje: "To opisuje plinovito stanje." },
+        { tekst: "Čestice su gusto složene te se slobodno kližu jedna pored druge.", objasnjenje: "Čestice čvrste tvari ne mijenjaju položaj nego titraju oko položaja ravnoteže. Klizanje je obilježje tekućine." }
+      ]
+    },
+    {
+      id: "2.1-q24", vrsta: "pojam",
+      pitanje: "Koji su standardni uvjeti?",
+      opcije: [
+        { tekst: "tlak 100 000 Pa i temperatura 273,15 K (0 °C)", tocno: true, objasnjenje: "Točno. 273,15 K isto je što i 0 °C." },
+        { tekst: "tlak 100 000 Pa i temperatura 373,15 K (100 °C)", objasnjenje: "373,15 K je 100 °C, što je vrelište vode, a ne standardna temperatura. Standardna je 273,15 K (0 °C)." },
+        { tekst: "tlak 10 000 Pa i temperatura 273,15 K (0 °C)", objasnjenje: "Temperatura je točna, ali tlak nije: standardni tlak je 100 000 Pa." },
+        { tekst: "tlak 100 000 Pa i temperatura 293,15 K (20 °C)", objasnjenje: "Tlak je točan, ali standardna temperatura je 273,15 K (0 °C), a ne 20 °C." }
+      ]
+    },
+    {
+      id: "2.1-q25", vrsta: "pojam",
+      pitanje: "Što je kristalizacija?",
+      opcije: [
+        { tekst: "Prijelaz tekuće ili plinovite tvari u čvrstu.", tocno: true, objasnjenje: "Točno. Kristalizacija je prijelaz tekuće ili plinovite tvari u čvrstu." },
+        { tekst: "Prijelaz čvrste tvari u tekuću.", objasnjenje: "To je taljenje – obrnut prijelaz." },
+        { tekst: "Prijelaz plinovite tvari u tekuću.", objasnjenje: "To je kondenzacija. Kristalizacija završava čvrstom tvari." },
+        { tekst: "Prijelaz čvrste tvari u plinovitu.", objasnjenje: "To je sublimacija. Kristalizacija je prijelaz u čvrstu tvar." }
+      ]
+    },
+    {
+      id: "2.1-q26", vrsta: "pojam",
+      pitanje: "Što zaključujemo iz pokusa 2. (led – tekuća voda – vodena para)?",
+      opcije: [
+        { tekst: "Taljenje leda odvija se na 0 °C, a isparavanje vode na 100 °C, pri atmosferskom tlaku.", tocno: true, objasnjenje: "Točno. Dok se led tali, temperatura se ne mijenja; nakon toga raste do vrelišta (100 °C)." },
+        { tekst: "Taljenje leda odvija se na 100 °C, a isparavanje vode na 0 °C, pri atmosferskom tlaku.", objasnjenje: "Brojevi su zamijenjeni. Led se tali na 0 °C, a voda isparava (vrije) na 100 °C." },
+        { tekst: "Taljenje leda odvija se na 0 °C, a hlapljenje vode na 100 °C, pri atmosferskom tlaku.", objasnjenje: "Na 100 °C voda vrije, a to je isparavanje. Hlapljenje se odvija na temperaturi nižoj od vrelišta." },
+        { tekst: "Taljenje leda odvija se na 0 °C, a isparavanje vode na 50 °C, pri atmosferskom tlaku.", objasnjenje: "Vrelište vode pri atmosferskom tlaku je 100 °C, ne 50 °C." }
+      ]
+    },
+    {
+      id: "2.1-q27", vrsta: "pojam",
+      pitanje: "Koja je definicija isparavanja i hlapljenja?",
+      opcije: [
+        { tekst: "Isparavanje je prijelaz tekuće tvari u plinovitu vrenjem, a hlapljenje je prijelaz tekuće tvari u plinovitu na temperaturi nižoj od vrelišta.", tocno: true, objasnjenje: "Točno. Isparavanje je vrenjem, na vrelištu; hlapljenje je ispod vrelišta." },
+        { tekst: "Hlapljenje je prijelaz tekuće tvari u plinovitu vrenjem, a isparavanje je prijelaz tekuće tvari u plinovitu na temperaturi nižoj od vrelišta.", objasnjenje: "Nazivi su zamijenjeni. Vrenjem se zbiva isparavanje, a hlapljenje je na temperaturi nižoj od vrelišta." },
+        { tekst: "Isparavanje je prijelaz tekuće tvari u plinovitu vrenjem, a hlapljenje je prijelaz čvrste tvari u plinovitu na temperaturi nižoj od vrelišta.", objasnjenje: "Hlapljenje je prijelaz tekuće tvari u plinovitu. Prijelaz čvrste tvari u plinovitu je sublimacija." },
+        { tekst: "Isparavanje je prijelaz tekuće tvari u plinovitu na temperaturi višoj od vrelišta, a hlapljenje je prijelaz tekuće tvari u plinovitu vrenjem.", objasnjenje: "Isparavanje je vrenjem (na vrelištu), a hlapljenje na temperaturi nižoj od vrelišta." }
+      ]
     }
   ],
 
@@ -448,6 +568,18 @@ KEMIJA.lekcija({
     { id: "2.1-k09", prednja: "Isparavanje i hlapljenje – u čemu je razlika?", straznja: "Oba su tekuće → plinovito. Isparavanje se zbiva vrenjem (na vrelištu), a hlapljenje na temperaturi nižoj od vrelišta." },
     { id: "2.1-k10", prednja: "Što je kondenzacija? Navedi primjer.", straznja: "Prijelaz plinovite tvari u tekuću. Npr. zamagljeno ogledalo u kupaonici, rosa, „oznojena“ hladna boca." },
     { id: "2.1-k11", prednja: "Sublimacija i desublimacija?", straznja: "Sublimacija: čvrsto → plinovito (led u zamrzivaču se smanjuje). Desublimacija (slika 6.): plinovito → čvrsto (inje)." },
-    { id: "2.1-k12", prednja: "Koji su standardni uvjeti?", straznja: "Tlak 100 000 Pa i temperatura 273,15 K (0 °C)." }
+    { id: "2.1-k12", prednja: "Koji su standardni uvjeti?", straznja: "Tlak 100 000 Pa i temperatura 273,15 K (0 °C)." },
+    { id: "2.1-k13", prednja: "Što su tvari (supstancije)?", straznja: "Tvari izgrađuju predmete i tijela koja nas okružuju. Tvari zauzimaju prostor i imaju masu.<br><i>Zašto:</i> i zrak je tvar, jer napuhuje loptu i napumpana lopta ima veću masu." },
+    { id: "2.1-k14", prednja: "Što su prirodne tvari?", straznja: "Prirodne tvari su, primjerice, drvo, metal, voda, nafta, vapnenac, bjelančevine, masti, ugljikohidrati.<br><i>Zašto:</i> nalazimo ih u prirodi, a nepromišljenom uporabom njihova se količina smanjuje." },
+    { id: "2.1-k15", prednja: "Što su umjetne ili sintetičke tvari?", straznja: "Umjetne ili sintetičke tvari su staklo, plastika, guma, sapuni, deterdženti i slično.<br><i>Zašto:</i> važno je kakva je gotova tvar, a ne od čega je napravljena – staklo se radi od pijeska, ali ga u prirodi nema." },
+    { id: "2.1-k16", prednja: "Što su organske tvari?", straznja: "U prošlosti se smatralo da organske tvari mogu nastati isključivo u živom biću. No, danas postoji niz organskih tvari koje su umjetno proizvedene. Ono što je zajedničko svim organskim tvarima je ugljik.<br><i>Zašto:</i> zato je plastika organska iako je umjetna." },
+    { id: "2.1-k17", prednja: "Koje su tvari organske, a koje anorganske?", straznja: "Organske tvari su i nafta, alkohol, plastika, deterdženti itd. Anorganske tvari su voda, zrak, kuhinjska sol, sumpor, željezo i druge.<br><i>Zašto:</i> ta se podjela odnosi na građu tvari (ugljik), a ne na to je li tvar prirodna." },
+    { id: "2.1-k18", prednja: "Koje organske tvari izgrađuju živa bića?", straznja: "Masti i ulja, bjelančevine te ugljikohidrati organske su tvari koje izgrađuju živa bića i sudjeluju u različitim procesima u živim bićima.<br><i>Zašto:</i> zato ih unosimo hranom (ulje, meso, jaja, kruh)." },
+    { id: "2.1-k19", prednja: "Što su agregacijska stanja?", straznja: "Različite tvari pri sobnoj temperaturi mogu postojati u tri osnovna agregacijska stanja: čvrstom (krutom), tekućem i plinovitom. Agregacijsko stanje neke tvari ovisi o vrsti tvari, temperaturi i tlaku.<br><i>Zašto:</i> stanja se razlikuju po tome kako su čestice raspoređene i kako se gibaju." },
+    { id: "2.1-k20", prednja: "Što je čestični crtež?", straznja: "To je model koji prikazuje broj, vrstu, odnos veličina i međusobno djelovanje čestica.<br><i>Zašto:</i> čestice ne vidimo, pa pomoću crteža uočavamo razliku u građi čvrste, tekuće i plinovite tvari." },
+    { id: "2.1-k21", prednja: "Što je isparavanje, a što hlapljenje?", straznja: "Isparavanje je prijelaz tekuće tvari u plinovitu vrenjem, a hlapljenje je prijelaz tekuće tvari u plinovitu na temperaturi nižoj od vrelišta.<br><i>Zašto:</i> mokro se rublje suši hlapljenjem jer najbrže čestice s površine odlaze u zrak i ispod 100 °C." },
+    { id: "2.1-k22", prednja: "Što je kristalizacija?", straznja: "Kristalizacija je prijelaz tekuće ili plinovite tvari u čvrstu.<br><i>Zašto:</i> čestice se hlađenjem uspore i slože u čvrst, pravilan raspored." },
+    { id: "2.1-k23", prednja: "Što je sublimacija?", straznja: "Sublimacija je prijelaz čvrste tvari u plinovitu.<br><i>Zašto:</i> čestice s površine leda otrgnu se i odu ravno u zrak, pa se led u zamrzivaču smanjuje, a ne rastali." },
+    { id: "2.1-k24", prednja: "Što zaključujemo iz pokusa 2. (led – tekuća voda – vodena para)?", straznja: "Taljenje se odvija na 0 °C, a isparavanje na 100 °C, pri atmosferskom tlaku. Dok se sav led ne rastali, temperatura se ne mijenja.<br><i>Zašto:</i> dovedena toplina troši se na svladavanje privlačenja među česticama, a ne na brže gibanje." }
   ]
 });
