@@ -40,6 +40,51 @@
   .natrag:active{background:var(--plamen)}
   header.vrh h1{font:800 clamp(28px,7vw,44px)/1.1 "Baloo 2",cursive;margin:0}
   button,.gumb{min-height:44px}
+  .gumb{
+    display:inline-flex;align-items:center;justify-content:center;padding:0 22px;
+    border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);
+    font:700 18px "Nunito",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  }
+  .gumb.velik{min-height:52px}
+  .gumb:active{background:var(--sand)}
+  h2{font:800 clamp(22px,5.5vw,28px)/1.2 "Baloo 2",cursive;margin:22px 0 10px}
+  /* pocetna */
+  #danas-ponovi{
+    background:#e4f6f7;border:2px solid var(--reakcija);border-radius:24px;
+    padding:6px 20px 18px;margin:14px 0 8px;
+  }
+  #danas-ponovi h2{margin-top:12px}
+  #danas-ponovi p{margin:0 0 12px}
+  #danas-ponovi .gumb{background:var(--reakcija);border-color:var(--reakcija);color:#fff}
+  .lekcija-red{
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:64px;
+    padding:12px 20px;margin:0 0 10px;border:2px solid var(--line);border-radius:28px;
+    background:#fff;color:var(--ink);text-decoration:none;
+  }
+  .lekcija-red:active{background:var(--sand)}
+  .red-glavno{flex:1 1 100%;font-weight:700}
+  .red-oznaka{font:800 18px "Baloo 2",cursive;color:var(--reakcija)}
+  .red-str,.red-kviz{font-size:15px;color:var(--muted)}
+  .red-stanje{
+    font-size:14px;font-weight:700;padding:2px 12px;border-radius:999px;
+    background:var(--sand);color:var(--muted);
+  }
+  .lekcija-red[data-stanje="u-tijeku"] .red-stanje{background:#fde9d2;color:#9a5410}
+  .lekcija-red[data-stanje="gotova"] .red-stanje{background:#dcf2e5;color:#1f7544}
+  .lekcija-red[data-stanje="gotova"]{border-color:var(--tocno)}
+  /* spil kartica */
+  .spil-brojac{color:var(--muted);font-size:16px;margin:4px 0 8px}
+  .kartica{
+    background:#fff;border:2px solid var(--ink);border-radius:24px;
+    padding:20px;min-height:160px;
+  }
+  .kartica .straznja{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line)}
+  .spil-gumbi{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .spil-gumbi .gumb{flex:1 1 140px}
+  .gumb.znam{background:#dcf2e5;border-color:var(--tocno)}
+  .gumb.neznam{background:#fde9d2;border-color:var(--plamen)}
+  .kartice-kraj{text-align:center;padding:24px 0}
+  .kraj-naslov{font:800 28px "Baloo 2",cursive;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -58,6 +103,8 @@
 <script src="js/pohrana.js"></script>
 <script src="js/provjera.js"></script>
 <script src="js/crtezi.js"></script>
+<script src="js/kartice.js"></script>
+<script src="js/pocetna.js"></script>
 <script>KEMIJA.pokreni();</script>
 </body>
 </html>

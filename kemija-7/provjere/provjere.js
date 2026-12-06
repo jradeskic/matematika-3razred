@@ -217,6 +217,74 @@ provjera("crtez: plin je rjedi od tekuceg, a resetka je gusta", async ucitaj => 
   jednako(redovi, 4, "16 cestica resetke su 4 puna reda");
 });
 
+/* ---------- pocetna, spil kartica, Danas ponovi ---------- */
+function probne(W, ...oznake) {
+  W.KEMIJA.tema({ broj: 9, naslov: "Probna", stranice: "1" });
+  oznake.forEach(o => W.KEMIJA.lekcija(W.KEMIJA.PROBNA_LEKCIJA(o)));
+}
+function gotova(W, oznaka) {
+  const N = W.KEMIJA.napredak, l = W.KEMIJA.nadjiLekciju(oznaka);
+  l.zagonetke.forEach(z => N.zagonetkaPrijedjena(l, z.id));
+  N.kvizZavrsen(l, l.kviz.length, l.kviz.length, []);
+}
+const redovi = W => [...W.document.querySelectorAll(".lekcija-red")];
+provjera("pocetna prikazuje sve lekcije sa stanjem", async ucitaj => {
+  const W = await ucitaj(); probne(W, "9.1", "9.2"); W.KEMIJA.prikazi();
+  jednako(redovi(W).map(r => r.dataset.stanje), ["nova", "nova"], "obje nove");
+  jednako(redovi(W)[0].getAttribute("href"), "#lekcija/9.1", "poveznica");
+  const l = W.KEMIJA.nadjiLekciju("9.1");
+  W.KEMIJA.napredak.zagonetkaPrijedjena(l, l.zagonetke[0].id); W.KEMIJA.prikazi();
+  jednako(redovi(W).map(r => r.dataset.stanje), ["u-tijeku", "nova"], "9.1 u tijeku");
+  istina(redovi(W)[0].textContent.includes("u tijeku"), "oznaka stanja");
+  gotova(W, "9.2"); W.KEMIJA.prikazi();
+  istina(redovi(W)[1].textContent.includes("gotova ✓") && redovi(W)[1].textContent.includes("kviz: najbolje 12/12"), "gotova i kviz");
+});
+provjera("danas ponovi bez stavki pokazuje poruku", async ucitaj => {
+  const W = await ucitaj(); probne(W, "9.1"); W.KEMIJA.prikazi();
+  const d = W.document.getElementById("danas-ponovi");
+  jednako(d.dataset.broj, "0", "broj");
+  istina(d.textContent.includes("Kad završiš prvu lekciju"), "poruka prije prve lekcije");
+  istina(!d.querySelector('a[href="#ponovi"]'), "nema gumba");
+  gotova(W, "9.1"); W.KEMIJA.prikazi();
+  istina(W.document.getElementById("danas-ponovi").textContent.includes("Danas nema ničega za ponoviti. Bravo!"), "poruka kad je sve odradeno");
+});
+provjera("danas ponovi vodi kroz dospjele kartice", async ucitaj => {
+  const W = await ucitaj(), P = W.KEMIJA.pohrana; probne(W, "9.1"); gotova(W, "9.1");
+  const r = P.citaj("raspored", {}), jucer = W.KEMIJA.datum.dodajDane(W.KEMIJA.datum.danas(), -1);
+  Object.keys(r).forEach(id => r[id].sljedeci = jucer); P.spremi("raspored", r);
+  W.KEMIJA.prikazi();
+  const d = W.document.getElementById("danas-ponovi");
+  jednako(d.dataset.broj, "5", "pet dospjelih");
+  istina(d.querySelector('a[href="#ponovi"]'), "gumb za ponavljanje");
+  W.location.hash = "#ponovi"; await cekaj(80);
+  const id = W.document.querySelector(".kartica").dataset.id;
+  istina(W.document.querySelector(".straznja").hidden, "straznja skrivena");
+  W.document.getElementById("okreni").click();
+  istina(!W.document.querySelector(".straznja").hidden, "straznja otkrivena");
+  W.document.getElementById("znam").click();
+  jednako(P.citaj("raspored", {})[id].kutija, 1, "kutija nakon znam");
+});
+provjera("pocetna podnosi smece u pohrani", async ucitaj => {
+  const W = await ucitaj(), P = W.KEMIJA.pohrana; probne(W, "9.1");
+  P.spremi("raspored", { "k:5.5-k01": { kutija: 0, sljedeci: "2000-01-01" } });
+  P.spremi("lekcija:9.1", "nije objekt");
+  W.KEMIJA.prikazi();
+  jednako(W.document.getElementById("danas-ponovi").dataset.broj, "0", "broj");
+  jednako(redovi(W).map(r => r.dataset.stanje), ["nova"], "stanje");
+});
+provjera("nova tema ne dira napredak postojece", async ucitaj => {
+  const W = await ucitaj(), K = W.KEMIJA; probne(W, "9.1");
+  const l = K.nadjiLekciju("9.1");
+  K.napredak.zagonetkaPrijedjena(l, l.zagonetke[0].id);
+  K.pohrana.spremi("raspored", { ["k:" + l.kartice[0].id]: { kutija: 0, sljedeci: "2000-01-01" } });
+  K.napredak.ocijeniStavku("k:" + l.kartice[0].id, true);
+  const snimka = () => Object.keys(W.localStorage).filter(k => k.startsWith("kemija7:")).sort().map(k => [k, W.localStorage.getItem(k)]);
+  const prije = snimka();
+  K.tema({ broj: 8, naslov: "Osma", stranice: "1" }); K.lekcija(K.PROBNA_LEKCIJA("8.1")); K.prikazi();
+  jednako(snimka(), prije, "pohrana bajt po bajt");
+  jednako(redovi(W).map(r => r.dataset.oznaka + ":" + r.dataset.stanje), ["8.1:nova", "9.1:u-tijeku"], "obje na pocetnoj");
+});
+
 /* ---------- pokretanje ---------- */
 
 (async () => {
