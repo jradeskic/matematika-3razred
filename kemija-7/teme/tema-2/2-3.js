@@ -433,6 +433,126 @@ KEMIJA.lekcija({
         { tekst: "sve su bezbojne i prozirne", objasnjenje: "Sumpor je žut, bakar crvenkastosmeđ, a ipak su čiste tvari." },
         { tekst: "mogu se rastaviti fizikalnim postupcima", objasnjenje: "Obrnuto: fizikalnim postupcima razdvajamo smjese. Čiste tvari se tako ne mogu rastaviti." }
       ]
+    },
+    {
+      id: "2.3-q16", vrsta: "pojam",
+      pitanje: "Koja je definicija elementarnih tvari?",
+      opcije: [
+        { tekst: "Elementarne tvari ne možemo kemijskim postupcima rastaviti na jednostavnije tvari.", tocno: true, objasnjenje: "Točno. Zato se od bakra kemijskim postupkom ne može napraviti zlato." },
+        { tekst: "Elementarne tvari ne možemo fizikalnim postupcima rastaviti na jednostavnije tvari.", objasnjenje: "Fizikalnim postupcima ne možemo rastaviti nijednu čistu tvar, pa ni kemijske spojeve. Elementarne se tvari razlikuju po tome što ih ni kemijskim postupkom ne možemo rastaviti." },
+        { tekst: "Elementarne tvari su složene čiste tvari koje se kemijskim postupkom mogu rastaviti na jednostavnije tvari.", objasnjenje: "To je definicija kemijskih spojeva. Elementarne tvari nisu složene i ne možemo ih rastaviti." },
+        { tekst: "Elementarne tvari nastaju miješanjem dviju ili više različitih tvari.", objasnjenje: "Tako nastaju smjese tvari. Elementarna tvar je čista tvar građena od jedne vrste atoma." }
+      ]
+    },
+    {
+      id: "2.3-q17", vrsta: "pojam",
+      pitanje: "Dovrši definiciju: Kemijski spojevi su složene čiste tvari koje se …",
+      opcije: [
+        { tekst: "kemijskim postupkom mogu rastaviti na jednostavnije tvari.", tocno: true, objasnjenje: "Točno. Voda se npr. elektrolizom rastavlja na vodik i kisik." },
+        { tekst: "fizikalnim postupkom mogu rastaviti na jednostavnije tvari.", objasnjenje: "Fizikalnim postupcima (magnet, filtriranje, isparavanje) rastavljamo smjese. Veze među atomima u spoju kida tek kemijski postupak." },
+        { tekst: "ne mogu kemijskim postupkom rastaviti na jednostavnije tvari.", objasnjenje: "To vrijedi za elementarne tvari. Spojeve kemijskim postupkom možemo rastaviti." },
+        { tekst: "dobivaju miješanjem dviju ili više čistih tvari.", objasnjenje: "Miješanjem nastaje smjesa. U kemijskom su spoju atomi povezani u novu tvar." }
+      ]
+    },
+    {
+      id: "2.3-q18", vrsta: "pojam",
+      pitanje: "Koja rečenica točno opisuje smjese tvari?",
+      opcije: [
+        { tekst: "Smjese tvari nastaju miješanjem dviju ili više tvari.", tocno: true, objasnjenje: "Točno. Sastojci smjese zadržavaju svoja svojstva, a sastav joj nije stalan." },
+        { tekst: "Smjese tvari nastaju kemijskom reakcijom dviju ili više tvari.", objasnjenje: "Kemijskom reakcijom nastaje nova tvar, kemijski spoj. U smjesi su tvari samo pomiješane." },
+        { tekst: "Smjese tvari imaju točno određen i stalan sastav.", objasnjenje: "To je svojstvo čistih tvari. Smjesu možemo složiti u bilo kojem omjeru." },
+        { tekst: "Smjese tvari građene su od samo jedne vrste čestica.", objasnjenje: "Tako su građene čiste tvari. Smjesa ima barem dvije vrste čestica." }
+      ]
+    },
+    {
+      id: "2.3-q19", vrsta: "pojam",
+      pitanje: "Na koje se dvije osnovne skupine dijele tvari?",
+      opcije: [
+        { tekst: "na čiste tvari i smjese tvari", tocno: true, objasnjenje: "Točno. Svaka se od njih dalje dijeli na podskupine." },
+        { tekst: "na elementarne tvari i kemijske spojeve", objasnjenje: "To su podskupine čistih tvari, a ne osnovne skupine svih tvari." },
+        { tekst: "na organske i anorganske tvari", objasnjenje: "Na organske i anorganske dijelimo kemijske spojeve, a ne sve tvari." },
+        { tekst: "na metale i nemetale", objasnjenje: "Metale, nemetale i polumetale razlikujemo samo među elementarnim tvarima." }
+      ]
+    },
+    {
+      id: "2.3-q20", vrsta: "pojam",
+      pitanje: "Koja je tvrdnja o podjeli tvari točna?",
+      opcije: [
+        { tekst: "Elementarne tvari i kemijski spojevi podskupine su čistih tvari.", tocno: true, objasnjenje: "Točno. Obje imaju točno određen i stalan sastav." },
+        { tekst: "Elementarne tvari i kemijski spojevi podskupine su smjesa tvari.", objasnjenje: "Smjese se dijele na heterogene i homogene. Elementarne tvari i spojevi su čiste tvari." },
+        { tekst: "Čiste tvari dijelimo na heterogene i homogene.", objasnjenje: "Na heterogene i homogene dijelimo smjese tvari." },
+        { tekst: "Smjese tvari dijelimo na elementarne tvari i kemijske spojeve.", objasnjenje: "Elementarne tvari i kemijski spojevi su čiste tvari, a ne smjese." }
+      ]
+    },
+    {
+      id: "2.3-q21", vrsta: "pojam",
+      pitanje: "Prema značajkama elementarne tvari dijelimo na …",
+      opcije: [
+        { tekst: "metale, nemetale i polumetale.", tocno: true, objasnjenje: "Točno. Elementarne tvari nalazimo u sva tri agregacijska stanja." },
+        { tekst: "čvrste, tekuće i plinovite.", objasnjenje: "To su agregacijska stanja, a ona ne odlučuju je li elementarna tvar metal ili nemetal." },
+        { tekst: "organske, anorganske i polumetale.", objasnjenje: "Na organske i anorganske dijelimo kemijske spojeve." },
+        { tekst: "metale, nemetale i plemenite plinove.", objasnjenje: "Plinovi poput helija su nemetali. Treća je skupina polumetali." }
+      ]
+    },
+    {
+      id: "2.3-q22", vrsta: "pojam",
+      pitanje: "Koja je tvrdnja o metalima točna?",
+      opcije: [
+        { tekst: "U standardnim uvjetima su čvrsti, izuzev žive koja je tekuća.", tocno: true, objasnjenje: "Točno. Živa je jedini metal koji je pri sobnoj temperaturi tekućina." },
+        { tekst: "U standardnim uvjetima su čvrsti, izuzev broma koji je tekući.", objasnjenje: "Brom je tekući, ali je nemetal, a ne metal." },
+        { tekst: "Imaju niže talište i vrelište od nemetala.", objasnjenje: "Obrnuto: metali imaju visoko talište i vrelište." },
+        { tekst: "Svi su sjajne površine i srebrnosive boje.", objasnjenje: "Zlato je žuto, a bakar crvenkastosmeđ." }
+      ]
+    },
+    {
+      id: "2.3-q23", vrsta: "pojam",
+      pitanje: "Koja je tvrdnja o nemetalima točna?",
+      opcije: [
+        { tekst: "U standardnim uvjetima su čvrsti ili plinoviti, izuzev tekućega broma.", tocno: true, objasnjenje: "Točno. Brom je jedini nemetal koji je pri sobnoj temperaturi tekućina." },
+        { tekst: "U standardnim uvjetima su čvrsti ili plinoviti, izuzev tekuće žive.", objasnjenje: "Živa je tekuća, ali je metal, a ne nemetal." },
+        { tekst: "Imaju više talište i vrelište od metala.", objasnjenje: "Obrnuto: nemetali imaju niže talište i vrelište od metala." },
+        { tekst: "Svi su dobri vodiči topline i električne struje.", objasnjenje: "To vrijedi za metale. Većina nemetala ne provodi ni toplinu ni struju, osim grafita." }
+      ]
+    },
+    {
+      id: "2.3-q24", vrsta: "pojam",
+      pitanje: "Koji par čine tekući metal i tekući nemetal?",
+      opcije: [
+        { tekst: "živa i brom", tocno: true, objasnjenje: "Točno. To su iznimke: ostali metali su čvrsti, a ostali nemetali čvrsti ili plinoviti." },
+        { tekst: "živa i helij", objasnjenje: "Živa je tekući metal, ali je helij plin." },
+        { tekst: "brom i grafit", objasnjenje: "Brom je tekući nemetal, ali je grafit čvrst. Njegova je iznimka što vodi struju." },
+        { tekst: "zlato i bakar", objasnjenje: "Zlato i bakar su čvrsti metali. Njihova je iznimka boja: žuto zlato i crvenkastosmeđi bakar." }
+      ]
+    },
+    {
+      id: "2.3-q25", vrsta: "pojam",
+      pitanje: "Što je rezultat miješanja željeza i sumpora?",
+      opcije: [
+        { tekst: "Smjesa u kojoj sastojci zadržavaju svoja svojstva.", tocno: true, objasnjenje: "Točno. Željezo je i dalje sivo i magnetično, a sumpor žute boje." },
+        { tekst: "Smjesa u kojoj sastojci gube svoja svojstva.", objasnjenje: "U smjesi sastojci zadržavaju svoja svojstva. Magnet iz nje izvuče željezo." },
+        { tekst: "Kemijski spoj sive boje koji nije magnetičan.", objasnjenje: "To je željezov(II) sulfid, a on nastaje tek zagrijavanjem. Miješanjem nastaje samo smjesa." },
+        { tekst: "Kemijski spoj u kojem je željezo i dalje magnetično.", objasnjenje: "Miješanjem ne nastaje spoj. Spoj ima nova svojstva, pa nije magnetičan." }
+      ]
+    },
+    {
+      id: "2.3-q26", vrsta: "pojam",
+      pitanje: "Što nastaje kad u smjesu željeza i sumpora stavimo užarenu željeznu žicu?",
+      opcije: [
+        { tekst: "Kemijski spoj željezov(II) sulfid, siv i nemagnetičan.", tocno: true, objasnjenje: "Točno. Željezo i sumpor reagiraju i nastaje nova tvar s novim svojstvima." },
+        { tekst: "Smjesa željeza i sumpora, siva i magnetična.", objasnjenje: "Željezo i sumpor reagiraju pa nastaje spoj, a ne samo smjesa. Nova tvar nije magnetična." },
+        { tekst: "Elementarna tvar željezov(II) sulfid, siva i nemagnetična.", objasnjenje: "Željezov(II) sulfid je građen od atoma željeza i sumpora, pa je kemijski spoj, a ne elementarna tvar." },
+        { tekst: "Kemijski spoj željezov(II) sulfid, žut i magnetičan.", objasnjenje: "Spoj je sive boje i nije magnetičan. Žuta je boja sumpora." }
+      ]
+    },
+    {
+      id: "2.3-q27", vrsta: "pojam",
+      pitanje: "Koja je tvrdnja o spojevima točna?",
+      opcije: [
+        { tekst: "Natrijev klorid, voda i modra galica primjeri su anorganskih spojeva.", tocno: true, objasnjenje: "Točno. Organski spojevi su npr. glukoza, alkohol etanol i octena kiselina." },
+        { tekst: "Glukoza, voda i octena kiselina primjeri su organskih spojeva.", objasnjenje: "Voda je anorganski spoj. Organski su glukoza i octena kiselina." },
+        { tekst: "Alkohol etanol, octena kiselina i natrijev klorid primjeri su organskih spojeva.", objasnjenje: "Natrijev klorid je anorganski spoj. Organski su alkohol etanol i octena kiselina." },
+        { tekst: "Ugljikov dioksid je organski spoj jer sadrži ugljik.", objasnjenje: "Ugljikov dioksid ima ugljik, ali se ubraja u anorganske tvari." }
+      ]
     }
   ],
 
@@ -448,6 +568,16 @@ KEMIJA.lekcija({
     { id: "2.3-k09", prednja: "Što je elektroliza vode?", straznja: "Kemijski postupak u kojem se voda djelovanjem istosmjerne električne struje razlaže na vodik i kisik (vodika dvostruko više po volumenu)." },
     { id: "2.3-k10", prednja: "Organski i anorganski spojevi – primjeri?", straznja: "Organski (imaju ugljik): glukoza, alkohol etanol, octena kiselina. Anorganski: modra galica, natrijev klorid, voda." },
     { id: "2.3-k11", prednja: "Kako nastaju smjese i kako se razlikuju od spojeva?", straznja: "Miješanjem dviju ili više tvari. Sastav nije stalan, sastojci zadržavaju svoja svojstva i razdvajaju se fizikalnim postupcima." },
-    { id: "2.3-k12", prednja: "Element ili spoj: čestica od dva ista atoma (N<sub>2</sub>)?", straznja: "Elementarna tvar. Odlučuje vrsta atoma, a ne broj. Spoj ima u čestici različite atome (H<sub>2</sub>O)." }
+    { id: "2.3-k12", prednja: "Element ili spoj: čestica od dva ista atoma (N<sub>2</sub>)?", straznja: "Elementarna tvar. Odlučuje vrsta atoma, a ne broj. Spoj ima u čestici različite atome (H<sub>2</sub>O)." },
+    { id: "2.3-k13", prednja: "Što su elementarne tvari?", straznja: "Elementarne tvari ne možemo kemijskim postupcima rastaviti na jednostavnije tvari.<br><i>Zašto:</i> građene su od samo jedne vrste atoma, a kemijski postupci atome samo drukčije povezuju." },
+    { id: "2.3-k14", prednja: "Što su smjese tvari?", straznja: "Smjese tvari nastaju miješanjem dviju ili više tvari.<br><i>Zašto:</i> čestice se samo pomiješaju i ne povezuju u novu tvar, pa sastojci zadržavaju svoja svojstva." },
+    { id: "2.3-k15", prednja: "Kako se zove tvar građena od različitih čestica pomiješanih u bilo kojem omjeru?", straznja: "Smjesa tvari. Čiste tvari imaju sve čestice jednake i točno određen, stalan sastav." },
+    { id: "2.3-k16", prednja: "Što su čiste tvari i na što ih dijelimo?", straznja: "Čiste tvari dijelimo na elementarne tvari i kemijske spojeve. Zajedničko je svojstvo čistih tvari točno određen i stalan sastav.<br><i>Zašto:</i> sve su im čestice jednake." },
+    { id: "2.3-k17", prednja: "Kako se zove postupak kojim se voda istosmjernom električnom strujom razlaže na vodik i kisik?", straznja: "Elektroliza – kemijski postupak.<br><i>Zašto:</i> struja kida veze među atomima u čestici vode, a filtar ili isparavanje to ne mogu." },
+    { id: "2.3-k18", prednja: "Što zaključujemo iz pokusa sa željezom i sumporom?", straznja: "Pomiješani željezo i sumpor čine smjesu u kojoj sastojci zadržavaju svoja svojstva. Kad u smjesu stavimo užarenu željeznu žicu, nastaje kemijski spoj željezov(II) sulfid: siv je i nije magnetičan.<br><i>Zašto:</i> atomi željeza i sumpora povezali su se u novu tvar." },
+    { id: "2.3-k19", prednja: "Koje su dvije iznimke u agregacijskom stanju elementarnih tvari?", straznja: "Živa je jedini metal koji je tekući, a brom jedini nemetal koji je tekući. Ostali metali su čvrsti, a ostali nemetali čvrsti ili plinoviti.<br><i>Zašto:</i> stanje samo ne odlučuje je li tvar metal ili nemetal." },
+    { id: "2.3-k20", prednja: "Koji je nemetal iznimka jer vodi struju i toplinu?", straznja: "Ugljik u obliku grafita.<br><i>Zašto:</i> u grafitu se duž slojeva atoma gibaju nabijene čestice (elektroni), slično kao u metalu." },
+    { id: "2.3-k21", prednja: "Koje su vrste tvari na čestičnim crtežima A–F?", straznja: "Elementarna tvar, kemijski spoj, smjesa elementarnih tvari, smjesa kemijskih spojeva te smjesa elementarne tvari i kemijskoga spoja.<br><i>Zašto:</i> različite čestice znače smjesu, a u čistoj tvari su sve čestice jednake." },
+    { id: "2.3-k22", prednja: "Koje su organski, a koje anorganski spojevi?", straznja: "Kemijski spojevi dijele se na organske i anorganske. Organski: glukoza, alkohol etanol, octena kiselina. Anorganski: modra galica, natrijev klorid, voda.<br><i>Zašto:</i> organski spojevi sadrže ugljik (ali ugljikov dioksid ubraja se u anorganske)." }
   ]
 });
