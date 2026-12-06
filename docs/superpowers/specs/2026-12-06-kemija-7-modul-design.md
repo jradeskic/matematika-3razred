@@ -44,7 +44,9 @@ početnu stranicu.
 
 **Anti-ciljevi** (ako se ovo dogodi, posao nije uspio iako tehnički radi)
 
-- Modul postane još jedan popis definicija s kvizom „što je X“.
+- Modul postane još jedan popis definicija s kvizom „što je X“. (Kviz pojmova i kartice s
+  definicijama postoje — vidi 4.6 — ali kao **dodatak** zagonetkama i kvizu „zašto“, ne
+  umjesto njih.)
 - Objašnjenja „zašto“ su netočna ili toliko pojednostavljena da će ih učitelj ispraviti.
   Definicije moraju odgovarati udžbeniku.
 - Bodovi, nizovi i natjecanje kao u matematičkom dijelu aplikacije — ovdje je cilj da dijete
@@ -123,8 +125,9 @@ i tu mapu dodati u `.gitignore`. **(odluka dizajna)**
 - Popis tema; zasad jedna, „Tema 2: Tvari“, sa šest lekcija. Teme koje doda skill pojave se
   redom po broju teme.
 - Uz svaku lekciju stanje: nije započeta / u tijeku / gotova. **(odluka dizajna)** Gotova =
-  sve zagonetke prijeđene i kviz lekcije riješen barem jednom; prikazuje se i najbolji
-  rezultat kviza.
+  sve zagonetke prijeđene i **oba** kviza lekcije (pojmovi i zašto, vidi 4.6) riješena
+  barem jednom; prikazuje se i najbolji rezultat svakog kviza. Lekcija koja je već bila
+  gotova prije uvođenja dvaju kvizova ostaje gotova.
 - Na vrhu kutija **„Danas ponovi“** (vidi 4.5).
 
 ### 4.3 Lekcija: niz zagonetki
@@ -163,7 +166,8 @@ Redom:
   Računski zadaci imaju rješenje u obliku udžbenika: Zadano · Traži se · Izradak · Odgovor.
 - **Pokus za kuhinju** — jedan siguran pokus koji dijete može napraviti kod kuće (s
   napomenom kad treba odrasla osoba).
-- **Kviz lekcije** (vidi 4.6).
+- **Dva kviza lekcije** — „Pojmovi i definicije“ i „Zašto“, svaki s najboljim rezultatom
+  (vidi 4.6) — i **kartice** lekcije.
 
 ### 4.5 Danas ponovi
 
@@ -173,17 +177,35 @@ Kartice (pitanje → odgovor, s gumbima „Znam“ / „Ne znam“) iz **ranijih
 samo promašene, da se gradivo vraća i kad je prvi put sve bilo točno. Kartica s „Ne znam“
 ili pitanje iz kviza na koje je dijete krivo odgovorilo vraća se prvo (najkraći razmak), a
 razmak raste kad dijete zna (npr. 1 → 3 → 7 → 14 dana).
-Kutija pokazuje najviše nekoliko kartica dnevno (npr. 5), da ponavljanje traje par minuta.
-Točan algoritam razmaka i dnevni broj ostavlja se graditelju.
+Kutija pokazuje najviše **10** kartica odjednom, da ponavljanje traje par minuta (s 20+
+kartica po lekciji 5 je premalo). Točan algoritam razmaka ostavlja se graditelju.
 
-Svaka lekcija ima i svoj skup kartica (oko 10) koji se može proći ručno.
+Svaka lekcija ima i svoj skup od **18–25 kartica** koji se može proći ručno. Kartice
+pokrivaju (izmjena 2026-12-06, na zahtjev roditelja — više naglaska na definicije,
+pojmove i zaključke):
+
+- **svaku definiciju** iz „Sad to ima ime“ — „Što je …?“ → definicija **doslovno iz
+  udžbenika**, a ispod nje jedna rečenica „Zašto: …“ (veza s čestičnim modelom ili
+  svakodnevicom), da definicija ne ostane gola;
+- za važnije pojmove i **obrnutu** karticu („Kako se zove …?“ → pojam);
+- **zaključke pokusa** iz udžbenika („Što zaključujemo iz pokusa s …?“);
+- **podjele i sheme** (npr. podjela tvari), **iznimke** (živa, brom, grafit…) i
+  **formule** s oznakama i jedinicama.
 
 ### 4.6 Kviz lekcije
 
-- Oko 12–15 pitanja po lekciji, višestruki odabir.
-- **Barem polovica pitanja traži razumijevanje**: „zašto“, „što bi se dogodilo kad bi…“,
-  „koji postupak i zašto“, pitanja s čestičnim crtežom („što prikazuje crtež i zašto to
-  nije spoj“). Ostalo su pojmovi i definicije.
+Svaka lekcija ima **dva kviza** (izmjena 2026-12-06, odluka roditelja):
+
+- **„Pojmovi i definicije“** — 14–18 pitanja (`vrsta: "pojam"`). Vrste pitanja:
+  iz definicije pogodi pojam; iz pojma odaberi točnu definiciju (netočne opcije su
+  definicije susjednih pojmova ili tipične iskrivljene verzije); dovrši definiciju; koja je
+  tvrdnja točna / netočna; što zaključujemo iz pokusa; podjele, iznimke, oznake i jedinice.
+  Točna opcija je definicija **doslovno iz udžbenika**. Služi za vježbu pred ispit.
+- **„Zašto“** — 10–15 pitanja (`vrsta: "razumijevanje"`): „zašto“, „što bi se dogodilo
+  kad bi…“, „koji postupak i zašto“, pitanja s čestičnim crtežom („što prikazuje crtež i
+  zašto to nije spoj“).
+
+Oba kviza su višestruki odabir i dijete ih pokreće zasebno s kraja lekcije. Za oba vrijedi:
 - Nakon svakog odgovora objašnjenje. Kod netočnog odgovora objašnjenje kaže **zašto je
   baš odabrana opcija kriva**, ne samo koja je točna.
 - Netočne opcije su uvjerljive i hvataju stvarne zablude (npr. „šećer se u vodi tali“).
@@ -463,8 +485,8 @@ se ugleda. Slike se ne commitaju (vidi 3).
 **(odluka dizajna)** Po uzoru na `provjere/`: provjere bez ovisnosti koje se vrte u
 pregledniku nad `kemija-7/index.html` i provjeravaju barem:
 
-- svaka lekcija teme ima propisane dijelove (5–8 zagonetki sa svih pet dijelova, kviz s
-  barem polovicom pitanja označenih kao razumijevanje, kartice, pitanja iz udžbenika);
+- svaka lekcija teme ima propisane dijelove (5–8 zagonetki sa svih pet dijelova, 14–18
+  pitanja pojmova i 10–15 pitanja razumijevanja, 18–25 kartica, pitanja iz udžbenika);
 - generator računskih zadataka daje točne rezultate i prihvaća zarez i točku;
 - krivulja topljivosti na 50 °C daje vrijednosti iz tablice udžbenika;
 - dodavanje nove (lažne) teme ne mijenja zapise napretka postojeće teme.
