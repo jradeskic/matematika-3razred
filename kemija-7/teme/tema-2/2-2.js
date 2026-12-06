@@ -90,7 +90,7 @@ KEMIJA.lekcija({
         "Magnet privlači samo neke metale, a ne sve.",
         "Limenka je obojena, a boja smeta magnetu."
       ],
-      zasto: "Magnetičnost je svojstvo samo nekih tvari. Od metala magnet privlači samo željezo, kobalt i nikal – i tvari u kojima ih ima, npr. većinu vrsta čelika (čelik je uglavnom željezo, ali neke vrste nehrđajućeg čelika magnet ne privlači). Konzerva za hranu najčešće je od čelika, a limenka soka najčešće od aluminija. Aluminij je pravi metal: sjajan je i dobro vodi struju i toplinu, ali ga magnet ne privlači. Isto vrijedi za bakar, zlato i srebro. Hoće li magnet privući tvar, ovisi o građi njezinih atoma, a takvu građu ima samo malo tvari. To se koristi u industriji: na otpadu velika dizalica s magnetom podiže željezni otpad, a aluminij, bakar i drvo ostaju na hrpi.",
+      zasto: "Magnetičnost je svojstvo samo nekih tvari. Od metala magnet privlači samo željezo, kobalt i nikal – i tvari u kojima ih ima, npr. većinu vrsta čelika (čelik je uglavnom željezo, ali neke vrste nehrđajućeg čelika magnet ne privlači). Konzerva za hranu najčešće je od čelika, a limenka soka najčešće od aluminija. Aluminij je pravi metal: sjajan je i dobro vodi struju i toplinu, ali ga magnet ne privlači, kao ni bakar, zlato i srebro. Hoće li magnet privući tvar, ovisi o građi njezinih atoma, a takvu građu ima samo malo tvari.",
       ime: [
         { pojam: "magnetičnost", definicija: "Fizikalno svojstvo koje ima veliku primjenu u industriji je <b>magnetičnost.</b> Uz željezo, magnet privlači predmete izrađene od metala kobalta i nikla." },
         { pojam: "željezo, plastika i staklo (pokus 1.)", definicija: "Željezo je metal sive boje. U čvrstom je agregacijskom stanju pri standardnim uvjetima (tlak 100 000 Pa i temperatura 273,15 K ili 0 °C). Magnetično je te vodi električnu struju. Plastika i staklo ne vode električnu struju i nisu magnetični." }
@@ -130,7 +130,7 @@ KEMIJA.lekcija({
         "Željezo reagira s vodom i zrakom, a plastika gotovo ni s čim.",
         "Plastika je jača od željeza."
       ],
-      zasto: "Atomi željeza lako se spajaju s česticama kisika iz zraka i vode. Pritom nastaje nova tvar – hrđa – koja je krhka, mrvi se i otpada, pa čavao s vremenom nestaje. U moru to ide još brže, jer otopljena sol ubrzava hrđanje. Plastika je građena od dugih čestica koje gotovo ne reagiraju ni s vodom ni sa zrakom, a ni sitni organizmi ih gotovo ne mogu razgraditi. Boca se samo polako drobi u sve sitnije komadiće, ali oni su i dalje plastika. Zato se plastični otpad u okolišu nagomilava i ostaje u njemu, procjenjuje se, stotinama godina.",
+      zasto: "Atomi željeza lako se spajaju s česticama kisika iz zraka i vode. Pritom nastaje nova tvar – hrđa – koja je krhka, mrvi se i otpada, pa čavao s vremenom nestaje. U moru to ide još brže, jer otopljena sol ubrzava hrđanje. Plastika je građena od dugih čestica koje gotovo ne reagiraju ni s vodom ni sa zrakom, a ni sitni organizmi ih gotovo ne mogu razgraditi. Boca se samo polako drobi u sve sitnije komadiće, ali oni su i dalje plastika.",
       ime: [
         { pojam: "kemijsko svojstvo, reaktivne i inertne tvari", definicija: "<b>Kemijsko svojstvo</b> je svojstvo tvari da reagira u dodiru s nekom drugom tvari. Tvari koje lako i brzo reagiraju u dodiru s drugom tvari su <b>reaktivne tvari</b>. Tvari koje ne reagiraju ili reagiraju vrlo teško su <b>inertne tvari</b>." },
         { pojam: "hrđanje (pokus 3.)", definicija: "Željezni predmet, u doticaju s vodom i zrakom, počinje hrđati. Za razliku od željeza, predmet načinjen od plastike nije se promijenio stajanjem u vodi. Plastika je inertna te se jako sporo razgrađuje. To svojstvo plastike dovodi do nagomilavanja plastičnoga otpada u okolišu." },
@@ -149,7 +149,7 @@ KEMIJA.lekcija({
         "Pri taljenju željezo ostaje ista tvar, a pri hrđanju nastaje nova tvar.",
         "Oboje je isto, samo hrđanje traje dulje."
       ],
-      zasto: "Kad se željezo tali, njegovi atomi ostaju isti atomi željeza – samo se razmaknu, izađu iz gusto složenog rasporeda i počnu kliziti jedan pored drugoga. Kad se ohladi, opet se slože. Tvar je cijelo vrijeme željezo, a talište (1538 °C) je njegovo <b>fizikalno</b> svojstvo. Pri hrđanju atomi željeza spoje se s česticama kisika i vode iz zraka u novu tvar, hrđu, koja ima posve druga svojstva. Sklonost hrđanju je <b>kemijsko</b> svojstvo željeza. Iz hrđe se željezo može dobiti samo novom kemijskom reakcijom – tako se u visokoj peći željezo dobiva iz rude.",
+      zasto: "Kad se željezo tali, njegovi atomi ostaju isti atomi željeza – samo se razmaknu, izađu iz gusto složenog rasporeda i počnu kliziti jedan pored drugoga, a kad se ohladi, opet se slože. Tvar je cijelo vrijeme željezo, a talište (1538 °C) je njegovo <b>fizikalno</b> svojstvo. Pri hrđanju atomi željeza spoje se s česticama kisika i vode iz zraka u novu tvar, hrđu, koja ima posve druga svojstva. Sklonost hrđanju je <b>kemijsko</b> svojstvo željeza, a iz hrđe se željezo može dobiti samo novom kemijskom reakcijom.",
       crtez: {
         okvir: "kutija",
         cestice: [{ atomi: ["Fe"], broj: 16, raspored: "tekuce" }],

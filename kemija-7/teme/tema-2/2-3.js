@@ -80,7 +80,7 @@ KEMIJA.lekcija({
       crtez: {
         okvir: "kutija",
         cestice: [{ atomi: ["Fe", "S"], broj: 12, raspored: "resetka" }],
-        natpis: "Model željezova(II) sulfida: atomi željeza (sivo) i sumpora (žuto) povezani su u novu tvar – na svaki atom željeza jedan atom sumpora."
+        natpis: "Model željezova(II) sulfida: atomi željeza (svijetlosivo) i sumpora (žuto) povezani su u novu tvar – na svaki atom željeza jedan atom sumpora."
       },
       alat: { ime: "laboratorij", nacin: "smjesa-spoj" },
       ime: [
@@ -307,7 +307,7 @@ KEMIJA.lekcija({
           { atomi: ["O", "H", "H"], broj: 5, raspored: "plin" },
           { atomi: ["C", "O", "O"], broj: 4, raspored: "plin" }
         ],
-        natpis: "Crveno – kisik, bijelo – vodik, sivo – ugljik."
+        natpis: "Crveno – kisik, bijelo – vodik, tamnosivo – ugljik."
       },
       opcije: [
         { tekst: "smjesu kemijskih spojeva", tocno: true, objasnjenje: "Točno. Dvije su vrste čestica, a u svakoj su povezani različiti atomi: voda (kisik i vodik) i ugljikov dioksid (ugljik i kisik). Tako izgleda i crtež B u udžbeniku." },

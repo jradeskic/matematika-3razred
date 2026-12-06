@@ -84,7 +84,7 @@ KEMIJA.lekcija({
       ],
       provjeri: {
         pitanje: "Razdvoji smjesu kuhinjske soli, pijeska i sitnih željeznih čavlića. Napiši postupke redom i uz svaki svojstvo na kojem se temelji.",
-        odgovor: "1. <b>Odvajanje magnetom</b> – čavlići su od željeza, a od ta tri sastojka magnetično je samo željezo (magnetičnost).<br>2. Ostatak preliti vodom i promiješati – sol se <b>otopi</b>, a pijesak ne (topljivost u vodi).<br>3. <b>Filtriranje</b> – pijesak ostaje na filtar-papiru, a otopina soli prolazi (veličina čestica). Pijesak na filtru osušimo.<br>4. <b>Hlapljenje</b> ili <b>isparavanje</b> vode iz filtrata – voda odlazi u zrak, a sol ostaje (razlika vrelišta)."
+        odgovor: "1. <b>Odvajanje magnetom</b> – čavlići su od željeza, a od ta tri sastojka magnetično je samo željezo (magnetičnost).<br>2. Ostatak preliti vodom i promiješati – sol se <b>otopi</b>, a pijesak ne (topljivost u vodi).<br>3. <b>Filtriranje</b> – pijesak ostaje na filtar-papiru, a otopina soli prolazi (veličina čestica). Pijesak na filtru osušimo.<br>4. <b>Hlapljenje</b> ili <b>isparavanje</b> vode iz filtrata – voda odlazi u zrak, a sol ostaje (voda hlapi, a sol ne)."
       }
     },
     {
@@ -165,7 +165,7 @@ KEMIJA.lekcija({
       ],
       provjeri: {
         pitanje: "Iz čaše slane vode želiš dobiti i sol i vodu. Hlapljenjem dobiješ samo sol – voda ode u zrak. Koji postupak sačuva i vodu?",
-        odgovor: "<b>Destilacija.</b> Slanu vodu zagrijavamo do vrenja: voda isparava, a sol ne, jer voda vrije na 100 °C, a sol se tek na 801 °C rastali. Vodena para odlazi u hladilo, gdje se ohladi i kondenzira u kapljice destilirane vode koje skupljamo u drugoj posudi. Sol ostaje u tikvici. Na sličan način neki brodovi iz mora dobivaju vodu za piće."
+        odgovor: "<b>Destilacija.</b> Slanu vodu zagrijavamo do vrenja: voda isparava, a sol ne, jer voda vrije na 100 °C, a sol vrije tek na oko 1465 °C. Vodena para odlazi u hladilo, gdje se ohladi i kondenzira u kapljice destilirane vode koje skupljamo u drugoj posudi. Sol ostaje u tikvici. Na sličan način neki brodovi iz mora dobivaju vodu za piće."
       }
     },
     {

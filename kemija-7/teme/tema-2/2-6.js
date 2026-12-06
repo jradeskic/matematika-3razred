@@ -189,7 +189,7 @@ KEMIJA.lekcija({
           { atomi: ["O", "C", "O"], broj: 3, raspored: "tekuce" },
           { atomi: ["O", "C", "O"], broj: 4, raspored: "plin" }
         ],
-        natpis: "Otvoren sok: dio otopljenih čestica ugljikova dioksida (crno-crvene) izlazi iz otopine u zrak."
+        natpis: "Otvoren sok: dio otopljenih čestica ugljikova dioksida (tamnosivo-crvene) izlazi iz otopine u zrak."
       },
       ime: [
         { pojam: "topljivost plinova u vodi", definicija: "<b>Topljivost plinova u vodi</b> manja je na povišenoj temperaturi pa se zato ljeti nalazi manje kisika u kopnenim plitkim i toplim vodama, što otežava disanje živih bića u takvoj vodi. Topljivost plinova u vodi veća je pri povišenom tlaku." }
@@ -253,6 +253,7 @@ KEMIJA.lekcija({
         zadano: ["m<sub>1</sub>(natrijev klorid) = 35,9 g", "m<sub>1</sub>(voda) = 100 g", "m<sub>2</sub>(natrijev klorid) = 135 g"],
         traziSe: "m<sub>2</sub>(voda) = ?",
         izradak: [
+          "Ovdje indeksi 1 i 2 znače prvi i drugi slučaj (35,9 g natrijeva klorida u 100 g vode, odnosno 135 g natrijeva klorida u traženoj masi vode), a ne otapalo i otopljenu tvar kao u formuli za w<sub>sat</sub>.",
           "m<sub>1</sub>(voda) / m<sub>1</sub>(natrijev klorid) = m<sub>2</sub>(voda) / m<sub>2</sub>(natrijev klorid)",
           "m<sub>2</sub>(voda) = m<sub>1</sub>(voda) · m<sub>2</sub>(natrijev klorid) / m<sub>1</sub>(natrijev klorid)",
           "m<sub>2</sub>(voda) = 100 g · 135 g / 35,9 g",
