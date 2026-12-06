@@ -36,6 +36,15 @@ function ocistiPohranu() {
   } catch (e) { /* bez pohrane */ }
 }
 
+// probna lekcija 9.1 u iframeu (prava PROBNA_LEKCIJA dolazi kasnije)
+function minimalna(W) {
+  W.KEMIJA.tema({ broj: 9, naslov: "Probna", stranice: "1" });
+  W.KEMIJA.lekcija({ tema: 9, oznaka: "9.1", naslov: "P",
+    zagonetke: [{ id: "9.1-z01" }, { id: "9.1-z02" }],
+    kartice: [{ id: "9.1-k01" }, { id: "9.1-k02" }],
+    kviz: [{ id: "9.1-q01", opcije: [] }, { id: "9.1-q02", opcije: [] }] });
+}
+
 /* ---------- okvir modula ---------- */
 provjera("stranica se ucita i ima KEMIJA i #glavno", async ucitaj => {
   const W = await ucitaj();
@@ -62,6 +71,52 @@ provjera("nadjiStavku nalazi karticu i pitanje po id-u", async ucitaj => {
   jednako(W.KEMIJA.nadjiStavku("k:9.1-k01").vrsta, "kartica", "kartica");
   jednako(W.KEMIJA.nadjiStavku("q:9.1-q01").vrsta, "kviz", "kviz");
   jednako(W.KEMIJA.nadjiStavku("k:9.1-k99"), null, "nepostojeca");
+});
+
+/* ---------- pohrana, datumi, raspored, napredak ---------- */
+provjera("dodajDane prelazi mjesec i godinu", async ucitaj => {
+  const D = (await ucitaj()).KEMIJA.datum;
+  jednako([D.dodajDane("2026-12-31", 1), D.dodajDane("2027-02-27", 3)], ["2027-01-01", "2027-03-02"], "datumi");
+});
+provjera("danas je lokalni datum", async ucitaj => {
+  const W = await ucitaj(); const d = new W.Date();
+  const ocek = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  jednako(W.KEMIJA.datum.danas(), ocek, "lokalni datum");
+});
+provjera("ocijeni: znam povecava razmak, ne znam vraca na sutra", async ucitaj => {
+  const R = (await ucitaj()).KEMIJA.raspored;
+  let r = R.ocijeni({}, "k:9.1-k01", true, "2026-12-06");
+  jednako(r["k:9.1-k01"], { kutija: 1, sljedeci: "2026-12-09" }, "prvi znam");
+  r = R.ocijeni(r, "k:9.1-k01", true, "2026-12-09");
+  jednako(r["k:9.1-k01"], { kutija: 2, sljedeci: "2026-12-16" }, "drugi znam");
+  r = R.ocijeni(r, "k:9.1-k01", false, "2026-12-16");
+  jednako(r["k:9.1-k01"], { kutija: 0, sljedeci: "2026-12-17" }, "ne znam");
+});
+provjera("zaDanas preskace nepostojece stavke i postuje max", async ucitaj => {
+  const R = (await ucitaj()).KEMIJA.raspored;
+  const r = { "k:a": { kutija: 2, sljedeci: "2026-12-01" }, "k:b": { kutija: 0, sljedeci: "2026-12-06" },
+              "k:c": { kutija: 0, sljedeci: "2026-12-07" }, "k:nema": { kutija: 0, sljedeci: "2026-12-01" } };
+  jednako(R.zaDanas(r, "2026-12-06", id => id !== "k:nema"), ["k:b", "k:a"], "redoslijed i filtar");
+  jednako(R.zaDanas(r, "2026-12-06", () => true, 1), ["k:nema"], "max");
+});
+provjera("lekcija postaje gotova tek uz sve zagonetke i kviz, i tada se zakazuju kartice", async ucitaj => {
+  const W = await ucitaj(); minimalna(W); const N = W.KEMIJA.napredak, l = W.KEMIJA.nadjiLekciju("9.1");
+  jednako(N.stanje(l), "nova", "na pocetku");
+  N.zagonetkaPrijedjena(l, "9.1-z01");
+  jednako(N.stanje(l), "u-tijeku", "nakon jedne");
+  N.kvizZavrsen(l, 1, 2, ["9.1-q02"]);
+  jednako(N.stanje(l), "u-tijeku", "kviz bez svih zagonetki");
+  N.zagonetkaPrijedjena(l, "9.1-z02");
+  jednako(N.stanje(l), "gotova", "sve");
+  const r = W.KEMIJA.pohrana.citaj("raspored", {});
+  jednako(Object.keys(r).sort(), ["k:9.1-k01", "k:9.1-k02", "q:9.1-q02"], "zakazano");
+});
+provjera("pohrana radi i kad localStorage baca", async ucitaj => {
+  const W = await ucitaj();
+  W.Storage.prototype.getItem = () => { throw new Error("x"); };
+  W.Storage.prototype.setItem = () => { throw new Error("x"); };
+  jednako(W.KEMIJA.pohrana.citaj("bilo", 7), 7, "zadano");
+  W.KEMIJA.pohrana.spremi("bilo", 1);   // ne smije baciti
 });
 
 /* ---------- pokretanje ---------- */
