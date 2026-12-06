@@ -405,7 +405,8 @@ provjera("kartice lekcije ne znam zakazuje karticu", async ucitaj => {
 /* ---------- sadrzaj teme 2 ---------- */
 // svaki task lekcije dodaje svoj redak; provjere ispod vrijede za svaku lekciju iz tablice
 const OCEKIVANO = {
-  "2.1": { udzbenik: 7, zamke: ["isparavanje-hlapljenje", "organsko-prirodno"] }
+  "2.1": { udzbenik: 7, zamke: ["isparavanje-hlapljenje", "organsko-prirodno"] },
+  "2.2": { udzbenik: 4, zamke: ["fizikalno-kemijsko"] }
 };
 function lekcijeTeme2(W) {
   return Object.keys(OCEKIVANO).map(o => {
