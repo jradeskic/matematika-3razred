@@ -52,13 +52,13 @@ KEMIJA.lekcija({
     },
     {
       id: "2.3-z03",
-      zagonetka: "Mekom olovkom (npr. 6B) nacrtaš na papiru debelu, tamnu crtu. Na njezine krajeve prisloniš žice od baterije od 9 V i male svjetleće diode (LED) – i dioda slabo zasvijetli! Struja je prošla kroz crtu od olovke. Ali jezgra olovke je od grafita, a grafit je ugljik – nemetal. Zar nemetali ne vode struju?",
+      zagonetka: "Mekom olovkom (npr. 6B) nacrtaš na papiru debelu, tamnu crtu. Na njezine krajeve prisloniš žice od baterije od 9 V i male svjetleće diode (LED) – i dioda može slabo zasvijetliti! (Uspijeva ako je crta kratka i jako tamna, a dioda okrenuta pravim smjerom.) Struja je prošla kroz crtu od olovke. Ali jezgra olovke je od grafita, a grafit je ugljik – nemetal. Zar nemetali ne vode struju?",
       nagadanje: [
         "U olovci je skriveno olovo – metal.",
         "Grafit je nemetal, ali iznimka: vodi struju.",
         "Struja je zapravo prošla kroz papir."
       ],
-      zasto: "Olovka je dobila ime po olovu, ali olova u njoj nema: jezgra je od grafita pomiješanog s glinom. Grafit je jedan oblik elementarne tvari ugljika, a ugljik je nemetal. Većina nemetala (npr. sumpor, jod, kisik) ne vodi struju. Grafit je iznimka: atomi ugljika u njemu složeni su u tanke slojeve, a duž slojeva slobodno se gibaju sitne nabijene čestice (elektroni) – slično kao u metalu. Isti atomi ugljika složeni drukčije daju dijamant, a on struju ne vodi. Zato tablica metala i nemetala ima iznimke koje treba zapamtiti: živa je tekući metal, brom tekući nemetal, zlato je žuto, a bakar crvenkastosmeđ, a grafit je nemetal koji vodi i toplinu i struju. Treća skupina su <b>polumetali</b>, npr. silicij: sjajan je kao metal, ali je krhak i struju vodi slabo – zato se od njega rade računalni čipovi.",
+      zasto: "Olovka je dobila ime po olovu, ali olova u njoj nema: jezgra je od grafita pomiješanog s glinom. Grafit je jedan oblik elementarne tvari ugljika, a ugljik je nemetal. Većina nemetala (npr. sumpor, jod, kisik) ne vodi struju. Grafit je iznimka: atomi ugljika u njemu složeni su u tanke slojeve, a duž slojeva slobodno se gibaju sitne nabijene čestice (elektroni) – slično kao u metalu. Isti atomi ugljika složeni drukčije daju dijamant, a on struju ne vodi. Zato tablica metala i nemetala ima iznimke koje treba zapamtiti: živa je tekući metal, brom tekući nemetal, zlato je žuto, a bakar crvenkastosmeđ, a grafit je nemetal koji vodi i toplinu i struju. Treća skupina su <b>polumetali</b>, npr. silicij: sjajan je kao metal, ali je krhak i struju vodi slabo. Njegova se vodljivost može mijenjati dodavanjem sasvim malo drugih tvari – zato se od njega rade računalni čipovi.",
       ime: [
         { pojam: "metali (tablica 1.)", definicija: "• u standardnim uvjetima su u čvrstom agregacijskom stanju (izuzev žive koja je u tekućem agregacijskom stanju)<br>• većina metala sjajne su površine, srebrnosive boje (izuzev žutoga zlata i crvenkastosmeđega bakra)<br>• imaju visoko talište i vrelište<br>• dobri su vodiči topline i elektriciteta<br>• neki se mogu kovati, izvlačiti u žice ili tanke listove, valjati u limove<br>primjeri: željezo, zlato, bakar, magnezij, natrij, živa" },
         { pojam: "nemetali (tablica 1.)", definicija: "• u standardnim uvjetima su u čvrstom ili plinovitom agregacijskom stanju (izuzev tekućega broma)<br>• imaju niže talište i vrelište od metala<br>• ne provode toplinu (osim ugljika u obliku grafita)<br>• ne provode električnu struju (osim grafita)<br>primjeri: sumpor, kisik, dušik, klor, helij, ugljik, jod" }
@@ -245,7 +245,7 @@ KEMIJA.lekcija({
       "Ostavi tanjur na toplom mjestu (npr. na prozorskoj dasci ili blizu radijatora) dok sva voda ne ishlapi – nekoliko sati ili preko noći.",
       "Pogledaj mjesta pod svjetlom, sa strane. Ako imaš povećalo, pogledaj i njime."
     ],
-    opazanje: "Nakon destilirane vode ne ostane gotovo ništa. Voda iz slavine ostavi tanak bijeli trag ili prsten (jači ako je voda u tvom kraju „tvrda“). Mineralna voda ostavi još jači bijeli trag, a slana voda bijele kristaliće soli.",
+    opazanje: "Nakon destilirane vode ne ostane gotovo ništa. Voda iz slavine obično ostavi tanak bijeli trag ili prsten (jači ako je voda u tvom kraju „tvrda“, a slabiji ako je „meka“). Mineralna voda obično ostavi još jači bijeli trag, a slana voda bijele kristaliće soli.",
     zasto: "Voda je ishlapila: čestice vode s površine odlazile su u zrak, iako voda nije vrela. Otopljene tvari ne hlape zajedno s vodom, pa ostaju na tanjuru. Destilirana voda je gotovo čista tvar – u njoj nema otopljenih tvari, pa nema ni traga. Voda iz slavine, mineralna i slana voda su smjese: u njima su otopljene različite tvari, a nakon hlapljenja ostaju kao bijeli trag. Što je više otopljenih tvari, trag je jači. Tako se u laboratoriju razlikuju destilirana i vodovodna voda (pitanje 5 iz udžbenika).",
     odrasla: false
   },
@@ -382,7 +382,7 @@ KEMIJA.lekcija({
         { tekst: "Pustiti da malo svake vode ishlapi – vodovodna ostavi bijeli trag, a destilirana gotovo ništa.", tocno: true, objasnjenje: "Točno. U vodovodnoj vodi otopljene su tvari koje ne hlape s vodom, pa ostaju." },
         { tekst: "Po boji – destilirana je prozirnija.", objasnjenje: "Obje su bistre i bezbojne. Otopljene tvari u vodovodnoj vodi raspršene su u sitne čestice i ne vide se." },
         { tekst: "Kušati ih.", objasnjenje: "U laboratoriju se tvari nikad ne kušaju. A ni po okusu se razlika ne bi pouzdano osjetila." },
-        { tekst: "Izmjeriti koja vrije na 100 °C.", objasnjenje: "Razlika u vrelištu tolika je da je običnim termometrom ne bismo izmjerili. Ostatak nakon isparavanja razliku pokazuje jasno." }
+        { tekst: "Izmjeriti koja vrije na 100 °C.", objasnjenje: "Razlika u vrelištu toliko je mala da je običnim termometrom ne bismo izmjerili. Ostatak nakon isparavanja razliku pokazuje jasno." }
       ]
     },
     {
